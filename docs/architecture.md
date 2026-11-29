@@ -414,3 +414,52 @@ projects/controls/src/
 ## Публичный API core
 
 Полное описание — в [projects/core/README.md](../projects/core/README.md).
+
+## Приложение. Референсы и авторство
+
+### Аналоги
+
+**Плохие примеры (чему не подражать):**
+
+- **Video.js** — тяжёлый монолит, jQuery-наследие, сложная кастомизация.
+- **Shaka Player** — мощный, но кривая типизация для Angular, React-центричный.
+
+**Хорошие примеры (вдохновение):**
+
+- **Vidstack** — headless-подход в вебе, чистая архитектура.
+- **Radix UI** (React) — эталон «кирпичной» философии, доступность из коробки.
+- **Angular CDK** — пример headless-примитивов в Angular, API-дизайн.
+- **Spartan UI** — Angular-порт идей Radix, минималистичный подход.
+
+**Что вдохновляет в их API:**
+
+- Каждый компонент работает сам по себе, но легко комбинируется.
+- Стилизация — через CSS-переменные + слоты (`ng-template`).
+- Доступность (a11y) — не опция, а часть API.
+- Ноль зависимостей от других UI-библиотек.
+
+### Полезные ссылки
+
+- Angular: [Standalone Components](https://angular.dev/guide/components),
+  [Signals](https://angular.dev/guide/signals),
+  [Signal inputs](https://angular.dev/guide/signals/inputs),
+  [toSignal / toObservable](https://angular.dev/api/core/rxjs-interop)
+- RxJS: [Operators](https://rxjs.dev/guide/operators),
+  [takeUntilDestroyed](https://angular.dev/api/core/rxjs-interop/takeUntilDestroyed)
+- Media API: [HTMLMediaElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement),
+  [Media Source Extensions](https://developer.mozilla.org/en-US/docs/Web/API/Media_Source_Extensions_API),
+  [WebCodecs](https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API),
+  [WebVTT](https://developer.mozilla.org/en-US/docs/Web/API/WebVTT_API)
+- Инструменты: [Nx](https://nx.dev),
+  [ng-packagr](https://github.com/ng-packagr/ng-packagr),
+  [semver.org](https://semver.org/lang/ru/)
+
+### Авторство и лицензия
+
+**Автор:** Eric Abramyan (`erst_dev`)
+**GitHub:** https://github.com/erstdev
+**npm scope:** `@erst_dev`
+**Лицензия:** MIT
+
+Все пакеты экосистемы публикуются под MIT. Файл `LICENSE` в корне репозитория
+распространяется на все пакеты.

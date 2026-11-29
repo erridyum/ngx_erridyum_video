@@ -248,7 +248,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 
 - [ ] **Правила релиза**: один annotated-тег `vX.Y.Z` на согласованный набор из шести
       пакетов (версии и peer-диапазоны обновляются одним коммитом), релизы по мере
-      готовности, а не по календарю; semver — по справочнику выше. Тег ставится на
+      готовности, а не по календарю; semver — по [conventions.md](conventions.md). Тег ставится на
       merge-коммит в `master` после зелёного CI и работающего сайта; теги не двигаем
       и не удаляем.
 - [ ] **`CHANGELOG.md`**: формат Keep a Changelog, секции Added/Changed/Fixed/Removed и
@@ -339,65 +339,8 @@ moderate-запись в базе advisories покрасит сборку бе�
 (меняет lockfile), `npx npm@10 ci --dry-run` (в CI избыточно: `npm ci` и так идёт под npm 10;
 полезно локально перед пушем, где npm 11).
 
-## Сделано ранее
+## Справочно
 
-- [x] Старт проекта: Nx-монорепо, `apps/demo`, `@erst_dev/ngx-video-core`, репозиторий, `CONTEXT.md`.
-- [x] `core`: `VideoService`, `VideoDirective`, типы и `formatTime`; демо с сырым `<video>`.
-- [x] `controls`: пять кирпичей, README каждого, полный плеер `/controls/player`.
-- [x] `timeline`: три кирпича, README, демо `/timeline/*`.
-- [x] `extras`: шесть кирпичей, README, демо `/extras/*`.
-- [x] `sources`: три кирпича, README, демо `/sources/*`.
-- [x] `capture`: `CaptureService`, `ScreenshotButtonComponent`, `ClipRecorderComponent`,
-      README, демо `/capture/*`.
-- [x] Обновление стека: Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` = 0.
-- [x] CI на четырёх джобах (`audit`, `format`, `lint`, `build`), зелёный в GitHub и GitLab.
-- [x] Демо: у всех 22 страниц есть живой пример и раскрывающийся блок «Код примера»
-      (`CodeSnippetComponent`).
-
-## Справочник
-
-### Сайт (одно SPA, `apps/demo`)
-
-Локали: `<локаль>` — `ru` или `en`; выбор в выпадающем списке шапки, хранится в
-`localStorage`. **Дефолт — `en`**: `/` ведёт на `/en/`; переводим все 25 README.
-
-Адреса в таблице — без базового пути. На GitHub Pages сайт живёт под
-`/ngx_erst_dev_video/`, полный адрес —
-`https://erstdev.github.io/ngx_erst_dev_video/<путь>`.
-
-| URL                                   | Что                                     | Источник                                             |
-| ------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
-| `/<локаль>`                           | главная-витрина: пакеты и быстрый старт | `home/pages`                                         |
-| `/<локаль>/docs`                      | обзор: пакеты и кирпичи                 | `docs/pages/docs-index-page`                         |
-| `/<локаль>/docs/<пакет>`              | README пакета (6 страниц)               | `projects/<пакет>/README.md` (+ `.en.md`)            |
-| `/<локаль>/docs/<пакет>/<кирпич>`     | компонент, вкладка «Пример» (22)        | `demos/<пакет>/<кирпич>/pages/`                      |
-| `/<локаль>/docs/<пакет>/<кирпич>/api` | компонент, вкладка «API» (19)           | `projects/<пакет>/src/lib/**/README.md` (+ `.en.md`) |
-
-Навигация — реестр сайта (`app/constants/demo-groups.constants.ts`): сайдбар по
-пакетам без ссылок «Пример»; у компонента две вкладки, это разные адреса.
-
-### Пакеты и кирпичи
-
-| Пакет           | Кирпичи                                                                                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `core`          | `VideoService`, `VideoDirective`, типы `VideoState`/`VideoError`/`QualityInterface`, `formatTime`                                                              |
-| `controls`      | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
-| `timeline`      | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
-| `extras`        | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
-| `sources`       | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
-| `capture` (PRO) | `CaptureService`, `ScreenshotButtonComponent`, `ClipRecorderComponent`                                                                                         |
-
-Ответственность каждого кирпича — `docs/architecture.md`, раздел 5.1.
-Два уровня README: README пакета (`projects/<pkg>/README.md`) уходит на npm и в `/docs/<пакет>`,
-README кирпича (`projects/<pkg>/src/lib/**/README.md`) — только во вкладку API:
-`/docs/<пакет>/<кирпич>/api`.
-
-### Семантическое версионирование
-
-- **MAJOR** — ломающие изменения публичного API.
-- **MINOR** — новая функциональность без ломки.
-- **PATCH** — багфиксы, косметика, документация.
-
-Стартовая версия публикации — `1.0.0` (она же рабочая в репозитории). `core` задаёт
-тон: если `core@1.2.0`, то остальные — `1.2.x`. С `1.0.0` ломающие изменения —
-только в мажорной версии.
+История изменений — [journal.md](journal.md); структура и ответственность кирпичей —
+[architecture.md](architecture.md); код, стили и версии — [conventions.md](conventions.md);
+адреса сайта и деплой — [deployment.md](deployment.md).

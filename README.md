@@ -103,7 +103,7 @@ ngx-erst-dev-video/
 - [@erst_dev/ngx-video-extras](projects/extras/README.md) — дополнительные кирпичи: оверлей первого запуска и другие.
 - [@erst_dev/ngx-video-sources](projects/sources/README.md) — источники потокового видео: HLS через hls.js и DASH через dash.js.
 - [@erst_dev/ngx-video-timeline](projects/timeline/README.md) — таймлайн, превью кадров и главы.
-- [docs/](docs/README.md) — архитектура, соглашения, roadmap, журнал и workflow.
+- [docs/roadmap.md](docs/roadmap.md) — план; [docs/architecture.md](docs/architecture.md) — структура; [docs/conventions.md](docs/conventions.md) — правила кода.
 - `CONTEXT.md` — короткая локальная точка входа для нового чата. В git не входит;
   подробности вынесены в `docs/`.
 
