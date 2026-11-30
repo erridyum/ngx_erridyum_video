@@ -33,7 +33,8 @@ const SCHEMA_TYPES: Record<SeoPageType, string> = {
  *
  * Работает и в браузере, и при пререндере: `Title`, `Meta` и `DOCUMENT`
  * платформо-независимы, поэтому теги попадают в статический HTML. Ссылки
- * строятся от `SITE_URL`; пока домена нет, они относительные.
+ * строятся от `SITE_URL`: абсолютные, с подпутём GitHub Pages и завершающим
+ * слэшем — иначе Pages отдаёт 301 и canonical расходится с адресом страницы.
  */
 @Injectable({ providedIn: 'root' })
 export class SeoService {
@@ -80,12 +81,22 @@ export class SeoService {
     return pathname || '/';
   }
 
-  /** Абсолютный адрес, если домен задан; иначе относительный. */
+  /**
+   * Абсолютный адрес страницы с завершающим слэшем.
+   *
+   * Все страницы сайта — каталоги (`/en/docs/core/index.html`), поэтому
+   * слэш обязателен: без него GitHub Pages отвечает 301, а canonical и
+   * hreflang указывают не на тот адрес, который открылся.
+   */
   private absolute(path: string): string {
     const origin = SITE_URL.replace(/\/+$/, '');
     const normalized = path.startsWith('/') ? path : `/${path}`;
+    const withSlash =
+      normalized === '/' || normalized.endsWith('/')
+        ? normalized
+        : `${normalized}/`;
 
-    return `${origin}${normalized}`;
+    return `${origin}${withSlash}`;
   }
 
   private setMeta(

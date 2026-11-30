@@ -1,28 +1,33 @@
 # Деплой сайта на GitHub Pages
 
-Черновик к шагу 2: хостинг — **GitHub Pages**, бесплатно для публичного
-репозитория. Файл фиксирует, что настроить и проверить, чтобы не отлаживать это на
-живом сайте.
+Сайт публикуется на **GitHub Pages** по адресу
+**https://erridyum.github.io/ngx_erridyum_video/** — бесплатно для публичного
+репозитория; домен не покупаем, VPS и GitLab Pages не используем. Файл фиксирует,
+как это устроено и что проверять, чтобы не отлаживать на живом сайте.
 
-Сайт — статика из `dist/apps/demo/browser`. Адрес:
-`https://erridyum.github.io/ngx_erridyum_video/`. Проект живёт под подпутём
-`/ngx_erridyum_video/`, домен не покупаем: HTTPS и CDN даёт GitHub, сервер не нужен.
+Сайт — статика из `dist/apps/demo/browser`, живёт под подпутём
+`/ngx_erridyum_video/`: HTTPS и CDN даёт GitHub, сервер не нужен.
 
 ## Что важно
 
 - **Базовый путь.** `baseHref` — `/ngx_erridyum_video/`, `SITE_URL` —
   `https://erridyum.github.io/ngx_erridyum_video` без хвостового слэша. Все
   внутренние ссылки, canonical, hreflang, Open Graph и JSON-LD — с подпутём.
+  `routerLink` и `navigateByUrl` добавляют базу сами (`APP_BASE_HREF`), а ссылки
+  из README генератор уже пишет с базой — `DocsPage` отрезает её перед переходом.
 - **Завершающий слэш.** Pages отдаёт 301 на `/...` для каталогов, поэтому
   canonical/hreflang/sitemap и ссылки из README нормализуются к виду
-  `/en/docs/core/`. Адрес без слэша работает, но получает лишний редирект.
+  `/en/docs/core/`. Адресная строка при клиентском переходе остаётся без слэша
+  (`/en/docs/core`): так `Location` и `routerLink` нормализуют путь сами.
+  Ссылка без слэша работает, но получает лишний редирект.
 - **Пререндер.** 54 статических страницы с `ng-server-context="ssg"`: главные,
   `/docs`, README пакетов и API — в каждой статья, сайдбар и SEO-теги. Живые демо
   остаются клиентскими, но их каталоги получают shell: прямые ссылки открываются,
   а не отдают 404.
 - **404.html.** Pages не умеет rewrite: неизвестный путь отдаёт `404.html` (shell)
-  со статусом 404, приложение показывает «не найдено». Для демо-маршрутов это не
-  нужно — у них есть `index.html`.
+  со статусом 404, приложение открывается и уводит на главную — это soft-404,
+  осознанное ограничение статического хостинга. Для демо-маршрутов `404.html` не
+  нужен: у них есть `index.html`.
 - **Файлы.** `docs-content/*.json` отдаются как `application/json`; отсутствующий
   файл — честный 404, иначе `fetch` получит HTML вместо JSON.
 - **Кеш.** Управлять `Cache-Control` на Pages нельзя: `index.html` и хешированные
@@ -58,13 +63,19 @@
 
 ## Где живёт адрес
 
-| Место                                           | Что задаёт                                           |
-| ----------------------------------------------- | ---------------------------------------------------- |
-| `apps/demo/project.json`                        | `baseHref: "/ngx_erridyum_video/"`                   |
-| `apps/demo/src/app/constants/site.constants.ts` | `SITE_URL` и `SITE_BASE`                             |
-| `tools/docs/generate.mjs`                       | `SITE_BASE` из окружения — ссылки в README-страницах |
-| `docs:pack`                                     | `SITE_URL` из окружения — ссылки в npm-README        |
-| workflow `deploy`                               | ничего: готовый `dist` из build-джобы                |
+| Место                                           | Что задаёт                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| `apps/demo/project.json`                        | `baseHref: "/ngx_erridyum_video/"`                           |
+| `apps/demo/src/app/constants/site.constants.ts` | `SITE_URL` и `SITE_BASE` для приложения (SEO, ссылки README) |
+| `tools/site/site.constants.mjs`                 | те же `SITE_URL`/`SITE_BASE` для Node-скриптов               |
+| `tools/docs/generate.mjs`                       | `SITE_BASE` — ссылки в README-страницах                      |
+| `docs:pack`                                     | `SITE_URL` из окружения — ссылки в npm-README                |
+| workflow `deploy`                               | ничего: готовый `dist` из build-джобы                        |
+
+При переименовании репозитория правятся `baseHref` и обе пары констант.
+`prepare-static` сверяет собранный `base href`, canonical, hreflang, `og:url` и
+JSON-LD каждой пререндеренной страницы с `tools/site/site.constants.mjs` и падает
+при расхождении — забытая правка видна на сборке, а не на живом сайте.
 
 ## Сборка
 
@@ -74,30 +85,49 @@ npx nx run demo:build
 node tools/site/prepare-static.mjs
 ```
 
-`prepare-static` обязателен: Angular с серверной точкой входа кладёт SPA-shell
-`index.csr.html`, а статике нужен `index.html`. Скрипт копирует shell в корень, в
-`404.html` и в каталоги клиентских маршрутов (демо), добавляет `.nojekyll`.
+`prepare-static` обязателен и делает из артефакта сайт для Pages:
+
+- копирует SPA-shell `index.csr.html` в `index.html` (Angular с серверной точкой
+  входа называет shell иначе, а статике нужен `index.html`);
+- раскладывает shell по каталогам клиентских маршрутов демо (38 каталогов);
+- кладёт `404.html` — тот же shell для неизвестных путей;
+- добавляет `.nojekyll`, чтобы Pages не обрабатывал сайт Jekyll;
+- собирает `sitemap.xml` (54 адреса с базой и слэшем) и `robots.txt` с `Sitemap:`;
+- проверяет `base href`, canonical, hreflang, `og:url` и JSON-LD на всех 54
+  страницах и печатает числа: 38 каталогов демо, 54 пререндеренные страницы.
+
 Пререндеренные страницы не трогает. Артефакт деплоя — `dist/apps/demo/browser`,
 серверный бандл в прод не уезжает.
 
-Локально Pages эмулирует цель `demo:serve-pages` (появляется в шаге 2): Node-сервер
-без зависимостей отдаёт сайт под `/ngx_erridyum_video/`, каталоги — через
-`index.html`, остальное — через `404.html`. Она заменяет `serve-static`, который
-отдаёт сайт с базой `/` и для Pages не подходит.
+## Локальный сервер под подпутём
+
+Pages эмулирует цель `demo:serve-pages` — Node-сервер без зависимостей
+(`tools/site/serve-pages.mjs`): префикс `/ngx_erridyum_video/`, каталоги через
+`index.html`, каталог без слэша — 301, неизвестный путь — `404.html` со статусом
+404, `docs-content/*.json` — `application/json`. Она заменяет `serve-static`,
+который отдаёт сайт с базой `/` и для Pages не подходит.
+
+```sh
+npx nx run demo:serve-pages --port=4300   # сам соберёт демо и статику
+curl -I http://localhost:4300/ngx_erridyum_video/en/docs/core/
+```
+
+Отдельно проверено `nx serve` под `baseHref`: dev-сервер берёт `servePath` из
+`baseHref` и отдаёт под подпутём и ассеты, и `docs-content`; для проверки
+артефакта всё равно нужен `serve-pages`.
 
 ## Деплой
 
-Джоба в GitHub Actions после зелёного `build` — в `ci.yml` или отдельном
-`pages.yml`:
+Джоба `deploy` в `.github/workflows/ci.yml` — после зелёного `build`, только на
+push в `master`. Артефакт `dist` приходит из build-джобы, `npm ci` в деплое не
+нужен: `prepare-static` — это Node без зависимостей.
 
 ```yaml
 deploy:
-  name: deploy
   needs: [build]
   if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-  runs-on: ubuntu-latest
-  timeout-minutes: 10
   permissions:
+    contents: read
     pages: write
     id-token: write
   environment:
@@ -107,30 +137,30 @@ deploy:
     group: pages
     cancel-in-progress: false
   steps:
-    - name: Скачать сборку
-      uses: actions/download-artifact@v4
+    - uses: actions/checkout@v4
+    - uses: actions/download-artifact@v4
       with:
         name: dist
         path: dist
-    - name: Подготовить статику
-      run: node tools/site/prepare-static.mjs
-    - name: Настроить Pages
-      uses: actions/configure-pages@v5
-    - name: Загрузить артефакт
-      uses: actions/upload-pages-artifact@v3
+    - run: node tools/site/prepare-static.mjs
+    - uses: actions/configure-pages@v5
+    - uses: actions/upload-pages-artifact@v3
       with:
         path: dist/apps/demo/browser
-    - name: Опубликовать
-      id: deployment
+    - id: deployment
       uses: actions/deploy-pages@v4
 ```
 
-Один раз вручную: Settings → Pages → Build and deployment → Source:
-**GitHub Actions**. Секретов и отдельного токена нет; `npm ci` в деплое не нужен —
-`dist` приходит из build-джобы, а `prepare-static` использует только Node.
+`checkout` нужен, чтобы взять `tools/site/prepare-static.mjs` и его константы;
+`contents: read` обязателен в джобе, потому что `permissions` на уровне джобы
+заменяют общие.
+`concurrency.group: pages` выстраивает деплои в очередь: параллельные публикации в
+Pages не нужны.
 
-Откат: перезапуск старого запуска workflow (или деплой коммита до правки) —
-Pages хранит историю деплоев. GitLab-пайплайн деплой не дублирует.
+Один раз вручную: Settings → Pages → Build and deployment → Source:
+**GitHub Actions**. Секретов и отдельного токена нет. Откат — перезапуск старого
+запуска workflow (или деплой коммита до правки): Pages хранит историю деплоев.
+GitLab-пайплайн деплой не дублирует.
 
 ## Проверка после деплоя
 

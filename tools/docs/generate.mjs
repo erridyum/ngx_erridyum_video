@@ -13,7 +13,8 @@
  * серверная конфигурация, в браузерный бандл он не попадает.
  *
  * Что делает генератор:
- *   - переписывает относительные ссылки на README в `/<локаль>/docs/...`;
+ *   - переписывает относительные ссылки на README в `<SITE_BASE>/<локаль>/docs/.../`
+ *     (на GitHub Pages — `/ngx_erridyum_video/en/docs/core/`);
  *   - ссылки на приватный репозиторий (GitHub/GitLab) не выводит: известные
  *     README-ссылки ведут на внутренние страницы, остальные остаются текстом;
  *   - проставляет заголовкам якоря (id) и проверяет, что ссылки на якоря живут;
@@ -43,6 +44,7 @@ import {
   safeDecode,
   splitOnce,
 } from './lib/readme-links.mjs';
+import { SITE_BASE } from '../site/site.constants.mjs';
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -196,6 +198,8 @@ async function buildPage({ locale, pkg, brick, source, route }, docsMap) {
     locale,
     sourcePath,
     docsMap,
+    publicBase: SITE_BASE,
+    trailingSlash: true,
     ids: new Set(),
     headings: [],
     warnings: [],
@@ -391,6 +395,7 @@ function validatePages(pages) {
     }
 
     const linkPattern = /<a\s[^>]*href="([^"]*)"/g;
+    const prefix = `${SITE_BASE}/${page.locale}/`;
     let match;
 
     while ((match = linkPattern.exec(page.html))) {
@@ -402,13 +407,11 @@ function validatePages(pages) {
         continue;
       }
 
-      if (!href.startsWith(`/${page.locale}/`)) continue;
+      if (!href.startsWith(prefix)) continue;
 
       checked += 1;
-      const [route, hash = ''] = splitOnce(
-        href.slice(page.locale.length + 2),
-        '#',
-      );
+      const [rawRoute, hash = ''] = splitOnce(href.slice(prefix.length), '#');
+      const route = rawRoute.replace(/\/+$/, '');
       const target = byKey.get(`${page.locale}/${route}`);
 
       if (!target) {

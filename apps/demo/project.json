@@ -12,7 +12,8 @@
       "inputs": [
         "{workspaceRoot}/projects/**/README.md",
         "{workspaceRoot}/projects/**/README.en.md",
-        "{workspaceRoot}/tools/docs/**/*"
+        "{workspaceRoot}/tools/docs/**/*",
+        "{workspaceRoot}/tools/site/site.constants.mjs"
       ],
       "outputs": [
         "{workspaceRoot}/apps/demo/public/docs-content",
@@ -29,7 +30,7 @@
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/apps/demo",
-        "baseHref": "/",
+        "baseHref": "/ngx_erridyum_video/",
         "outputMode": "static",
         "server": "apps/demo/src/main.server.ts",
         "browser": "apps/demo/src/main.ts",
@@ -89,17 +90,12 @@
         "command": "node tools/site/prepare-static.mjs"
       }
     },
-    "serve-static": {
+    "serve-pages": {
       "continuous": true,
-      "executor": "@nx/web:file-server",
-      "readyWhen": {
-        "signal": true
-      },
+      "executor": "nx:run-commands",
       "dependsOn": ["prepare-static"],
       "options": {
-        "staticFilePath": "dist/apps/demo/browser",
-        "spa": true,
-        "watch": false
+        "command": "node tools/site/serve-pages.mjs"
       }
     }
   }

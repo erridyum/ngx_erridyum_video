@@ -14,7 +14,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 
 import { LocaleService } from '../../../i18n/services/locale.service';
-import { SITE_NAME } from '../../../constants/site.constants';
+import { SITE_BASE, SITE_NAME } from '../../../constants/site.constants';
 import { SeoService } from '../../../services/seo.service';
 import { splitOnce } from '../../../utils/split-once.util';
 import { DocsLayoutComponent } from '../../components/docs-layout/docs-layout';
@@ -140,8 +140,29 @@ export class DocsPage {
 
     if (href.startsWith('/')) {
       event.preventDefault();
-      void this.router.navigateByUrl(href);
+      void this.router.navigateByUrl(this.normalizeContentHref(href));
     }
+  }
+
+  /**
+   * Приводит ссылку из README к виду, который понимает роутер.
+   *
+   * Ссылки собраны с подпутём GitHub Pages (`/ngx_erridyum_video/en/docs/core/`),
+   * а `routerLink` добавляет базу сам, поэтому префикс отрезаем. Завершающий
+   * слэш тоже убираем: `navigateByUrl` разбирает строку без нормализации
+   * `Location` (она срезает слэш только при переходах по адресу), и пустой
+   * последний сегмент `/en/docs/core/` не находит маршрут. На своём домене
+   * без подпути `SITE_BASE` пустой — слэш всё равно нормализуется.
+   */
+  private normalizeContentHref(href: string): string {
+    const [pathAndQuery, hash = ''] = splitOnce(href, '#');
+    const [rawPathname, query = ''] = splitOnce(pathAndQuery, '?');
+    const pathname = rawPathname.startsWith(`${SITE_BASE}/`)
+      ? rawPathname.slice(SITE_BASE.length)
+      : rawPathname;
+    const normalized = pathname.replace(/\/+$/, '') || '/';
+
+    return `${normalized}${query ? `?${query}` : ''}${hash ? `#${hash}` : ''}`;
   }
 
   private scrollToFragment(): void {

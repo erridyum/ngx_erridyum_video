@@ -27,10 +27,11 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 (`README.md` + `README.en.md`), а на npm уходит только английский README со ссылкой на
 русскую версию на сайте — его собирает скрипт `docs:pack`.
 
-**Дальше — шаг 2:** переезд сайта на GitHub Pages. Адрес известен заранее —
-`https://erridyum.github.io/ngx_erridyum_video/`, поэтому `SITE_URL` и `homepage`
-в манифестах больше не ждут покупки домена; после первого деплоя шаг 3
-разблокирован.
+**Переезд на GitHub Pages:** адрес — `https://erridyum.github.io/ngx_erridyum_video/`.
+Базовый путь и ссылки, `404.html`/`.nojekyll`, sitemap/robots, локальный
+`serve-pages` и деплой из GitHub Actions готовы; первый запуск — при пуше в
+`master`. **Дальше:** проверка живых адресов, затем шаг 3 — `homepage` в
+манифестах, README и публикация пакетов.
 
 ## Шаг 1. Разблокировать остальное
 
@@ -112,8 +113,8 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 ## Шаг 2. Сайт-документация в `apps/demo`
 
 **Требует шаг 1:** решения приняты (вариант А, GitHub Pages, мультиязычность).
-Сайт уже собирается и пререндерится локально; осталось переехать на Pages: базовый
-путь, ссылки, деплой и проверка живых адресов.
+Сайт собирается и пререндерится; переезд на Pages выполнен: базовый путь и ссылки,
+статика для Pages, локальный `serve-pages` и деплой из Actions.
 
 Одно приложение: главная, примеры кирпичей и API-справка. Никакого `/demo/`-префикса
 и отдельной статики — всё на одном origin и с общим сайдбаром.
@@ -162,50 +163,54 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       маршрутов (демо). Глубокие ссылки (`/en`, `/en/docs`, `/ru/docs/core`,
       `/en/docs/controls/play-button/api`) локально отвечают 200. После переезда
       `baseHref` станет `/ngx_erridyum_video/` — см. пункт ниже.
-- [ ] **Адрес и базовый путь GitHub Pages.** Сайт живёт по
+- [x] **Адрес и базовый путь GitHub Pages.** Сайт живёт по
       `https://erridyum.github.io/ngx_erridyum_video/`, то есть под подпутём:
       `baseHref` в `apps/demo/project.json` → `/ngx_erridyum_video/`; `SITE_URL`
       в `apps/demo/src/app/constants/site.constants.ts` →
       `https://erridyum.github.io/ngx_erridyum_video` (без хвостового слэша);
-      `SITE_BASE` — для генератора и разбора README-ссылок. После этого canonical,
-      hreflang, Open Graph и JSON-LD становятся абсолютными. При переименовании
-      репозитория меняются и адрес, и база — правки в трёх местах.
-      _Блокирует:_ остальные пункты переезда.
-- [ ] **Ссылки под подпутём.** Генератор (`tools/docs/generate.mjs`) получает
+      `SITE_BASE` — для генератора и разбора README-ссылок; те же значения для
+      Node-скриптов — в `tools/site/site.constants.mjs`. Canonical, hreflang,
+      Open Graph и JSON-LD стали абсолютными. При переименовании репозитория
+      правятся `baseHref` и две пары констант; `prepare-static` сверяет их на
+      сборке.
+- [x] **Ссылки под подпутём.** Генератор (`tools/docs/generate.mjs`) берёт
       `SITE_BASE` и пишет внутренние ссылки вида
       `/ngx_erridyum_video/en/docs/core/`; `DocsPage.onContentClick` отрезает базу
-      перед `navigateByUrl`; `docs:pack` получает `SITE_URL` с подпутём; корневой
-      README и `homepage` в шести манифестах — на адрес Pages. Проверить, что
-      `routerLink`/`navigateByUrl` добавляют базу сами (Angular делает это через
-      `APP_BASE_HREF`), а `docs-content` при клиентском переходе грузится от
-      `document.baseURI`, а не от корня домена.
-- [ ] **Завершающий слэш.** GitHub Pages отдаёт 301 на `/...` для каталогов
-      (проверено на `mdn.github.io`), поэтому canonical, hreflang, sitemap и ссылки
-      в README нормализуются к виду `/en/docs/core/`. После нормализации заново
-      прогнать пререндер и проверить, что серверный HTML и первый клиентский
-      рендер совпадают.
-- [ ] **Статика для Pages.** `demo:prepare-static` дополнительно кладёт `404.html`
-      (shell для неизвестных путей), `.nojekyll` и раскладывает shell по каталогам
-      демо-маршрутов (уже сделано). Артефакт деплоя — только
-      `dist/apps/demo/browser` (~6 МБ при лимите 1 ГБ). Все 54 пререндеренные
-      страницы и 38 каталогов демо должны отдаваться 200.
-- [ ] **Локальная проверка под подпутём.** `tools/site/serve-pages.mjs` — Node-сервер
+      и завершающий слэш перед `navigateByUrl` — без этого пустой последний
+      сегмент не находит маршрут и `**` уводит на главную; `docs:pack` получает
+      `SITE_URL` с подпутём. `routerLink` добавляет базу сам (через
+      `APP_BASE_HREF`), `docs-content` грузится от `document.baseURI`.
+      _Осталось в шаге 3:_ ссылки в корневом README и `homepage` в шести
+      манифестах.
+- [x] **Завершающий слэш.** GitHub Pages отдаёт 301 на `/...` для каталогов,
+      поэтому canonical, hreflang, sitemap и ссылки в README нормализуются к виду
+      `/en/docs/core/`: `SeoService.absolute` добавляет слэш, а `prepare-static`
+      проверяет его на всех 54 страницах. Адресная строка после клиентского
+      перехода остаётся без слэша — так её нормализует Angular; серверный HTML и
+      первый клиентский рендер совпадают (hydration без `NG05xx`).
+- [x] **Статика для Pages.** `demo:prepare-static` кладёт `404.html` (shell для
+      неизвестных путей), `.nojekyll`, `sitemap.xml` (54 адреса) и `robots.txt`,
+      раскладывает shell по 38 каталогам демо-маршрутов и проверяет SEO-теги всех
+      54 пререндеренных страниц. Артефакт деплоя — только
+      `dist/apps/demo/browser` (~6 МБ при лимите 1 ГБ).
+- [x] **Локальная проверка под подпутём.** `tools/site/serve-pages.mjs` — Node-сервер
       без зависимостей: префикс `/ngx_erridyum_video/`, `index.html` для каталогов,
-      `404.html` для остального. Цель `demo:serve-pages` заменяет `serve-static`
-      (у него база `/`). Отдельно проверить `nx serve` под `baseHref`: ассеты и
-      `docs-content` должны отдаваться под подпутём, иначе включить `servePath`
-      или отдельную development-базу.
-- [ ] **Деплой из GitHub Actions.** Джоба `deploy` после зелёного `build` (в `ci.yml`
-      или отдельном `pages.yml`): `permissions: pages: write, id-token: write`,
-      `environment: github-pages`, только `push` в `master`; шаги
-      `actions/configure-pages` → `actions/upload-pages-artifact`
-      (`dist/apps/demo/browser`) → `actions/deploy-pages`. Один раз включить
-      Settings → Pages → Source: GitHub Actions. Секретов нет, `npm ci` в деплое
-      не нужен: артефакт из build-джобы плюс `node tools/site/prepare-static.mjs`.
-- [ ] **SEO и ограничения Pages.** `sitemap.xml` (54 адреса с базой и слэшем) и
+      301 на каталог без слэша, `404.html` для остального, JSON с
+      `application/json`. Цель `demo:serve-pages` заменила `serve-static` (у него
+      база `/`). `nx serve` под `baseHref` берёт `servePath` из сборки и отдаёт под
+      подпутём и ассеты, и `docs-content`.
+- [x] **Деплой из GitHub Actions.** Джоба `deploy` в `.github/workflows/ci.yml`
+      после зелёного `build`, только `push` в `master`: права `contents: read`,
+      `pages: write`, `id-token: write`, `environment: github-pages`,
+      `concurrency: pages`; шаги `checkout` → `actions/download-artifact` (dist) →
+      `node tools/site/prepare-static.mjs` → `actions/configure-pages` →
+      `actions/upload-pages-artifact` (`dist/apps/demo/browser`) →
+      `actions/deploy-pages`. Pages включён вручную: Settings → Pages → Source:
+      GitHub Actions. Секретов нет, `npm ci` в деплое не нужен.
+- [x] **SEO и ограничения Pages.** `sitemap.xml` (54 адреса с базой и слэшем) и
       `robots.txt` с `Sitemap:` генерируются в `prepare-static`; неизвестный путь
-      отдаёт `404.html` со статусом 404 (soft-404) — приложение показывает
-      «не найдено», это осознанное ограничение. Записать лимиты: публичный
+      отдаёт `404.html` со статусом 404 (soft-404) и приложение уводит на главную —
+      осознанное ограничение. Лимиты записаны в `docs/deployment.md`: публичный
       репозиторий, 1 ГБ сайта, 100 ГБ трафика в месяц, 10 сборок в час, нет
       `Cache-Control` и security-заголовков, нет rewrite.
 - [ ] **Проверить после деплоя:** `/`, `/en/`, `/ru/`, `/en/docs/`, `/en/docs/core/`,

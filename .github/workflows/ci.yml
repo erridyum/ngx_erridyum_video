@@ -20,6 +20,8 @@ concurrency:
 #   format ┘   → build
 # audit и format дешёвые (~2 c) и падают первыми; lint и build дорогие и идут
 # параллельно. Команды — npm-скрипты из package.json, те же, что в GitLab CI.
+# deploy — только на push в master и после зелёного build: публикует статику в
+# GitHub Pages. GitLab-пайплайн деплой не дублирует.
 jobs:
   audit:
     name: audit
@@ -109,3 +111,48 @@ jobs:
           name: dist
           path: dist/
           retention-days: 7
+
+  # Публикация — только из master и только после зелёного build. Артефакт
+  # приходит из build-джобы, npm ci здесь не нужен: prepare-static — это Node
+  # без зависимостей. Один раз вручную включить Settings → Pages → Source:
+  # GitHub Actions, иначе configure-pages упадёт.
+  deploy:
+    name: deploy
+    needs: [build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+
+      - name: Prepare static files
+        run: node tools/site/prepare-static.mjs
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/apps/demo/browser
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
