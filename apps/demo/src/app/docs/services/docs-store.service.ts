@@ -9,7 +9,7 @@ import {
 import { isLocale } from '../../i18n/utils/is-locale.util';
 import type { DocsIndex } from '../interfaces/docs-index.interface';
 import type { DocsPageData } from '../interfaces/docs-page-data.interface';
-import { DOCS_CONTENT_SOURCE } from '../tokens/docs-content-source.token';
+import { DOCS_CONTENT_SOURCE } from '../../tokens/docs-content-source.token';
 import { DocsService } from './docs.service';
 
 /** Ключ страницы в источнике и в `TransferState`: `<локаль>/<пакет>[/<кирпич>]`. */

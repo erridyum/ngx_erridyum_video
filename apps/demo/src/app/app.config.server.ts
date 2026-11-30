@@ -7,7 +7,7 @@ import {
   DOCS_INDEXES,
   DOCS_PAGES,
 } from './docs/generated/docs-content.generated';
-import { DOCS_CONTENT_SOURCE } from './docs/tokens/docs-content-source.token';
+import { DOCS_CONTENT_SOURCE } from './tokens/docs-content-source.token';
 
 /**
  * Серверная конфигурация нужна только для пререндера на сборке.

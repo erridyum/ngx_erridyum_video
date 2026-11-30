@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-import type { DocsContentSource } from '../interfaces/docs-content-source.interface';
+import type { DocsContentSource } from '../docs/interfaces/docs-content-source.interface';
 
 /**
  * Серверный источник документации.
