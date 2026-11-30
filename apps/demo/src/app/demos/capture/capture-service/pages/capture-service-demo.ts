@@ -10,14 +10,14 @@ import {
 } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { CaptureService } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { CaptureService } from '@erridyum/ngx-video-capture';
 import type {
   CaptureError,
   CaptureFrameOptions,
   ClipRecording,
   ClipRecordingState,
-} from '@erst_dev/ngx-video-capture';
+} from '@erridyum/ngx-video-capture';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
@@ -88,7 +88,7 @@ export class CaptureServiceDemo {
   protected readonly code = {
     frame: `// capture-demo.component.ts
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
-import { CaptureService } from '@erst_dev/ngx-video-capture';
+import { CaptureService } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-capture-demo',
@@ -117,7 +117,7 @@ export class CaptureDemoComponent {
 
     record: `// capture-demo.component.ts
 import { signal } from '@angular/core';
-import type { ClipRecording } from '@erst_dev/ngx-video-capture';
+import type { ClipRecording } from '@erridyum/ngx-video-capture';
 
 protected readonly recording = signal<ClipRecording | null>(null);
 

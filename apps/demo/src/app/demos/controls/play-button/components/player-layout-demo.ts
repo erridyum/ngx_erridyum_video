@@ -5,8 +5,8 @@ import {
   input,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { PlayButtonComponent } from '@erridyum/ngx-video-controls';
 
 /**
  * Плеер с кнопкой PlayButton в одной из двух раскладок:

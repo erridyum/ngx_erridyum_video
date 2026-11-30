@@ -1,4 +1,4 @@
-import type { VideoState } from '@erst_dev/ngx-video-core';
+import type { VideoState } from '@erridyum/ngx-video-core';
 
 /** Человекочитаемые подписи для значений `VideoState`. */
 export const STATE_LABELS: Readonly<Record<VideoState, string>> = {

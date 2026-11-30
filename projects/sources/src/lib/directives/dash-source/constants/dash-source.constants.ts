@@ -1,4 +1,4 @@
-import type { VideoErrorCode } from '@erst_dev/ngx-video-core';
+import type { VideoErrorCode } from '@erridyum/ngx-video-core';
 
 /** Событие dash.js: поток инициализирован, уровни доступны. */
 export const DASH_EVENT_STREAM_INITIALIZED = 'streamInitialized';

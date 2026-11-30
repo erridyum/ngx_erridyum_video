@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-capture
+# @erridyum/ngx-video-capture
 
 Frame capture, clip recording and GIF creation from an already playing `<video>`
 for the `ngx-video` player. `CaptureService` receives a native
@@ -27,7 +27,7 @@ documentation site.
 ## Requirements
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer dependency, for working together with
+- `@erridyum/ngx-video-core` (peer dependency, for working together with
   `VideoService` and error types)
 - A browser with Canvas and `MediaRecorder` for clip recording
 
@@ -37,15 +37,15 @@ monorepo it is wired through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-capture
+npm install @erridyum/ngx-video-capture
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { CaptureService } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { CaptureService } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',
@@ -325,4 +325,4 @@ MIT
 
 ---
 
-Core documentation: [@erst_dev/ngx-video-core](../core/README.md).
+Core documentation: [@erridyum/ngx-video-core](../core/README.md).

@@ -15,12 +15,12 @@
     "skipDefaultLibCheck": true,
     "strict": false,
     "paths": {
-      "@erst_dev/ngx-video-capture": ["./projects/capture/src/index.ts"],
-      "@erst_dev/ngx-video-controls": ["./projects/controls/src/index.ts"],
-      "@erst_dev/ngx-video-core": ["./projects/core/src/index.ts"],
-      "@erst_dev/ngx-video-extras": ["./projects/extras/src/index.ts"],
-      "@erst_dev/ngx-video-sources": ["./projects/sources/src/index.ts"],
-      "@erst_dev/ngx-video-timeline": ["./projects/timeline/src/index.ts"]
+      "@erridyum/ngx-video-capture": ["./projects/capture/src/index.ts"],
+      "@erridyum/ngx-video-controls": ["./projects/controls/src/index.ts"],
+      "@erridyum/ngx-video-core": ["./projects/core/src/index.ts"],
+      "@erridyum/ngx-video-extras": ["./projects/extras/src/index.ts"],
+      "@erridyum/ngx-video-sources": ["./projects/sources/src/index.ts"],
+      "@erridyum/ngx-video-timeline": ["./projects/timeline/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

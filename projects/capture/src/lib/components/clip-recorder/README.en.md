@@ -7,7 +7,7 @@ and the `maxDuration` limit, and hands the finished `Blob` out through the
 
 Selector: `ngx-clip-recorder`.
 
-> **PRO.** The component is part of the paid `@erst_dev/ngx-video-capture` package.
+> **PRO.** The component is part of the paid `@erridyum/ngx-video-capture` package.
 
 ## Purpose and responsibilities
 
@@ -36,17 +36,17 @@ Selector: `ngx-clip-recorder`.
 ## Import
 
 ```ts
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { ClipRecorderIndicatorContext } from '@erst_dev/ngx-video-capture';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { ClipRecorderIndicatorContext } from '@erridyum/ngx-video-capture';
 ```
 
 ## Usage
 
 ```ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',

@@ -28,7 +28,7 @@
 ## Импорт
 
 ```ts
-import { SpeedControlComponent } from '@erst_dev/ngx-video-extras';
+import { SpeedControlComponent } from '@erridyum/ngx-video-extras';
 ```
 
 ## Использование
@@ -43,8 +43,8 @@ import { SpeedControlComponent } from '@erst_dev/ngx-video-extras';
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { SpeedControlComponent } from '@erst_dev/ngx-video-extras';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { SpeedControlComponent } from '@erridyum/ngx-video-extras';
 
 @Component({
   selector: 'app-player',

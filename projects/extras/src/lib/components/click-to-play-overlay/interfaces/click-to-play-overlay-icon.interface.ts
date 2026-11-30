@@ -1,4 +1,4 @@
-import type { VideoState } from '@erst_dev/ngx-video-core';
+import type { VideoState } from '@erridyum/ngx-video-core';
 
 /**
  * Контекст, доступный в пользовательском шаблоне иконки

@@ -1,4 +1,4 @@
-import type { VideoErrorCode } from '@erst_dev/ngx-video-core';
+import type { VideoErrorCode } from '@erridyum/ngx-video-core';
 
 /** Событие hls.js: манифест разобран, уровни доступны. */
 export const HLS_EVENT_MANIFEST_PARSED = 'hlsManifestParsed';

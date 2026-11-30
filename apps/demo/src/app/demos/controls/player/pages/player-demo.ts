@@ -10,14 +10,14 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import {
   BufferingIndicatorComponent,
   FullscreenButtonComponent,
   PlayButtonComponent,
   TimeDisplayComponent,
   VolumeSliderComponent,
-} from '@erst_dev/ngx-video-controls';
+} from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';

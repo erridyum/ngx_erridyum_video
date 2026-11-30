@@ -7,7 +7,7 @@ import {
   formatTime,
   type VideoError,
   type VideoState,
-} from '@erst_dev/ngx-video-core';
+} from '@erridyum/ngx-video-core';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DocsLayoutComponent } from '../../../../docs/components/docs-layout/docs-layout';
@@ -47,7 +47,7 @@ export class VideoServiceDemo {
   protected readonly code = {
     setup: `// player.component.ts
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 
 @Component({
   selector: 'app-player',

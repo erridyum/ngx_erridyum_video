@@ -4,7 +4,7 @@
 
 ## 1. О проекте
 
-Экосистема Angular-библиотек для видео-плеера под брендом `@erst_dev/ngx-video-*`.
+Экосистема Angular-библиотек для видео-плеера под брендом `@erridyum/ngx-video-*`.
 
 **Философия:** набор переиспользуемых «кирпичей» (компонентов, директив, сервисов),
 из которых разработчик собирает кастомный плеер любой сложности.
@@ -38,7 +38,7 @@
 - **RxJS 7+** (для потоков событий и операторов)
 - **Nx 24+** монорепозиторий
 - **SCSS** для стилей
-- **npm** для публикации (scope: `@erst_dev`)
+- **npm** для публикации (scope: `@erridyum`)
 - **ESLint** для линтинга (уже настроен Nx)
 
 ---
@@ -46,18 +46,18 @@
 ## 3. Архитектура монорепо
 
 ```
-ngx-erst-dev-video/               ← корень (имя папки на компе)
+ngx-erridyum-video/               ← корень (имя папки на компе)
 ├── CONTEXT.md                    ← локальная точка входа
-├── package.json                  ← корневой (name: ngx-erst-dev-video)
+├── package.json                  ← корневой (name: ngx-erridyum-video)
 ├── nx.json
 ├── tsconfig.base.json
 ├── projects/
-│   ├── core/                     → @erst_dev/ngx-video-core
-│   ├── controls/                 → @erst_dev/ngx-video-controls
-│   ├── timeline/                 → @erst_dev/ngx-video-timeline
-│   ├── extras/                   → @erst_dev/ngx-video-extras
-│   ├── sources/                  → @erst_dev/ngx-video-sources
-│   └── capture/                  → @erst_dev/ngx-video-capture (PRO)
+│   ├── core/                     → @erridyum/ngx-video-core
+│   ├── controls/                 → @erridyum/ngx-video-controls
+│   ├── timeline/                 → @erridyum/ngx-video-timeline
+│   ├── extras/                   → @erridyum/ngx-video-extras
+│   ├── sources/                  → @erridyum/ngx-video-sources
+│   └── capture/                  → @erridyum/ngx-video-capture (PRO)
 └── apps/
     └── demo/                     ← демо-сайт + песочница
 ```
@@ -79,7 +79,7 @@ capture (зависит от core) — PRO, платный
 ```
 
 Каждый пакет **ссылается** на core через peerDependencies, а не включает его код.
-Установка пользователем: `npm install @erst_dev/ngx-video-controls` автоматически тянет core.
+Установка пользователем: `npm install @erridyum/ngx-video-controls` автоматически тянет core.
 
 ### Демо-приложение
 
@@ -456,9 +456,9 @@ projects/controls/src/
 
 ### Авторство и лицензия
 
-**Автор:** Eric Abramyan (`erst_dev`)
-**GitHub:** https://github.com/erstdev
-**npm scope:** `@erst_dev`
+**Автор:** Eric Abramyan (`erridyum`)
+**GitHub:** https://github.com/erridyum
+**npm scope:** `@erridyum`
 **Лицензия:** MIT
 
 Все пакеты экосистемы публикуются под MIT. Файл `LICENSE` в корне репозитория

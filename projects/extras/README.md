@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-extras
+# @erridyum/ngx-video-extras
 
 Дополнительные кирпичи для плеера `ngx-video`: оверлей первого запуска, ошибки,
 скорость, клавиатура, жесты и субтитры. Каждый кирпич — самостоятельный
@@ -22,7 +22,7 @@
 ## Требования
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer-зависимость)
+- `@erridyum/ngx-video-core` (peer-зависимость)
 
 Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
 подключается через `paths` в `tsconfig.base.json`.
@@ -30,15 +30,15 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-extras
+npm install @erridyum/ngx-video-extras
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ClickToPlayOverlayComponent } from '@erst_dev/ngx-video-extras';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ClickToPlayOverlayComponent } from '@erridyum/ngx-video-extras';
 
 @Component({
   selector: 'app-player',
@@ -98,4 +98,4 @@ MIT
 
 ---
 
-Документация ядра: [@erst_dev/ngx-video-core](../core/README.md).
+Документация ядра: [@erridyum/ngx-video-core](../core/README.md).

@@ -1,5 +1,5 @@
 {
-  "name": "@erst_dev/ngx-video-sources",
+  "name": "@erridyum/ngx-video-sources",
   "version": "1.0.0",
   "description": "HLS and DASH streaming sources plus a quality switcher for Angular video players built on ngx-video.",
   "keywords": [
@@ -17,17 +17,17 @@
   "author": "Eric Abramyan",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/erstdev/ngx_erst_dev_video/issues"
+    "url": "https://github.com/erridyum/ngx_erridyum_video/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erstdev/ngx_erst_dev_video.git",
+    "url": "git+https://github.com/erridyum/ngx_erridyum_video.git",
     "directory": "projects/sources"
   },
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@erst_dev/ngx-video-core": "^1.0.0",
+    "@erridyum/ngx-video-core": "^1.0.0",
     "dashjs": "^5.3.0",
     "hls.js": "^1.7.4"
   },

@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-capture
+# @erridyum/ngx-video-capture
 
 Захват кадров, запись фрагментов и GIF из уже играющего `<video>` для плеера
 `ngx-video`. `CaptureService` получает нативный `HTMLVideoElement`, снимает данные
@@ -24,7 +24,7 @@
 ## Требования
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer-зависимость, для совместной работы с
+- `@erridyum/ngx-video-core` (peer-зависимость, для совместной работы с
   `VideoService` и типами ошибок)
 - Браузер с Canvas и `MediaRecorder` для записи клипа
 
@@ -34,15 +34,15 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-capture
+npm install @erridyum/ngx-video-capture
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { CaptureService } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { CaptureService } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',
@@ -315,4 +315,4 @@ MIT
 
 ---
 
-Документация ядра: [@erst_dev/ngx-video-core](../core/README.md).
+Документация ядра: [@erridyum/ngx-video-core](../core/README.md).

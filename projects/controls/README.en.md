@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-controls
+# @erridyum/ngx-video-controls
 
 Ready-made controls for the `ngx-video` player. Each component is a self-contained
 building block: state comes in through inputs, actions go out through outputs, and
@@ -24,7 +24,7 @@ the site it opens in the `/docs` section.
 ## Requirements
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer dependency)
+- `@erridyum/ngx-video-core` (peer dependency)
 
 The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
 monorepo it is wired up through `paths` in `tsconfig.base.json`.
@@ -32,15 +32,15 @@ monorepo it is wired up through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-controls
+npm install @erridyum/ngx-video-controls
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { PlayButtonComponent } from '@erridyum/ngx-video-controls';
 
 @Component({
   selector: 'app-player',
@@ -119,8 +119,8 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { BufferingIndicatorComponent, FullscreenButtonComponent, PlayButtonComponent, TimeDisplayComponent, VolumeSliderComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { BufferingIndicatorComponent, FullscreenButtonComponent, PlayButtonComponent, TimeDisplayComponent, VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 
 @Component({
   selector: 'app-player',
@@ -282,4 +282,4 @@ MIT
 
 ---
 
-Core documentation: [@erst_dev/ngx-video-core](../core/README.md).
+Core documentation: [@erridyum/ngx-video-core](../core/README.md).

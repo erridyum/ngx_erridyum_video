@@ -26,7 +26,7 @@ Selector: `ngx-chapter-markers`.
 ## Import
 
 ```ts
-import { ChapterMarkersComponent, type ChapterInterface } from '@erst_dev/ngx-video-timeline';
+import { ChapterMarkersComponent, type ChapterInterface } from '@erridyum/ngx-video-timeline';
 ```
 
 ## Usage

@@ -23,7 +23,7 @@ Selector: `ngx-fullscreen-button`.
 ## Import
 
 ```ts
-import { FullscreenButtonComponent } from '@erst_dev/ngx-video-controls';
+import { FullscreenButtonComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Usage

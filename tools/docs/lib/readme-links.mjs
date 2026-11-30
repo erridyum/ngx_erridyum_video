@@ -29,10 +29,10 @@ export const PACKAGE_ORDER = [
  * пользовательскую документацию: README используют относительные пути, а
  * генератор переписывает их на внутренние маршруты `/docs/...`.
  */
-const PRIVATE_REPO = 'erstdev/ngx_erst_dev_video';
+const PRIVATE_REPO = 'erridyum/ngx_erridyum_video';
 export const PRIVATE_REPO_URL_PATTERNS = [
   new RegExp(`https?://github\\.com/${PRIVATE_REPO}(?:[/?#]|$)`, 'i'),
-  /https?:\/\/gitlab\.com\/erst_dev\/ngx_erst_dev_video(?:[/?#]|$)/i,
+  /https?:\/\/gitlab\.com\/erridyum\/ngx_erridyum_video(?:[/?#]|$)/i,
 ];
 
 /** Проверяет, ведёт ли ссылка на приватный репозиторий проекта. */
@@ -200,7 +200,7 @@ export function rewriteHref(rawHref, context) {
 /** GitHub-ссылка на README превращается во внутренний маршрут `/docs/...`. */
 function githubUrlToRoute(href, context) {
   const match = href.match(
-    /^https?:\/\/github\.com\/erstdev\/ngx_erst_dev_video\/(?:blob|tree)\/[^/]+\/([^?#]+)(?:\?[^#]*)?(#.*)?$/i,
+    /^https?:\/\/github\.com\/erridyum\/ngx_erridyum_video\/(?:blob|tree)\/[^/]+\/([^?#]+)(?:\?[^#]*)?(#.*)?$/i,
   );
 
   if (!match) return null;

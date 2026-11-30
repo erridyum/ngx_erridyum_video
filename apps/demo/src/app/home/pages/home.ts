@@ -50,12 +50,12 @@ export class Home {
   }
 
   protected readonly installCode =
-    'npm install @erst_dev/ngx-video-core @erst_dev/ngx-video-controls';
+    'npm install @erridyum/ngx-video-core @erridyum/ngx-video-controls';
 
   protected readonly usageCode = [
     "import { Component, inject } from '@angular/core';",
-    "import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';",
-    "import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';",
+    "import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';",
+    "import { PlayButtonComponent } from '@erridyum/ngx-video-controls';",
     '',
     '@Component({',
     "  selector: 'app-player',",

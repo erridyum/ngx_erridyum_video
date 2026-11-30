@@ -8,7 +8,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'core',
     title: 'Core',
-    pkg: '@erst_dev/ngx-video-core',
+    pkg: '@erridyum/ngx-video-core',
     docsPath: 'docs/core',
     demos: [
       {
@@ -22,7 +22,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'controls',
     title: 'Controls',
-    pkg: '@erst_dev/ngx-video-controls',
+    pkg: '@erridyum/ngx-video-controls',
     docsPath: 'docs/controls',
     demos: [
       {
@@ -67,7 +67,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'timeline',
     title: 'Timeline',
-    pkg: '@erst_dev/ngx-video-timeline',
+    pkg: '@erridyum/ngx-video-timeline',
     docsPath: 'docs/timeline',
     demos: [
       {
@@ -93,7 +93,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'extras',
     title: 'Extras',
-    pkg: '@erst_dev/ngx-video-extras',
+    pkg: '@erridyum/ngx-video-extras',
     docsPath: 'docs/extras',
     demos: [
       {
@@ -137,7 +137,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'sources',
     title: 'Sources',
-    pkg: '@erst_dev/ngx-video-sources',
+    pkg: '@erridyum/ngx-video-sources',
     docsPath: 'docs/sources',
     demos: [
       {
@@ -163,7 +163,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
     id: 'capture',
     title: 'Capture',
-    pkg: '@erst_dev/ngx-video-capture',
+    pkg: '@erridyum/ngx-video-capture',
     docsPath: 'docs/capture',
     pro: true,
     demos: [

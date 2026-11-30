@@ -1,4 +1,4 @@
-import type { CaptureFrameType } from '@erst_dev/ngx-video-capture';
+import type { CaptureFrameType } from '@erridyum/ngx-video-capture';
 
 import { FRAME_EXTENSIONS } from '../constants/screenshot-button-demo.constants';
 

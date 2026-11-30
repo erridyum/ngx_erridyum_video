@@ -17,12 +17,12 @@ Headless-библиотеки для видео-плеера в Angular. Не м
 
 | Пакет                          | Версия | Статус   | Что внутри                                                                                                                                                     |
 | ------------------------------ | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@erst_dev/ngx-video-core`     | 1.0.0  | ✅ готов | `VideoService`, `VideoDirective`, типы состояния, `formatTime`                                                                                                 |
-| `@erst_dev/ngx-video-controls` | 1.0.0  | ✅ готов | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
-| `@erst_dev/ngx-video-timeline` | 1.0.0  | ✅ готов | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
-| `@erst_dev/ngx-video-extras`   | 1.0.0  | ✅ готов | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
-| `@erst_dev/ngx-video-sources`  | 1.0.0  | ✅ готов | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
-| `@erst_dev/ngx-video-capture`  | 1.0.0  | 💰 PRO   | `CaptureService` (готов), `ScreenshotButtonComponent` (готов), `ClipRecorderComponent` (готов)                                                                 |
+| `@erridyum/ngx-video-core`     | 1.0.0  | ✅ готов | `VideoService`, `VideoDirective`, типы состояния, `formatTime`                                                                                                 |
+| `@erridyum/ngx-video-controls` | 1.0.0  | ✅ готов | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
+| `@erridyum/ngx-video-timeline` | 1.0.0  | ✅ готов | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
+| `@erridyum/ngx-video-extras`   | 1.0.0  | ✅ готов | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
+| `@erridyum/ngx-video-sources`  | 1.0.0  | ✅ готов | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
+| `@erridyum/ngx-video-capture`  | 1.0.0  | 💰 PRO   | `CaptureService` (готов), `ScreenshotButtonComponent` (готов), `ClipRecorderComponent` (готов)                                                                 |
 
 Пакеты пока не опубликованы в npm: готовится версия `1.0.0`. Внутри монорепо они
 подключаются через `paths` в `tsconfig.base.json`.
@@ -75,14 +75,14 @@ Pre-commit-хук (`husky` + `lint-staged`) прогоняет линтер то
 ## Структура репозитория
 
 ```
-ngx-erst-dev-video/
+ngx-erridyum-video/
 ├── projects/
-│   ├── core/          ← @erst_dev/ngx-video-core
-│   ├── controls/      ← @erst_dev/ngx-video-controls
-│   ├── capture/       ← @erst_dev/ngx-video-capture (PRO)
-│   ├── extras/        ← @erst_dev/ngx-video-extras
-│   ├── sources/       ← @erst_dev/ngx-video-sources
-│   └── timeline/      ← @erst_dev/ngx-video-timeline
+│   ├── core/          ← @erridyum/ngx-video-core
+│   ├── controls/      ← @erridyum/ngx-video-controls
+│   ├── capture/       ← @erridyum/ngx-video-capture (PRO)
+│   ├── extras/        ← @erridyum/ngx-video-extras
+│   ├── sources/       ← @erridyum/ngx-video-sources
+│   └── timeline/      ← @erridyum/ngx-video-timeline
 ├── apps/
 │   └── demo/          ← песочница с живыми примерами (документация не ведётся)
 ├── CONTEXT.md         ← рабочий документ проекта (не версионируется)
@@ -97,12 +97,12 @@ ngx-erst-dev-video/
 
 ## Документация
 
-- [@erst_dev/ngx-video-core](projects/core/README.md) — сервис, директива, типы, утилиты.
-- [@erst_dev/ngx-video-controls](projects/controls/README.md) — готовые контролы плеера.
-- [@erst_dev/ngx-video-capture](projects/capture/README.md) — захват кадров, запись клипов и GIF (PRO).
-- [@erst_dev/ngx-video-extras](projects/extras/README.md) — дополнительные кирпичи: оверлей первого запуска и другие.
-- [@erst_dev/ngx-video-sources](projects/sources/README.md) — источники потокового видео: HLS через hls.js и DASH через dash.js.
-- [@erst_dev/ngx-video-timeline](projects/timeline/README.md) — таймлайн, превью кадров и главы.
+- [@erridyum/ngx-video-core](projects/core/README.md) — сервис, директива, типы, утилиты.
+- [@erridyum/ngx-video-controls](projects/controls/README.md) — готовые контролы плеера.
+- [@erridyum/ngx-video-capture](projects/capture/README.md) — захват кадров, запись клипов и GIF (PRO).
+- [@erridyum/ngx-video-extras](projects/extras/README.md) — дополнительные кирпичи: оверлей первого запуска и другие.
+- [@erridyum/ngx-video-sources](projects/sources/README.md) — источники потокового видео: HLS через hls.js и DASH через dash.js.
+- [@erridyum/ngx-video-timeline](projects/timeline/README.md) — таймлайн, превью кадров и главы.
 - [docs/roadmap.md](docs/roadmap.md) — план; [docs/architecture.md](docs/architecture.md) — структура; [docs/conventions.md](docs/conventions.md) — правила кода.
 - `CONTEXT.md` — короткая локальная точка входа для нового чата. В git не входит;
   подробности вынесены в `docs/`.
@@ -111,4 +111,4 @@ ngx-erst-dev-video/
 
 MIT. Файл [LICENSE](LICENSE) распространяется на все пакеты экосистемы.
 
-Автор: erst_dev.
+Автор: erridyum.

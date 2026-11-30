@@ -33,7 +33,7 @@
 ## Импорт
 
 ```ts
-import { QualitySwitcherComponent } from '@erst_dev/ngx-video-sources';
+import { QualitySwitcherComponent } from '@erridyum/ngx-video-sources';
 ```
 
 ## Использование с HLS
@@ -46,9 +46,9 @@ import { QualitySwitcherComponent } from '@erst_dev/ngx-video-sources';
 
 ```ts
 import { Component, signal } from '@angular/core';
-import type { QualityInterface } from '@erst_dev/ngx-video-core';
-import { VideoDirective } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective, QualitySwitcherComponent } from '@erst_dev/ngx-video-sources';
+import type { QualityInterface } from '@erridyum/ngx-video-core';
+import { VideoDirective } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective, QualitySwitcherComponent } from '@erridyum/ngx-video-sources';
 
 @Component({
   selector: 'app-player',

@@ -1,4 +1,4 @@
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 /** Отличает `CaptureError` от любого другого исключения. */
 export function isCaptureError(value: unknown): value is CaptureError {

@@ -5,8 +5,8 @@ import {
   signal,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { TimelineComponent } from '@erst_dev/ngx-video-timeline';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';

@@ -31,7 +31,7 @@
 ## Импорт
 
 ```ts
-import { SubtitleRendererComponent } from '@erst_dev/ngx-video-extras';
+import { SubtitleRendererComponent } from '@erridyum/ngx-video-extras';
 ```
 
 ## Использование
@@ -53,8 +53,8 @@ import { SubtitleRendererComponent } from '@erst_dev/ngx-video-extras';
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { SubtitleRendererComponent } from '@erst_dev/ngx-video-extras';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { SubtitleRendererComponent } from '@erridyum/ngx-video-extras';
 
 @Component({
   selector: 'app-player',

@@ -9,8 +9,8 @@ import {
   VideoDirective,
   VideoService,
   type VideoState,
-} from '@erst_dev/ngx-video-core';
-import { BufferingIndicatorComponent } from '@erst_dev/ngx-video-controls';
+} from '@erridyum/ngx-video-core';
+import { BufferingIndicatorComponent } from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';

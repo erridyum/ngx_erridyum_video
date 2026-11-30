@@ -8,7 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import type { VideoError } from '@erst_dev/ngx-video-core';
+import type { VideoError } from '@erridyum/ngx-video-core';
 
 import { resolveErrorMessage } from './utils';
 

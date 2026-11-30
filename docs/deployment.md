@@ -5,13 +5,13 @@
 живом сайте.
 
 Сайт — статика из `dist/apps/demo/browser`. Адрес:
-`https://erstdev.github.io/ngx_erst_dev_video/`. Проект живёт под подпутём
-`/ngx_erst_dev_video/`, домен не покупаем: HTTPS и CDN даёт GitHub, сервер не нужен.
+`https://erridyum.github.io/ngx_erridyum_video/`. Проект живёт под подпутём
+`/ngx_erridyum_video/`, домен не покупаем: HTTPS и CDN даёт GitHub, сервер не нужен.
 
 ## Что важно
 
-- **Базовый путь.** `baseHref` — `/ngx_erst_dev_video/`, `SITE_URL` —
-  `https://erstdev.github.io/ngx_erst_dev_video` без хвостового слэша. Все
+- **Базовый путь.** `baseHref` — `/ngx_erridyum_video/`, `SITE_URL` —
+  `https://erridyum.github.io/ngx_erridyum_video` без хвостового слэша. Все
   внутренние ссылки, canonical, hreflang, Open Graph и JSON-LD — с подпутём.
 - **Завершающий слэш.** Pages отдаёт 301 на `/...` для каталогов, поэтому
   canonical/hreflang/sitemap и ссылки из README нормализуются к виду
@@ -39,7 +39,7 @@
 `localStorage`. **Дефолт — `en`**: `/` ведёт на `/en/`; все 25 README переведены.
 
 Адреса ниже — без подпути; полный адрес —
-`https://erstdev.github.io/ngx_erst_dev_video/<путь>`.
+`https://erridyum.github.io/ngx_erridyum_video/<путь>`.
 
 | URL                                   | Что                                     | Источник                                             |
 | ------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
@@ -60,7 +60,7 @@
 
 | Место                                           | Что задаёт                                           |
 | ----------------------------------------------- | ---------------------------------------------------- |
-| `apps/demo/project.json`                        | `baseHref: "/ngx_erst_dev_video/"`                   |
+| `apps/demo/project.json`                        | `baseHref: "/ngx_erridyum_video/"`                   |
 | `apps/demo/src/app/constants/site.constants.ts` | `SITE_URL` и `SITE_BASE`                             |
 | `tools/docs/generate.mjs`                       | `SITE_BASE` из окружения — ссылки в README-страницах |
 | `docs:pack`                                     | `SITE_URL` из окружения — ссылки в npm-README        |
@@ -81,7 +81,7 @@ node tools/site/prepare-static.mjs
 серверный бандл в прод не уезжает.
 
 Локально Pages эмулирует цель `demo:serve-pages` (появляется в шаге 2): Node-сервер
-без зависимостей отдаёт сайт под `/ngx_erst_dev_video/`, каталоги — через
+без зависимостей отдаёт сайт под `/ngx_erridyum_video/`, каталоги — через
 `index.html`, остальное — через `404.html`. Она заменяет `serve-static`, который
 отдаёт сайт с базой `/` и для Pages не подходит.
 
@@ -135,7 +135,7 @@ Pages хранит историю деплоев. GitLab-пайплайн деп
 ## Проверка после деплоя
 
 ```sh
-SITE=https://erstdev.github.io/ngx_erst_dev_video
+SITE=https://erridyum.github.io/ngx_erridyum_video
 
 curl -I "$SITE/"                                  # 200, shell (index.html)
 curl -I "$SITE/en/"                               # 200, пререндеренный HTML
@@ -153,7 +153,7 @@ curl -I "$SITE/robots.txt"                        # 200
 
 Дополнительно:
 
-- canonical в HTML — `https://erstdev.github.io/ngx_erst_dev_video/en/docs/core/`;
+- canonical в HTML — `https://erridyum.github.io/ngx_erridyum_video/en/docs/core/`;
 - hreflang `en`/`ru`/`x-default` — с подпутём и слэшем;
 - в статье — текст README, сайдбар с пакетами, `ng-state` с `docs-index` и
   `docs-page`;

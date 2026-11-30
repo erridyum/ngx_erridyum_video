@@ -7,7 +7,7 @@ downloads the file by default. It does not control the player.
 Selector: `ngx-screenshot-button`.
 
 > **PRO.** The component is part of the paid package
-> `@erst_dev/ngx-video-capture`.
+> `@erridyum/ngx-video-capture`.
 
 ## Purpose and responsibilities
 
@@ -39,17 +39,17 @@ Selector: `ngx-screenshot-button`.
 ## Import
 
 ```ts
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
-import type { ScreenshotButtonIconContext } from '@erst_dev/ngx-video-capture';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
+import type { ScreenshotButtonIconContext } from '@erridyum/ngx-video-capture';
 ```
 
 ## Usage
 
 ```ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',

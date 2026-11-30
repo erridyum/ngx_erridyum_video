@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { FullscreenButtonComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { FullscreenButtonComponent } from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';

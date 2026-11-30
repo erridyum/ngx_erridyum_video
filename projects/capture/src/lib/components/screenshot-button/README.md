@@ -6,7 +6,7 @@
 
 Селектор: `ngx-screenshot-button`.
 
-> **PRO.** Компонент входит в платный пакет `@erst_dev/ngx-video-capture`.
+> **PRO.** Компонент входит в платный пакет `@erridyum/ngx-video-capture`.
 
 ## Назначение и границы ответственности
 
@@ -34,17 +34,17 @@
 ## Импорт
 
 ```ts
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
-import type { ScreenshotButtonIconContext } from '@erst_dev/ngx-video-capture';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
+import type { ScreenshotButtonIconContext } from '@erridyum/ngx-video-capture';
 ```
 
 ## Использование
 
 ```ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',

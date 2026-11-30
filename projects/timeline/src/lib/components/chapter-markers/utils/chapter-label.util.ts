@@ -1,4 +1,4 @@
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 import type { ChapterInterface } from '../interfaces';
 

@@ -1,4 +1,4 @@
-import type { VideoError, VideoErrorCode } from '@erst_dev/ngx-video-core';
+import type { VideoError, VideoErrorCode } from '@erridyum/ngx-video-core';
 
 import {
   HLS_ERROR_DETAIL_INCOMPATIBLE_CODECS,

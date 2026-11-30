@@ -12,7 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 import { waitForMetadata, waitForSeek } from './utils';
 

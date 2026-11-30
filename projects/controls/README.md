@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-controls
+# @erridyum/ngx-video-controls
 
 Готовые контролы для плеера `ngx-video`. Каждый компонент — самостоятельный
 «кирпич»: состояние приходит через входы, действия уходят через выходы, а внешний
@@ -24,7 +24,7 @@
 ## Требования
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer-зависимость)
+- `@erridyum/ngx-video-core` (peer-зависимость)
 
 Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
 подключается через `paths` в `tsconfig.base.json`.
@@ -32,15 +32,15 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-controls
+npm install @erridyum/ngx-video-controls
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { PlayButtonComponent } from '@erridyum/ngx-video-controls';
 
 @Component({
   selector: 'app-player',
@@ -119,8 +119,8 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { fromEvent } from 'rxjs';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { BufferingIndicatorComponent, FullscreenButtonComponent, PlayButtonComponent, TimeDisplayComponent, VolumeSliderComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { BufferingIndicatorComponent, FullscreenButtonComponent, PlayButtonComponent, TimeDisplayComponent, VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 
 @Component({
   selector: 'app-player',
@@ -282,4 +282,4 @@ MIT
 
 ---
 
-Документация ядра: [@erst_dev/ngx-video-core](../core/README.md).
+Документация ядра: [@erridyum/ngx-video-core](../core/README.md).

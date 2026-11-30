@@ -1,7 +1,7 @@
 # TimeDisplayComponent
 
 Текущая позиция и длительность в виде «текущее / общее». Оба значения
-форматируются общей утилитой `formatTime` из `@erst_dev/ngx-video-core`.
+форматируются общей утилитой `formatTime` из `@erridyum/ngx-video-core`.
 
 Селектор: `ngx-time-display`.
 
@@ -22,7 +22,7 @@
 ## Импорт
 
 ```ts
-import { TimeDisplayComponent } from '@erst_dev/ngx-video-controls';
+import { TimeDisplayComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Использование

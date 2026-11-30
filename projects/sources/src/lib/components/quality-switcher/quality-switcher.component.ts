@@ -9,7 +9,7 @@ import {
   output,
 } from '@angular/core';
 
-import type { QualityInterface } from '@erst_dev/ngx-video-core';
+import type { QualityInterface } from '@erridyum/ngx-video-core';
 
 import {
   QUALITY_AUTO_LABEL,

@@ -27,7 +27,7 @@ Selector: `ngx-timeline`.
 ## Import
 
 ```ts
-import { TimelineComponent } from '@erst_dev/ngx-video-timeline';
+import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 ```
 
 ## Usage

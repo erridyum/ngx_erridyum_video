@@ -6,9 +6,9 @@ import {
   signal,
 } from '@angular/core';
 
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
@@ -76,8 +76,8 @@ export class HlsSourceDemo {
   /** Рецепты для блоков «Код примера». */
   protected readonly code = {
     basic: `// player.component.ts
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 @Component({
   imports: [VideoDirective, HlsSourceDirective],

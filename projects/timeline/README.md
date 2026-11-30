@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-timeline
+# @erridyum/ngx-video-timeline
 
 Таймлайн для плеера `ngx-video`: полоса перемотки, превью кадра и метки глав.
 Каждый компонент — самостоятельный «кирпич», который не управляет медиа и не
@@ -19,7 +19,7 @@
 ## Требования
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer-зависимость)
+- `@erridyum/ngx-video-core` (peer-зависимость)
 
 Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
 подключается через `paths` в `tsconfig.base.json`.
@@ -27,15 +27,15 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-timeline
+npm install @erridyum/ngx-video-timeline
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { TimelineComponent } from '@erst_dev/ngx-video-timeline';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 
 @Component({
   selector: 'app-player',
@@ -92,8 +92,8 @@ export class PlayerComponent {
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ChapterMarkersComponent, TimelineComponent, TimelinePreviewComponent, type ChapterInterface } from '@erst_dev/ngx-video-timeline';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ChapterMarkersComponent, TimelineComponent, TimelinePreviewComponent, type ChapterInterface } from '@erridyum/ngx-video-timeline';
 
 @Component({
   selector: 'app-player',
@@ -188,4 +188,4 @@ MIT
 
 ---
 
-Документация ядра: [@erst_dev/ngx-video-core](../core/README.md).
+Документация ядра: [@erridyum/ngx-video-core](../core/README.md).

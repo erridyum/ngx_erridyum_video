@@ -23,7 +23,7 @@ Selector: `ngx-play-button`.
 ## Import
 
 ```ts
-import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
+import { PlayButtonComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Usage
@@ -36,8 +36,8 @@ import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
 
 ```ts
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { PlayButtonComponent } from '@erst_dev/ngx-video-controls';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { PlayButtonComponent } from '@erridyum/ngx-video-controls';
 
 @Component({
   selector: 'app-player',

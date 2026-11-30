@@ -1,5 +1,5 @@
 {
-  "name": "@erst_dev/ngx-video-extras",
+  "name": "@erridyum/ngx-video-extras",
   "version": "1.0.0",
   "description": "Angular video player extras: click-to-play overlay, error display, speed control, keyboard shortcuts, gestures and WebVTT subtitles.",
   "keywords": [
@@ -16,17 +16,17 @@
   "author": "Eric Abramyan",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/erstdev/ngx_erst_dev_video/issues"
+    "url": "https://github.com/erridyum/ngx_erridyum_video/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erstdev/ngx_erst_dev_video.git",
+    "url": "git+https://github.com/erridyum/ngx_erridyum_video.git",
     "directory": "projects/extras"
   },
   "peerDependencies": {
     "@angular/common": "^22.0.0",
     "@angular/core": "^22.0.0",
-    "@erst_dev/ngx-video-core": "^1.0.0"
+    "@erridyum/ngx-video-core": "^1.0.0"
   },
   "sideEffects": false,
   "publishConfig": {

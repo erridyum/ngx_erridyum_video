@@ -1,5 +1,5 @@
 {
-  "name": "@erst_dev/ngx-video-core",
+  "name": "@erridyum/ngx-video-core",
   "version": "1.0.0",
   "description": "Headless Angular video service and directive: playback state, controls and time formatting for ngx-video.",
   "keywords": [
@@ -14,11 +14,11 @@
   "author": "Eric Abramyan",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/erstdev/ngx_erst_dev_video/issues"
+    "url": "https://github.com/erridyum/ngx_erridyum_video/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/erstdev/ngx_erst_dev_video.git",
+    "url": "git+https://github.com/erridyum/ngx_erridyum_video.git",
     "directory": "projects/core"
   },
   "peerDependencies": {

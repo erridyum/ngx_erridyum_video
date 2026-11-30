@@ -6,12 +6,12 @@ import {
   signal,
 } from '@angular/core';
 
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import {
   HlsSourceDirective,
   QualitySwitcherComponent,
-} from '@erst_dev/ngx-video-sources';
+} from '@erridyum/ngx-video-sources';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
@@ -130,12 +130,12 @@ export class QualitySwitcherDemo {
   protected readonly code = {
     basic: `// player.component.ts
 import { signal } from '@angular/core';
-import type { QualityInterface } from '@erst_dev/ngx-video-core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import type { QualityInterface } from '@erridyum/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import {
   HlsSourceDirective,
   QualitySwitcherComponent,
-} from '@erst_dev/ngx-video-sources';
+} from '@erridyum/ngx-video-sources';
 
 @Component({
   imports: [VideoDirective, HlsSourceDirective, QualitySwitcherComponent],
@@ -187,7 +187,7 @@ export class PlayerComponent {
 import {
   DashSourceDirective,
   QualitySwitcherComponent,
-} from '@erst_dev/ngx-video-sources';
+} from '@erridyum/ngx-video-sources';
 
 @Component({
   imports: [VideoDirective, DashSourceDirective, QualitySwitcherComponent],

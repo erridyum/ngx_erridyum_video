@@ -42,7 +42,7 @@ Selector: `[ngxHlsSource]`.
 ## Import
 
 ```ts
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 ```
 
 ## Installing hls.js
@@ -65,9 +65,9 @@ initial chunk.
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 @Component({
   selector: 'app-player',

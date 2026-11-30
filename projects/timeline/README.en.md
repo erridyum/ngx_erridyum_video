@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-timeline
+# @erridyum/ngx-video-timeline
 
 A timeline for the `ngx-video` player: a seek bar, a frame preview, and chapter
 markers. Each component is a self-contained building block that does not control
@@ -19,7 +19,7 @@ the site it opens in the `/docs` section.
 ## Requirements
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer dependency)
+- `@erridyum/ngx-video-core` (peer dependency)
 
 The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
 monorepo it is wired up through `paths` in `tsconfig.base.json`.
@@ -27,15 +27,15 @@ monorepo it is wired up through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-timeline
+npm install @erridyum/ngx-video-timeline
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { TimelineComponent } from '@erst_dev/ngx-video-timeline';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 
 @Component({
   selector: 'app-player',
@@ -92,8 +92,8 @@ seek.
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ChapterMarkersComponent, TimelineComponent, TimelinePreviewComponent, type ChapterInterface } from '@erst_dev/ngx-video-timeline';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ChapterMarkersComponent, TimelineComponent, TimelinePreviewComponent, type ChapterInterface } from '@erridyum/ngx-video-timeline';
 
 @Component({
   selector: 'app-player',
@@ -188,4 +188,4 @@ MIT
 
 ---
 
-Core documentation: [@erst_dev/ngx-video-core](../core/README.md).
+Core documentation: [@erridyum/ngx-video-core](../core/README.md).

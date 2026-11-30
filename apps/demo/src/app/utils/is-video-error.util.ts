@@ -1,4 +1,4 @@
-import type { VideoError } from '@erst_dev/ngx-video-core';
+import type { VideoError } from '@erridyum/ngx-video-core';
 
 /** Отличает `VideoError` директивы от нативного события `error` на `<video>`. */
 export function isVideoError(value: unknown): value is VideoError {

@@ -10,7 +10,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import type { VideoState } from '@erst_dev/ngx-video-core';
+import type { VideoState } from '@erridyum/ngx-video-core';
 
 /**
  * Индикатор загрузки (спиннер).

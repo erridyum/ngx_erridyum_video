@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-extras
+# @erridyum/ngx-video-extras
 
 Additional building blocks for the `ngx-video` player: first-play overlay, error
 handling, playback speed, keyboard, gestures, and subtitles. Each building block
@@ -23,7 +23,7 @@ sources. On the site it opens in the `/docs` section.
 ## Requirements
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer dependency)
+- `@erridyum/ngx-video-core` (peer dependency)
 
 The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
 monorepo it is wired up through `paths` in `tsconfig.base.json`.
@@ -31,15 +31,15 @@ monorepo it is wired up through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-extras
+npm install @erridyum/ngx-video-extras
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ClickToPlayOverlayComponent } from '@erst_dev/ngx-video-extras';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ClickToPlayOverlayComponent } from '@erridyum/ngx-video-extras';
 
 @Component({
   selector: 'app-player',
@@ -99,4 +99,4 @@ MIT
 
 ---
 
-Core documentation: [@erst_dev/ngx-video-core](../core/README.md).
+Core documentation: [@erridyum/ngx-video-core](../core/README.md).

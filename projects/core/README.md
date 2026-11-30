@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-core
+# @erridyum/ngx-video-core
 
 Фундамент экосистемы `ngx-video`: headless-сервис и директива для работы с
 `<video>`. Пакет не содержит разметки и стилей — только состояние и управление
@@ -25,14 +25,14 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-core
+npm install @erridyum/ngx-video-core
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 
 @Component({
   selector: 'app-player',
@@ -224,7 +224,7 @@ interface QualityInterface {
 ### Утилита `formatTime`
 
 ```typescript
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 formatTime(0); // '00:00'
 formatTime(7); // '00:07'
@@ -298,7 +298,7 @@ formatTime(null); // '00:00'
 - знает о CSS, вёрстке и темах;
 - хранит список уровней качества — это задача пакета `sources`.
 
-Компоненты интерфейса живут в `@erst_dev/ngx-video-controls` и следующих пакетах
+Компоненты интерфейса живут в `@erridyum/ngx-video-controls` и следующих пакетах
 экосистемы.
 
 ## Совместимость

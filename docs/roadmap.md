@@ -28,7 +28,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 русскую версию на сайте — его собирает скрипт `docs:pack`.
 
 **Дальше — шаг 2:** переезд сайта на GitHub Pages. Адрес известен заранее —
-`https://erstdev.github.io/ngx_erst_dev_video/`, поэтому `SITE_URL` и `homepage`
+`https://erridyum.github.io/ngx_erridyum_video/`, поэтому `SITE_URL` и `homepage`
 в манифестах больше не ждут покупки домена; после первого деплоя шаг 3
 разблокирован.
 
@@ -44,7 +44,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       рендер в браузере) отклонён.
 - [x] **Где хостить сайт** — **GitHub Pages** (решение изменено): бесплатно для
       публичного репозитория, HTTPS и CDN из коробки, без сервера и SSH. Сайт живёт
-      по `https://erstdev.github.io/ngx_erst_dev_video/`; VPS и покупка домена
+      по `https://erridyum.github.io/ngx_erridyum_video/`; VPS и покупка домена
       отменены. Ограничения: подпуть в URL, только `404.html` вместо rewrite, нет
       управления `Cache-Control`, 1 ГБ сайта и 100 ГБ трафика в месяц. Свой домен —
       опционально позже (шаг 5).
@@ -95,7 +95,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       больше нет. Сборка пакетов зависит от зависимостей (`dependsOn: ["^build"]`):
       без этого параллельный прогон ловит пустой `dist` у `core`.
 - [x] **Версии и `peerDependencies`**: все шесть пакетов — `1.0.0`; у пяти зависимых
-      `@erst_dev/ngx-video-core` в peer-зависимостях — `^1.0.0`. Диапазон Angular
+      `@erridyum/ngx-video-core` в peer-зависимостях — `^1.0.0`. Диапазон Angular
       оставлен `^22.0.0`: partial его допускает, версии ниже 22 не поддерживаем.
 
 **CI — улучшения, ни на что не влияющие (можно брать в любой момент):**
@@ -161,19 +161,19 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       `demo:prepare-static` копирует его в `index.html` и в каталоги клиентских
       маршрутов (демо). Глубокие ссылки (`/en`, `/en/docs`, `/ru/docs/core`,
       `/en/docs/controls/play-button/api`) локально отвечают 200. После переезда
-      `baseHref` станет `/ngx_erst_dev_video/` — см. пункт ниже.
+      `baseHref` станет `/ngx_erridyum_video/` — см. пункт ниже.
 - [ ] **Адрес и базовый путь GitHub Pages.** Сайт живёт по
-      `https://erstdev.github.io/ngx_erst_dev_video/`, то есть под подпутём:
-      `baseHref` в `apps/demo/project.json` → `/ngx_erst_dev_video/`; `SITE_URL`
+      `https://erridyum.github.io/ngx_erridyum_video/`, то есть под подпутём:
+      `baseHref` в `apps/demo/project.json` → `/ngx_erridyum_video/`; `SITE_URL`
       в `apps/demo/src/app/constants/site.constants.ts` →
-      `https://erstdev.github.io/ngx_erst_dev_video` (без хвостового слэша);
+      `https://erridyum.github.io/ngx_erridyum_video` (без хвостового слэша);
       `SITE_BASE` — для генератора и разбора README-ссылок. После этого canonical,
       hreflang, Open Graph и JSON-LD становятся абсолютными. При переименовании
       репозитория меняются и адрес, и база — правки в трёх местах.
       _Блокирует:_ остальные пункты переезда.
 - [ ] **Ссылки под подпутём.** Генератор (`tools/docs/generate.mjs`) получает
       `SITE_BASE` и пишет внутренние ссылки вида
-      `/ngx_erst_dev_video/en/docs/core/`; `DocsPage.onContentClick` отрезает базу
+      `/ngx_erridyum_video/en/docs/core/`; `DocsPage.onContentClick` отрезает базу
       перед `navigateByUrl`; `docs:pack` получает `SITE_URL` с подпутём; корневой
       README и `homepage` в шести манифестах — на адрес Pages. Проверить, что
       `routerLink`/`navigateByUrl` добавляют базу сами (Angular делает это через
@@ -190,7 +190,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       `dist/apps/demo/browser` (~6 МБ при лимите 1 ГБ). Все 54 пререндеренные
       страницы и 38 каталогов демо должны отдаваться 200.
 - [ ] **Локальная проверка под подпутём.** `tools/site/serve-pages.mjs` — Node-сервер
-      без зависимостей: префикс `/ngx_erst_dev_video/`, `index.html` для каталогов,
+      без зависимостей: префикс `/ngx_erridyum_video/`, `index.html` для каталогов,
       `404.html` для остального. Цель `demo:serve-pages` заменяет `serve-static`
       (у него база `/`). Отдельно проверить `nx serve` под `baseHref`: ассеты и
       `docs-content` должны отдаваться под подпутём, иначе включить `servePath`
@@ -218,7 +218,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 
 **Требует шаг 2** — рабочие `SITE_URL/<локаль>/docs/...` ссылки на GitHub Pages
 и метаданные/partial из шага 1. Домен не нужен: `SITE_URL` известен заранее
-(`https://erstdev.github.io/ngx_erst_dev_video`).
+(`https://erridyum.github.io/ngx_erridyum_video`).
 
 Порядок важен: README и метаданные **фиксируются при публикации**, обновить описание
 можно только новой версией пакета. Поэтому публикуем после того, как сайт отвечает,
@@ -243,7 +243,7 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 
 **Релизы в GitHub (после первой публикации):**
 
-Страница релизов — https://github.com/erstdev/ngx_erst_dev_video/releases: один релиз
+Страница релизов — https://github.com/erridyum/ngx_erridyum_video/releases: один релиз
 на тег, оттуда ссылки из README, npm и сайта.
 
 - [ ] **Правила релиза**: один annotated-тег `vX.Y.Z` на согласованный набор из шести

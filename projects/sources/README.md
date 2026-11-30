@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-sources
+# @erridyum/ngx-video-sources
 
 Источники потокового видео для плеера `ngx-video`: HLS-манифест в `<video>`
 через `hls.js` или нативный HLS, DASH-манифест через `dash.js`. Директива не
@@ -22,7 +22,7 @@
 ## Требования
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer-зависимость)
+- `@erridyum/ngx-video-core` (peer-зависимость)
 - `hls.js` 1.x (peer-зависимость; нужен только для `HlsSourceDirective`)
 - `dashjs` 5.x (peer-зависимость; нужен только для `DashSourceDirective`)
 
@@ -32,16 +32,16 @@
 ## Установка
 
 ```sh
-npm install @erst_dev/ngx-video-sources hls.js dashjs
+npm install @erridyum/ngx-video-sources hls.js dashjs
 ```
 
 ## Быстрый старт
 
 ```typescript
 import { Component, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 @Component({
   selector: 'app-player',
@@ -127,4 +127,4 @@ MIT
 
 ---
 
-Документация ядра: [@erst_dev/ngx-video-core](../core/README.md).
+Документация ядра: [@erridyum/ngx-video-core](../core/README.md).

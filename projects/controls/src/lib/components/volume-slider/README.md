@@ -22,7 +22,7 @@
 ## Импорт
 
 ```ts
-import { VolumeSliderComponent } from '@erst_dev/ngx-video-controls';
+import { VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Использование

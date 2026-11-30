@@ -8,7 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 import { chapterLabel } from './utils';
 import type { ChapterInterface } from './interfaces';

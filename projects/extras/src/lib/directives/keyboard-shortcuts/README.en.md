@@ -31,7 +31,7 @@ Selector: `[ngxKeyboardShortcuts]`.
 ## Import
 
 ```ts
-import { KeyboardShortcutsDirective } from '@erst_dev/ngx-video-extras';
+import { KeyboardShortcutsDirective } from '@erridyum/ngx-video-extras';
 ```
 
 ## Usage
@@ -44,8 +44,8 @@ import { KeyboardShortcutsDirective } from '@erst_dev/ngx-video-extras';
 
 ```ts
 import { Component, computed, inject, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { KeyboardShortcutsDirective } from '@erst_dev/ngx-video-extras';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { KeyboardShortcutsDirective } from '@erridyum/ngx-video-extras';
 
 @Component({
   selector: 'app-player',

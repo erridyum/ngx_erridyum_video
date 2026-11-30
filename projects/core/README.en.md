@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-core
+# @erridyum/ngx-video-core
 
 The foundation of the `ngx-video` ecosystem: a headless service and a directive
 for working with `<video>`. The package contains no markup or styles — only state
@@ -25,14 +25,14 @@ monorepo it is wired up through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-core
+npm install @erridyum/ngx-video-core
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 
 @Component({
   selector: 'app-player',
@@ -227,7 +227,7 @@ interface QualityInterface {
 ### `formatTime` utility
 
 ```typescript
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 formatTime(0); // '00:00'
 formatTime(7); // '00:07'
@@ -302,7 +302,7 @@ rendering pages with a player on the server without crashing on a missing
 - know about CSS, layout, or themes;
 - keep the list of quality levels — that is the job of the `sources` package.
 
-UI components live in `@erst_dev/ngx-video-controls` and the following packages
+UI components live in `@erridyum/ngx-video-controls` and the following packages
 of the ecosystem.
 
 ## Compatibility

@@ -25,7 +25,7 @@
 ## Импорт
 
 ```ts
-import { TimelinePreviewComponent } from '@erst_dev/ngx-video-timeline';
+import { TimelinePreviewComponent } from '@erridyum/ngx-video-timeline';
 ```
 
 ## Использование

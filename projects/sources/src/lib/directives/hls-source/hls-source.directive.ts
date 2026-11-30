@@ -14,7 +14,7 @@ import type {
   QualityInterface,
   VideoError,
   VideoErrorCode,
-} from '@erst_dev/ngx-video-core';
+} from '@erridyum/ngx-video-core';
 
 import {
   HLS_AUTO_LEVEL,

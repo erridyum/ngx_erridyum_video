@@ -43,7 +43,7 @@ Selector: `[ngxDashSource]`.
 ## Import
 
 ```ts
-import { DashSourceDirective } from '@erst_dev/ngx-video-sources';
+import { DashSourceDirective } from '@erridyum/ngx-video-sources';
 ```
 
 ## Installation of `dashjs`
@@ -66,9 +66,9 @@ initial chunk.
 
 ```ts
 import { Component, inject, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { DashSourceDirective } from '@erst_dev/ngx-video-sources';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { DashSourceDirective } from '@erridyum/ngx-video-sources';
 
 @Component({
   selector: 'app-player',

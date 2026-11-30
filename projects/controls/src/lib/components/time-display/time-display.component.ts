@@ -7,7 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { formatTime } from '@erst_dev/ngx-video-core';
+import { formatTime } from '@erridyum/ngx-video-core';
 
 /**
  * Текущее время и длительность в виде «текущее / общее».

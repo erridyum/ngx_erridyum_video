@@ -1,4 +1,4 @@
-# @erst_dev/ngx-video-sources
+# @erridyum/ngx-video-sources
 
 Streaming video sources for the `ngx-video` player: an HLS manifest in `<video>`
 through `hls.js` or native HLS, and a DASH manifest through `dash.js`. The
@@ -24,7 +24,7 @@ parent.
 ## Requirements
 
 - Angular 22+
-- `@erst_dev/ngx-video-core` (peer dependency)
+- `@erridyum/ngx-video-core` (peer dependency)
 - `hls.js` 1.x (peer dependency; needed only for `HlsSourceDirective`)
 - `dashjs` 5.x (peer dependency; needed only for `DashSourceDirective`)
 
@@ -34,16 +34,16 @@ monorepo it is wired up through `paths` in `tsconfig.base.json`.
 ## Installation
 
 ```sh
-npm install @erst_dev/ngx-video-sources hls.js dashjs
+npm install @erridyum/ngx-video-sources hls.js dashjs
 ```
 
 ## Quick start
 
 ```typescript
 import { Component, signal } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import type { QualityInterface, VideoError } from '@erst_dev/ngx-video-core';
-import { HlsSourceDirective } from '@erst_dev/ngx-video-sources';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
+import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 @Component({
   selector: 'app-player',
@@ -132,4 +132,4 @@ MIT
 
 ---
 
-Core documentation: [@erst_dev/ngx-video-core](../core/README.md).
+Core documentation: [@erridyum/ngx-video-core](../core/README.md).

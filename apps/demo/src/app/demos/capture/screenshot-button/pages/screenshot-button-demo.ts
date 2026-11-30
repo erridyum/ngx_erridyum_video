@@ -9,12 +9,12 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
 import type {
   CaptureError,
   CaptureFrameType,
-} from '@erst_dev/ngx-video-capture';
+} from '@erridyum/ngx-video-capture';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
@@ -125,8 +125,8 @@ export class ScreenshotButtonDemo {
   protected readonly code = {
     basic: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective } from '@erst_dev/ngx-video-core';
-import { ScreenshotButtonComponent } from '@erst_dev/ngx-video-capture';
+import { VideoDirective } from '@erridyum/ngx-video-core';
+import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',
@@ -174,7 +174,7 @@ protected openPreview(blob: Blob): void {
 // Существующее расширение (.png/.jpg/.jpeg/.webp) срезается и заменяется.`,
 
     errors: `// player.component.ts
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 protected onError(error: CaptureError): void {
   // code — контракт: unsupported | no-video | canvas-failed.

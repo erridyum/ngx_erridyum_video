@@ -9,9 +9,9 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
@@ -117,9 +117,9 @@ export class ClipRecorderDemo {
   protected readonly code = {
     basic: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective } from '@erst_dev/ngx-video-core';
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective } from '@erridyum/ngx-video-core';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',
@@ -170,7 +170,7 @@ export class PlayerComponent {
 // отрицательное — на 0, больше 3600 — на 3600.`,
 
     errors: `// player.component.ts
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 protected onError(error: CaptureError): void {
   // code: unsupported | recording-failed | aborted.

@@ -1,5 +1,5 @@
 /*
- * Public API Surface of @erst_dev/ngx-video-controls
+ * Public API Surface of @erridyum/ngx-video-controls
  *
  * Здесь экспортируются все публичные сущности пакета.
  * Всё, что не экспортировано отсюда, остаётся внутренним и недоступно пользователям.

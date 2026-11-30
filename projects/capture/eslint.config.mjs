@@ -15,7 +15,7 @@ export default [
           // Пакет не импортирует core: peer-зависимость держится ради единого
           // набора пакетов экосистемы, поэтому проверка «не используется» здесь
           // не подходит.
-          ignoredDependencies: ['@erst_dev/ngx-video-core'],
+          ignoredDependencies: ['@erridyum/ngx-video-core'],
         },
       ],
     },

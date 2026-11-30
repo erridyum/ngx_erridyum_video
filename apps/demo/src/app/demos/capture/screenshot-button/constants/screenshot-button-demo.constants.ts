@@ -1,4 +1,4 @@
-import type { CaptureFrameType } from '@erst_dev/ngx-video-capture';
+import type { CaptureFrameType } from '@erridyum/ngx-video-capture';
 
 /** Расширения для подписи имени файла в демо. */
 export const FRAME_EXTENSIONS: Readonly<Record<CaptureFrameType, string>> = {

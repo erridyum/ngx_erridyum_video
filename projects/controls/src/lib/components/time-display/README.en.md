@@ -1,7 +1,7 @@
 # TimeDisplayComponent
 
 Current position and duration as "current / total". Both values are formatted by
-the shared `formatTime` utility from `@erst_dev/ngx-video-core`.
+the shared `formatTime` utility from `@erridyum/ngx-video-core`.
 
 Selector: `ngx-time-display`.
 
@@ -22,7 +22,7 @@ Selector: `ngx-time-display`.
 ## Import
 
 ```ts
-import { TimeDisplayComponent } from '@erst_dev/ngx-video-controls';
+import { TimeDisplayComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Usage

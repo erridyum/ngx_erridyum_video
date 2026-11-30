@@ -7,7 +7,7 @@ UI записи клипа для уже играющего `<video>`. По кл
 
 Селектор: `ngx-clip-recorder`.
 
-> **PRO.** Компонент входит в платный пакет `@erst_dev/ngx-video-capture`.
+> **PRO.** Компонент входит в платный пакет `@erridyum/ngx-video-capture`.
 
 ## Назначение и границы ответственности
 
@@ -36,17 +36,17 @@ UI записи клипа для уже играющего `<video>`. По кл
 ## Импорт
 
 ```ts
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { ClipRecorderIndicatorContext } from '@erst_dev/ngx-video-capture';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { ClipRecorderIndicatorContext } from '@erridyum/ngx-video-capture';
 ```
 
 ## Использование
 
 ```ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective, VideoService } from '@erst_dev/ngx-video-core';
-import { ClipRecorderComponent } from '@erst_dev/ngx-video-capture';
-import type { CaptureError } from '@erst_dev/ngx-video-capture';
+import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
+import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',

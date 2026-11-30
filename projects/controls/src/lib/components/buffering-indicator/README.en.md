@@ -24,7 +24,7 @@ Selector: `ngx-buffering-indicator`.
 ## Import
 
 ```ts
-import { BufferingIndicatorComponent } from '@erst_dev/ngx-video-controls';
+import { BufferingIndicatorComponent } from '@erridyum/ngx-video-controls';
 ```
 
 ## Usage
