@@ -1,8 +1,8 @@
 # Деплой сайта на GitHub Pages
 
-Сайт публикуется на **GitHub Pages** по адресу
-**https://erridyum.github.io/ngx_erridyum_video/** — бесплатно для публичного
-репозитория; домен не покупаем, VPS и GitLab Pages не используем. Файл фиксирует,
+Сайт опубликован: **https://erridyum.github.io/ngx_erridyum_video/** — **GitHub
+Pages**, бесплатно для публичного репозитория; домен не покупаем, VPS и GitLab
+Pages не используем. Первый деплой — 2026-11-30 из GitHub Actions. Файл фиксирует,
 как это устроено и что проверять, чтобы не отлаживать на живом сайте.
 
 Сайт — статика из `dist/apps/demo/browser`, живёт под подпутём
@@ -157,8 +157,9 @@ deploy:
 `concurrency.group: pages` выстраивает деплои в очередь: параллельные публикации в
 Pages не нужны.
 
-Один раз вручную: Settings → Pages → Build and deployment → Source:
-**GitHub Actions**. Секретов и отдельного токена нет. Откат — перезапуск старого
+Pages включён вручную: Settings → Pages → Build and deployment → Source:
+**GitHub Actions**. Секретов и отдельного токена нет. Пока Pages выключен,
+`configure-pages` падает, а остальные джобы зелёные. Откат — перезапуск старого
 запуска workflow (или деплой коммита до правки): Pages хранит историю деплоев.
 GitLab-пайплайн деплой не дублирует.
 
@@ -190,6 +191,12 @@ curl -I "$SITE/robots.txt"                        # 200
 - ссылка без слэша (`/en/docs/core`) даёт 301 на слэш — это нормально, внутренние
   ссылки уже со слэшем;
 - в консоли нет ошибок hydration (`NG05xx`).
+
+Проверено 2026-11-30 на живом сайте: 54 пререндеренные страницы и 38 каталогов
+демо отвечают 200, `sitemap.xml` — 54 адреса, canonical/hreflang/OG/JSON-LD с
+доменом и слэшем, JSON — `application/json`, отсутствующий JSON и неизвестный
+путь — 404 с shell, `/en/docs/core` — 301, клик по ссылке README идёт через
+роутер, hydration в headless Edge без `NG05xx`.
 
 ## Что осталось на потом
 

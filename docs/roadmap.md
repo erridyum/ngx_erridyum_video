@@ -27,11 +27,10 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 (`README.md` + `README.en.md`), а на npm уходит только английский README со ссылкой на
 русскую версию на сайте — его собирает скрипт `docs:pack`.
 
-**Переезд на GitHub Pages:** адрес — `https://erridyum.github.io/ngx_erridyum_video/`.
-Базовый путь и ссылки, `404.html`/`.nojekyll`, sitemap/robots, локальный
-`serve-pages` и деплой из GitHub Actions готовы; первый запуск — при пуше в
-`master`. **Дальше:** проверка живых адресов, затем шаг 3 — `homepage` в
-манифестах, README и публикация пакетов.
+**Сайт на GitHub Pages:** `https://erridyum.github.io/ngx_erridyum_video/` — шаг 2
+закрыт: базовый путь и ссылки, `404.html`/`.nojekyll`, sitemap/robots, локальный
+`serve-pages`, деплой из GitHub Actions. **Дальше — шаг 3:** `homepage` в шести
+манифестах, ссылки в корневом README и публикация пакетов.
 
 ## Шаг 1. Разблокировать остальное
 
@@ -113,8 +112,8 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 ## Шаг 2. Сайт-документация в `apps/demo`
 
 **Требует шаг 1:** решения приняты (вариант А, GitHub Pages, мультиязычность).
-Сайт собирается и пререндерится; переезд на Pages выполнен: базовый путь и ссылки,
-статика для Pages, локальный `serve-pages` и деплой из Actions.
+Сайт собирается, пререндерится и опубликован на Pages: базовый путь и ссылки,
+статика, локальный `serve-pages`, деплой из Actions и проверка живых адресов.
 
 Одно приложение: главная, примеры кирпичей и API-справка. Никакого `/demo/`-префикса
 и отдельной статики — всё на одном origin и с общим сайдбаром.
@@ -213,11 +212,12 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       осознанное ограничение. Лимиты записаны в `docs/deployment.md`: публичный
       репозиторий, 1 ГБ сайта, 100 ГБ трафика в месяц, 10 сборок в час, нет
       `Cache-Control` и security-заголовков, нет rewrite.
-- [ ] **Проверить после деплоя:** `/`, `/en/`, `/ru/`, `/en/docs/`, `/en/docs/core/`,
+- [x] **Проверить после деплоя:** `/`, `/en/`, `/ru/`, `/en/docs/`, `/en/docs/core/`,
       `/en/docs/controls/play-button/api/`, демо `/en/docs/controls/play-button/`
-      (shell), `docs-content/*.json` (200 и `application/json`), отсутствующий JSON
-      (404), неизвестный путь (404 + приложение), HTTPS, canonical с базой и слэшем,
-      цепочка без лишних 301, hydration без ошибок в консоли.
+      (shell) отвечают 200; `docs-content/*.json` — 200 и `application/json`,
+      отсутствующий JSON и неизвестный путь — 404 с shell, `/en/docs/core` — 301;
+      canonical/hreflang/OG/JSON-LD с доменом и слэшем, ссылки README с базой,
+      hydration в headless Edge без `NG05xx`.
 
 ## Шаг 3. README под npm и публикация
 
