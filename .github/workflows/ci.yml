@@ -20,6 +20,8 @@ concurrency:
 #   format ┘   → build
 # audit и format дешёвые (~2 c) и падают первыми; lint и build дорогие и идут
 # параллельно. Команды — npm-скрипты из package.json, те же, что в GitLab CI.
+# Node — 24 LTS: на ней же гоняются локальные проверки. Действия — последних
+# мажоров на Node 24 (checkout@v7, setup-node@v7, artifact@v7/v8, pages@v5/v6).
 # deploy — только на push в master и после зелёного build: публикует статику в
 # GitHub Pages. GitLab-пайплайн деплой не дублирует.
 jobs:
@@ -29,12 +31,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -49,12 +51,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -70,12 +72,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -91,12 +93,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: Install dependencies
@@ -106,7 +108,7 @@ jobs:
         run: npm run ci:build
 
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
@@ -114,8 +116,7 @@ jobs:
 
   # Публикация — только из master и только после зелёного build. Артефакт
   # приходит из build-джобы, npm ci здесь не нужен: prepare-static — это Node
-  # без зависимостей. Один раз вручную включить Settings → Pages → Source:
-  # GitHub Actions, иначе configure-pages упадёт.
+  # без зависимостей. Pages включён: Settings → Pages → Source: GitHub Actions.
   deploy:
     name: deploy
     needs: [build]
@@ -134,10 +135,15 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: dist
           path: dist
@@ -146,13 +152,16 @@ jobs:
         run: node tools/site/prepare-static.mjs
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
+      # .nojekyll — скрытый файл, а upload-pages-artifact с v5 по умолчанию
+      # исключает скрытые файлы, поэтому include-hidden-files: true.
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist/apps/demo/browser
+          include-hidden-files: true
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

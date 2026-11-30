@@ -120,7 +120,10 @@ curl -I http://localhost:4300/ngx_erridyum_video/en/docs/core/
 
 Джоба `deploy` в `.github/workflows/ci.yml` — после зелёного `build`, только на
 push в `master`. Артефакт `dist` приходит из build-джобы, `npm ci` в деплое не
-нужен: `prepare-static` — это Node без зависимостей.
+нужен: `prepare-static` — это Node без зависимостей. Все джобы — на Node 24 LTS:
+`setup-node@v7` ставит её и в сборку, и в деплое, а действия последних мажоров
+(`checkout@v7`, `artifact@v7/v8`, `pages@v5/v6`) объявляют `runs.using: node24`,
+поэтому предупреждений об устаревшей Node в логах нет.
 
 ```yaml
 deploy:
@@ -137,23 +140,29 @@ deploy:
     group: pages
     cancel-in-progress: false
   steps:
-    - uses: actions/checkout@v4
-    - uses: actions/download-artifact@v4
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: 24
+    - uses: actions/download-artifact@v8
       with:
         name: dist
         path: dist
     - run: node tools/site/prepare-static.mjs
-    - uses: actions/configure-pages@v5
-    - uses: actions/upload-pages-artifact@v3
+    - uses: actions/configure-pages@v6
+    - uses: actions/upload-pages-artifact@v5
       with:
         path: dist/apps/demo/browser
+        include-hidden-files: true
     - id: deployment
-      uses: actions/deploy-pages@v4
+      uses: actions/deploy-pages@v5
 ```
 
 `checkout` нужен, чтобы взять `tools/site/prepare-static.mjs` и его константы;
 `contents: read` обязателен в джобе, потому что `permissions` на уровне джобы
-заменяют общие.
+заменяют общие. `include-hidden-files: true` тоже обязателен:
+`upload-pages-artifact` с v5 по умолчанию исключает скрытые файлы, а `.nojekyll`
+скрытый.
 `concurrency.group: pages` выстраивает деплои в очередь: параллельные публикации в
 Pages не нужны.
 

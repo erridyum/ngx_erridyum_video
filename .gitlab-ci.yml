@@ -2,13 +2,14 @@
 #   quick  (параллельно): audit, format — дешёвые, падают первыми
 #   verify (параллельно): lint, build  — дорогие, идут после quick
 # Команды — npm-скрипты из package.json, те же, что в GitHub Actions.
+# Образ — Node 24 LTS, как в GitHub Actions.
 
 stages:
   - quick
   - verify
 
 default:
-  image: node:22
+  image: node:24
   interruptible: true
   cache:
     key:
