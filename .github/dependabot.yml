@@ -20,6 +20,11 @@ updates:
         update-types:
           - minor
           - patch
+    # Nx обновляется набором и вручную (roadmap, шаг 5): отдельные PR на `nx`
+    # или `@nx/*` разъезжаются по версиям и ломают сборку.
+    ignore:
+      - dependency-name: nx
+      - dependency-name: '@nx/*'
     commit-message:
       prefix: deps
 
