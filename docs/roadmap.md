@@ -105,8 +105,12 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       устаревших пакетах и уронила бы пайплайн.
 - [ ] **Защитить `master`**: обязательный зелёный pipeline, запрет force push.
 - [ ] **Выбрать основной CI**; второй — вручную или по расписанию.
-- [ ] **Security-джобы**: CodeQL/Dependabot/secret scanning в GitHub или
-      dependency/secret scanning по тарифу в GitLab.
+- [x] **Security-джобы**: CodeQL (`javascript-typescript` и `actions`) — отдельный
+      workflow `codeql.yml` на push в `master`, еженедельно и вручную; Dependabot —
+      `.github/dependabot.yml` для npm и github-actions (minor/patch группами).
+      Secret scanning и push protection включаются в Settings → Code security
+      (для публичного репозитория бесплатны); в GitLab dependency/secret scanning
+      только на платном тарифе, поэтому не дублируем.
 - [ ] **MR-пайплайн в GitLab** — паритет с pull request в GitHub.
 
 ## Шаг 2. Сайт-документация в `apps/demo`
@@ -329,6 +333,12 @@ format ──┘    → build
 - `lint` (`ci:lint`) и `build` (`ci:build`) — по ~30 c. Ждут дешёвые джобы и идут параллельно.
 - `build` отдаёт артефакт `dist/` (шаг внутри джобы, не отдельная джоба).
 - Каждая джоба сама ставит зависимости: отдельный runner, `node_modules` не переиспользуется.
+
+Security-проверки не входят в гейт `ci.yml`: `npm audit` уже в джобе `audit`, а CodeQL
+и Dependabot живут отдельно. CodeQL — `codeql.yml` (push в `master`, еженедельное
+расписание, ручной запуск; результаты — в Security → Code scanning), Dependabot —
+`.github/dependabot.yml` (обновления версий, не алерты). Деплой сайта от них не
+зависит.
 
 **Измеренная цена гейта** (коммит `197cca6`): одна джоба `verify` — 76 с в GitHub;
 четыре джобы с гейтом — 125 с в GitHub и 147 с в GitLab. Разница почти вся — второй круг

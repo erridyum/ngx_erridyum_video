@@ -1,0 +1,41 @@
+# Dependabot — только обновления версий. Алерты об уязвимостях, secret
+# scanning и push protection включаются в настройках репозитория
+# (Settings → Code security), а не этим файлом; `npm audit` уже стоит джобой
+# `audit` в ci.yml и падает на любой severity.
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Moscow
+    open-pull-requests-limit: 5
+    # Minor и patch — одним PR, чтобы не тонуть в мелочи; мажоры (Angular, Nx,
+    # ESLint, TypeScript) приходят отдельно и разбираются по одному.
+    groups:
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: deps
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Moscow
+    groups:
+      actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
+    commit-message:
+      prefix: ci

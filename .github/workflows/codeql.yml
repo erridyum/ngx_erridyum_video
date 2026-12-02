@@ -1,0 +1,60 @@
+name: CodeQL
+
+# Статический анализ GitHub — отдельным workflow, а не джобой в ci.yml:
+# у анализа свои права (`security-events: write`) и расписание, а его падение
+# не должно блокировать деплой сайта или сборку пакетов.
+#
+# Анализируются оба языка сразу: `javascript-typescript` — код пакетов и демо,
+# `actions` — сами workflow-файлы. Оба интерпретируемые, поэтому `build-mode:
+# none`: CodeQL не собирает проект, а читает исходники (сборку и так проверяет
+# ci.yml). `pull_request` не включён: в проекте прямые пуши в master, а для
+# PR из форков токен только на чтение, и загрузить результаты анализа нельзя.
+
+on:
+  push:
+    branches:
+      - master
+  schedule:
+    # Раз в неделю: новые правила CodeQL находят проблемы в старом коде.
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      security-events: write
+      packages: read
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: javascript-typescript
+            build-mode: none
+          - language: actions
+            build-mode: none
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:${{ matrix.language }}
