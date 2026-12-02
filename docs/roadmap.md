@@ -29,8 +29,8 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 
 **Сайт на GitHub Pages:** `https://erridyum.github.io/ngx_erridyum_video/` — шаг 2
 закрыт: базовый путь и ссылки, `404.html`/`.nojekyll`, sitemap/robots, локальный
-`serve-pages`, деплой из GitHub Actions. **Дальше — шаг 3:** `homepage` в шести
-манифестах, ссылки в корневом README и публикация пакетов.
+`serve-pages`, деплой из GitHub Actions. **Дальше — шаг 3:** ссылки в корневом
+README, проверка tarball и публикация пакетов.
 
 ## Шаг 1. Разблокировать остальное
 
@@ -66,11 +66,11 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
 
 **Подготовка публикации (не зависит от сайта, можно вести параллельно шагу 2):**
 
-- [ ] **Метаданные во все 6 манифестов.** Заполнены: `description` (английский),
+- [x] **Метаданные во все 6 манифестов.** Заполнены: `description` (английский),
       `keywords`, `license` (`MIT`), `author` (`Eric Abramyan`), `bugs` (issues на GitHub),
-      `repository` (+ `directory` = `projects/<пакет>`). Остался `homepage` — после
-      деплоя на Pages (шаг 2).
-      _Блокирует:_ публикацию — без него на npm не будет ссылки на сайт.
+      `repository` (+ `directory` = `projects/<пакет>`) и `homepage` —
+      `https://erridyum.github.io/ngx_erridyum_video/`. ng-packagr переносит поля в
+      `dist/projects/<пакет>/package.json`, оттуда они уходят на npm.
 - [ ] **Оформление GitHub-репозитория**: About — английское описание (до 350 символов)
       и ссылка на сайт (после деплоя на Pages), 10–15 topics (`angular`, `video-player`,
       `hls`, `dash`, `media`, `ssr`, `angular-components` и т.п.); social preview —
@@ -179,8 +179,8 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимо
       сегмент не находит маршрут и `**` уводит на главную; `docs:pack` получает
       `SITE_URL` с подпутём. `routerLink` добавляет базу сам (через
       `APP_BASE_HREF`), `docs-content` грузится от `document.baseURI`.
-      _Осталось в шаге 3:_ ссылки в корневом README и `homepage` в шести
-      манифестах.
+      _Осталось в шаге 3:_ ссылки в корневом README, проверка tarball и публикация
+      пакетов.
 - [x] **Завершающий слэш.** GitHub Pages отдаёт 301 на `/...` для каталогов,
       поэтому canonical, hreflang, sitemap и ссылки в README нормализуются к виду
       `/en/docs/core/`: `SeoService.absolute` добавляет слэш, а `prepare-static`
