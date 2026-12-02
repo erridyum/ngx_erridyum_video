@@ -4,6 +4,10 @@ Headless-библиотеки для видео-плеера в Angular. Не м
 каждый пакет решает одну задачу, не навязывает разметку и стили и собирается в плеер
 любой сложности — от одной кнопки Play до собственного таймлайна с превью кадров.
 
+**Сайт:** [живые демо и документация](https://erridyum.github.io/ngx_erridyum_video/) —
+[русская версия](https://erridyum.github.io/ngx_erridyum_video/ru/docs/) ·
+[English](https://erridyum.github.io/ngx_erridyum_video/en/docs/).
+
 Философия проекта:
 
 - **Один кирпич — один npm-пакет.**
@@ -30,7 +34,7 @@ Headless-библиотеки для видео-плеера в Angular. Не м
 ## Требования
 
 - **Angular 22+**, **RxJS 7.8+** — для использования пакетов.
-- **Node 22+**, **npm 10+** — для разработки.
+- **Node 24+** (LTS), **npm 11+** — для разработки.
 - **Nx 24** — сборка и запуск задач.
 
 ## Разработка
@@ -84,7 +88,7 @@ ngx-erridyum-video/
 │   ├── sources/       ← @erridyum/ngx-video-sources
 │   └── timeline/      ← @erridyum/ngx-video-timeline
 ├── apps/
-│   └── demo/          ← песочница с живыми примерами (документация не ведётся)
+│   └── demo/          ← сайт-документация и живые примеры (пререндер из README)
 ├── CONTEXT.md         ← рабочий документ проекта (не версионируется)
 ├── nx.json
 ├── tsconfig.base.json ← paths пакетов для локальной разработки
