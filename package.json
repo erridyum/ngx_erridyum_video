@@ -55,7 +55,7 @@
     "@nx/angular": "24.1.0-beta.2",
     "@nx/eslint": "24.1.0-beta.2",
     "@nx/eslint-plugin": "24.1.0-beta.2",
-    "@nx/js": "24.1.0-beta.2",
+    "@nx/js": "24.1.0",
     "@nx/web": "24.1.0-beta.2",
     "@nx/workspace": "24.1.0-beta.2",
     "@schematics/angular": "~22.3.0",
