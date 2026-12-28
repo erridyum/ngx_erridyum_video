@@ -41,11 +41,10 @@ export class TimelineDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly responsibilities = [
-    'Входы: currentTime, duration, buffered, keyboardStep, customClass, ariaLabel, previewTemplate.',
-    'Выходы: seek (number) — на отпускании, клике или с клавиатуры; scrubStart/scrubEnd (void) — границы pointer-жеста.',
-    'Базовая версия использует вариант A: во время drag двигается локальный dragTime, seek эмитится один раз при отпускании.',
-    'Компонент не вызывает video.seek() и не хранит состояние: перемотку применяет родитель.',
+  protected readonly useCases = [
+    'Добавить полосу перемотки с прогрессом и буфером.',
+    'Дать перематывать мышью, касанием или с клавиатуры.',
+    'Получить выбранную позицию, чтобы передать её в VideoService.',
   ];
 
   protected onScrubStart(): void {

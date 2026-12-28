@@ -1,8 +1,9 @@
 import type { DemoGroup } from '../interfaces/demo-group.interface';
 
 /**
- * Реестр сайта: используется главной, сайдбаром документации и demo-shell.
- * У каждого кирпича два адреса — живой пример и API-справка.
+ * Реестр сайта: используется главной для карточек пакетов.
+ * У каждого кирпича два адреса — пример (`path`) и API-справка,
+ * которую вкладки строят как `<path>/api`.
  */
 export const DEMO_GROUPS: readonly DemoGroup[] = [
   {
@@ -12,9 +13,13 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
     docsPath: 'docs/core',
     demos: [
       {
+        id: 'i18n',
+        path: 'docs/core/i18n',
+        title: 'Localization',
+      },
+      {
         id: 'video-service',
         path: 'docs/core/video-service',
-        docsPath: 'docs/core',
         title: 'VideoService',
       },
     ],
@@ -26,41 +31,29 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
     docsPath: 'docs/controls',
     demos: [
       {
-        id: 'player',
-        path: 'docs/controls/player',
-        docsPath: 'docs/controls',
-        title: 'Полный плеер',
-        titleKey: 'fullPlayer',
-      },
-      {
         id: 'play-button',
         path: 'docs/controls/play-button',
-        docsPath: 'docs/controls/play-button/api',
-        title: 'PlayButtonComponent',
+        title: 'PlayButton',
       },
       {
         id: 'volume-slider',
         path: 'docs/controls/volume-slider',
-        docsPath: 'docs/controls/volume-slider/api',
-        title: 'VolumeSliderComponent',
+        title: 'VolumeSlider',
       },
       {
         id: 'time-display',
         path: 'docs/controls/time-display',
-        docsPath: 'docs/controls/time-display/api',
-        title: 'TimeDisplayComponent',
+        title: 'TimeDisplay',
       },
       {
         id: 'fullscreen-button',
         path: 'docs/controls/fullscreen-button',
-        docsPath: 'docs/controls/fullscreen-button/api',
-        title: 'FullscreenButtonComponent',
+        title: 'FullscreenButton',
       },
       {
         id: 'buffering-indicator',
         path: 'docs/controls/buffering-indicator',
-        docsPath: 'docs/controls/buffering-indicator/api',
-        title: 'BufferingIndicatorComponent',
+        title: 'BufferingIndicator',
       },
     ],
   },
@@ -73,20 +66,17 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
       {
         id: 'timeline',
         path: 'docs/timeline/timeline',
-        docsPath: 'docs/timeline/timeline/api',
-        title: 'TimelineComponent',
+        title: 'Timeline',
       },
       {
         id: 'timeline-preview',
         path: 'docs/timeline/timeline-preview',
-        docsPath: 'docs/timeline/timeline-preview/api',
-        title: 'TimelinePreviewComponent',
+        title: 'TimelinePreview',
       },
       {
         id: 'chapter-markers',
         path: 'docs/timeline/chapter-markers',
-        docsPath: 'docs/timeline/chapter-markers/api',
-        title: 'ChapterMarkersComponent',
+        title: 'ChapterMarkers',
       },
     ],
   },
@@ -99,38 +89,32 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
       {
         id: 'click-to-play-overlay',
         path: 'docs/extras/click-to-play-overlay',
-        docsPath: 'docs/extras/click-to-play-overlay/api',
-        title: 'ClickToPlayOverlayComponent',
+        title: 'ClickToPlayOverlay',
       },
       {
         id: 'error-display',
         path: 'docs/extras/error-display',
-        docsPath: 'docs/extras/error-display/api',
-        title: 'ErrorDisplayComponent',
+        title: 'ErrorDisplay',
       },
       {
         id: 'speed-control',
         path: 'docs/extras/speed-control',
-        docsPath: 'docs/extras/speed-control/api',
-        title: 'SpeedControlComponent',
+        title: 'SpeedControl',
       },
       {
         id: 'keyboard-shortcuts',
         path: 'docs/extras/keyboard-shortcuts',
-        docsPath: 'docs/extras/keyboard-shortcuts/api',
-        title: 'KeyboardShortcutsDirective',
+        title: 'KeyboardShortcuts',
       },
       {
         id: 'gesture',
         path: 'docs/extras/gesture',
-        docsPath: 'docs/extras/gesture/api',
-        title: 'GestureDirective',
+        title: 'Gesture',
       },
       {
         id: 'subtitle-renderer',
         path: 'docs/extras/subtitle-renderer',
-        docsPath: 'docs/extras/subtitle-renderer/api',
-        title: 'SubtitleRendererComponent',
+        title: 'SubtitleRenderer',
       },
     ],
   },
@@ -143,20 +127,17 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
       {
         id: 'hls-source',
         path: 'docs/sources/hls-source',
-        docsPath: 'docs/sources/hls-source/api',
-        title: 'HlsSourceDirective',
+        title: 'HlsSource',
       },
       {
         id: 'dash-source',
         path: 'docs/sources/dash-source',
-        docsPath: 'docs/sources/dash-source/api',
-        title: 'DashSourceDirective',
+        title: 'DashSource',
       },
       {
         id: 'quality-switcher',
         path: 'docs/sources/quality-switcher',
-        docsPath: 'docs/sources/quality-switcher/api',
-        title: 'QualitySwitcherComponent',
+        title: 'QualitySwitcher',
       },
     ],
   },
@@ -165,25 +146,21 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
     title: 'Capture',
     pkg: '@erridyum/ngx-video-capture',
     docsPath: 'docs/capture',
-    pro: true,
     demos: [
       {
         id: 'capture-service',
         path: 'docs/capture/capture-service',
-        docsPath: 'docs/capture',
         title: 'CaptureService',
       },
       {
         id: 'screenshot-button',
         path: 'docs/capture/screenshot-button',
-        docsPath: 'docs/capture/screenshot-button/api',
-        title: 'ScreenshotButtonComponent',
+        title: 'ScreenshotButton',
       },
       {
         id: 'clip-recorder',
         path: 'docs/capture/clip-recorder',
-        docsPath: 'docs/capture/clip-recorder/api',
-        title: 'ClipRecorderComponent',
+        title: 'ClipRecorder',
       },
     ],
   },

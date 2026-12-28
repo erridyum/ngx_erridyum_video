@@ -13,8 +13,19 @@
   font-weight: 600;
 }
 
-.demo__subtitle {
-  margin: 0.5rem 0 0;
+.demo__when {
+  margin: 1rem 0 0;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.demo__use-cases {
+  max-width: 70ch;
+  margin: 0.35rem 0 0;
+  padding-left: 1.25rem;
   color: #9ca3af;
   line-height: 1.5;
 }

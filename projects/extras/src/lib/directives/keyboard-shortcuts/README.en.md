@@ -1,14 +1,18 @@
-# KeyboardShortcutsDirective
+# KeyboardShortcuts
 
-Player keyboard shortcuts: Space, arrows, F and M. The directive maps keys to
-outputs and contains no playback logic — the parent applies the commands,
-usually through `VideoService`.
+Player keyboard shortcuts: Space, arrows, F, and M. The directive detects key
+presses and notifies the component. It does not play or seek the video itself — the
+component using the directive performs the commands.
 
 Selector: `[ngxKeyboardShortcuts]`.
 
+## When to use
+
+- Control the player from the keyboard: Space for play/pause, arrows for seeking and volume, F for fullscreen, and M for mute.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - listens for `keydown` on the host element;
 - maps recognized keys to the `togglePlay`, `seekBy`, `volumeChange`,
@@ -17,16 +21,6 @@ Selector: `[ngxKeyboardShortcuts]`.
   not scroll the page;
 - sets `aria-keyshortcuts` on the host while the directive is enabled;
 - ignores events inside inputs, selects, buttons, links and editable areas.
-
-**Does not:**
-
-- store state or remember key presses;
-- call `play()`, `pause()`, `seek()`, `setVolume()`, `toggleMute()`,
-  `toggleFullscreen()` or other media element methods;
-- know about `VideoService` or read player state;
-- manage focus or add `tabindex`;
-- translate labels or handle i18n;
-- contain styles or CSS variables.
 
 ## Import
 
@@ -104,9 +98,9 @@ the decision about focusability stays with the application markup.
 | `F` / `f`    | `toggleFullscreen`          |
 | `M` / `m`    | `toggleMute`                |
 
-Keys are detected by `event.code`, not by `event.key`: `KeyF` and `KeyM` also
-fire on the Russian layout, and `Space` and the arrows do not depend on the
-character that modifiers would produce.
+Keys are detected by `event.code`, not by `event.key`: this is the physical key
+code, so shortcuts work with any keyboard layout and are independent of letter case.
+`Space` and the arrows are also recognized by their codes.
 
 ## Behavior
 
@@ -132,7 +126,7 @@ character that modifiers would produce.
 - No state is stored: pressing the same key again emits the output again, and
   the result of the toggle comes from the player state.
 
-## Focus and accessibility
+## Accessibility
 
 - The host must be focusable: the consumer sets `tabindex="0"`. The directive
   does not add `tabindex` and does not call `focus()`.

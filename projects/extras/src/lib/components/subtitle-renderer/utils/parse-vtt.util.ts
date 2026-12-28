@@ -39,7 +39,7 @@ const parseTimestamp = (value: string): number | null => {
   );
 };
 
-/** Разбирает один блок; `null` — если блок некорректный или служебный. */
+/** Парсит один блок; `null` — если блок некорректный или служебный. */
 const parseBlock = (block: string): SubtitleCueInterface | null => {
   const lines = block.split('\n');
   const firstLine = (lines[0] ?? '').trim();
@@ -81,7 +81,7 @@ const parseBlock = (block: string): SubtitleCueInterface | null => {
 };
 
 /**
- * Разбирает содержимое WebVTT в список cue.
+ * Парсит содержимое WebVTT в список cue.
  *
  * Поддерживаются `mm:ss.mmm` и `hh:mm:ss.mmm`, необязательный идентификатор
  * cue и настройки после таймстемпа. Блоки `NOTE`, `STYLE` и `REGION`, а также

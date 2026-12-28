@@ -1,4 +1,4 @@
-# DashSourceDirective
+# DashSource
 
 Connecting a DASH manifest to `<video>` via `dash.js`. The directive delivers the
 stream into the media element and exposes quality levels, but does not manage the
@@ -6,9 +6,14 @@ interface and does not replace `VideoService`.
 
 Selector: `[ngxDashSource]`.
 
+## When to use
+
+- Play a DASH stream, for example an .mpd file.
+- Get the available quality levels and errors.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - loads the DASH manifest from the URL in the `ngxDashSource` input;
 - in the browser, dynamically imports `dashjs`, creates a player, initializes it
@@ -26,20 +31,6 @@ Selector: `[ngxDashSource]`.
   `enabled = false`;
 - releases resources when the directive is destroyed.
 
-**Does not:**
-
-- draw the interface: the quality select, buttons, and error messages are the
-  consumer's job;
-- call `VideoService.play()`, `pause()`, `seek()`, and other commands; video
-  state is managed by the service;
-- load the manifest via `fetch`/`HttpClient` — `dash.js` does that;
-- recover from terminal errors automatically;
-- support HLS (that is `HlsSourceDirective`), or contain CSS variables,
-  `customClass`, and `ng-template`;
-- manage native `controls`, focus, and ARIA;
-- touch the DOM on the server;
-- do a native fallback: browsers have no native DASH.
-
 ## Import
 
 ```ts
@@ -54,9 +45,9 @@ import { DashSourceDirective } from '@erridyum/ngx-video-sources';
 npm install dashjs
 ```
 
-The version is the current `5.x` (`^5.3.0`). The library is imported dynamically
-only in the browser, so it does not end up in the server bundle or in the demo's
-initial chunk.
+The compatible range is declared in the package's `peerDependencies`. The library
+is imported dynamically in the browser only, so it does not end up in the server
+bundle or in the demo's initial chunk.
 
 ## Usage
 
@@ -95,7 +86,7 @@ export class PlayerComponent {
       return;
     }
 
-    // error.code is the machine contract, error.message is ready-made text.
+    // error.code is the machine contract; UI text comes from the NGX_VIDEO_I18N dictionary.
   }
 }
 ```
@@ -117,7 +108,7 @@ source, and its `removeAttribute('src')` will conflict with the binding.
 | `level`         | `string \| null` | `null`  | Level `id` from `QualityInterface`; `null` — automatic selection     |
 
 The URL is a string, not an object: `dash.js` configuration is not part of this
-building block. Leading and trailing spaces are trimmed, and a string of only
+directive. Leading and trailing spaces are trimmed, and a string of only
 spaces is treated as empty.
 
 ## Outputs
@@ -149,14 +140,12 @@ Initialization order:
    `player.initialize(video, url, false)` is called: `autoplay` in dash.js is
    turned off, because only the directive controls playback start.
 
-No native fallback is done for DASH: browsers cannot handle DASH natively. Unlike
+DASH uses MSE only: browsers do not support native DASH playback. Unlike
 `HlsSourceDirective`, there is no "set `video.src`" branch here.
 
-## dash.js 5 API
+## dash.js API
 
-In `dashjs` 5.x, the old methods `getBitrateInfoListFor()`, `setQualityFor()`,
-`getQualityFor()`, and `setAutoSwitchQualityFor()` have been removed. The building
-block uses the current API:
+The directive uses the following methods:
 
 | Task                  | dash.js method                                                                    |
 | --------------------- | --------------------------------------------------------------------------------- |
@@ -178,7 +167,7 @@ Levels are mapped from `getRepresentationsByType('video')` after
 | Field     | Value                                                                                                        |
 | --------- | ------------------------------------------------------------------------------------------------------------ |
 | `id`      | representation `id`, otherwise `<height>p`, otherwise `level-<index>`; on a collision `-<index>` is appended |
-| `label`   | `<height>p`, otherwise the representation `id`, otherwise `Level N`                                          |
+| `label`   | `<height>p`, otherwise the representation `id`, otherwise the dictionary template `sources.levelFallback`    |
 | `width`   | Frame width, if known                                                                                        |
 | `height`  | Frame height, if known                                                                                       |
 | `bitrate` | `bandwidth` in bits per second, otherwise `bitrateInKbit * 1000`                                             |
@@ -209,7 +198,8 @@ Terminal dash.js errors are converted to `VideoError` by the numeric `error.code
 
 `cause` is the original dash.js data, unchanged. A subtitle parsing error (code 33)
 is ignored: video keeps playing. No automatic `recover` is performed: the consumer
-decides whether to retry.
+decides whether to retry. The human-readable text is not part of `VideoError`: the
+UI gets it by `code` from the `NGX_VIDEO_I18N` dictionary.
 
 Separately, without the `ERROR` event, the following are emitted:
 
@@ -226,7 +216,7 @@ directive emits `playback-blocked` once per source.
 
 `<video>` has a DOM `error` event, and Angular subscribes `(error)` both to the
 directive output and to that event. So the handler receives either a `VideoError`
-(it has `code` and `message`) or a native `Event` (no fields). Native media errors
+(it has `code` and `cause`) or a native `Event` (no fields). Native media errors
 are already handled by `VideoService` via `VideoService.error`, so in the handler it
 is enough to filter out values without `code`:
 
@@ -258,19 +248,19 @@ when the source is cleared and on media errors.
 - Cleanup runs in `DestroyRef`: `player.destroy()`, removing listeners, nulling
   references. Angular itself removes the `<video>` from the DOM.
 
+## Accessibility
+
+- The directive does not manage the interface, focus, or ARIA;
+- `<video>` and quality controls remain on the consumer's side;
+- The quality select must have a label (`label` or `aria-label`);
+- A dynamic error message must have `role="alert"`.
+
 ## SSR
 
 The directive does not use `window`, `document`, or `dashjs` at module top level. On
 the server, effects do not touch the DOM and do not start manifest loading; the
 dynamic import of `dashjs` runs only in the browser after the `isPlatformBrowser`
 check. Levels, errors, and `autoplay` are not emitted on the server.
-
-## Accessibility
-
-The directive does not manage the interface, focus, or ARIA: `<video>` and quality
-controls remain the consumer's responsibility. The quality select should have a
-label (`label` or `aria-label`), and the error message should have `role="alert"` if
-it appears dynamically.
 
 ---
 

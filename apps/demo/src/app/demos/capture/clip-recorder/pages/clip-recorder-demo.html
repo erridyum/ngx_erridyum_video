@@ -1,10 +1,8 @@
 <app-demo-shell
-  title="ClipRecorderComponent"
+  title="ClipRecorder"
   pkg="@erridyum/ngx-video-capture"
   selector="ngx-clip-recorder"
-  [pro]="true"
-  description="UI записи клипа: кнопки «Начать запись» и «Остановить», таймер, индикатор и лимит maxDuration. Запись выполняет CaptureService.recordClip(), компонент владеет ClipRecording и отдаёт готовый Blob; плеером он не управляет и файл не скачивает."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-note">
     Запись выполняет <code>CaptureService.recordClip()</code>: компонент
@@ -88,7 +86,7 @@
 
   @if (error(); as error) {
   <p class="demo-error" role="alert">
-    <strong>{{ error.message }}</strong>
+    <strong>{{ videoI18n().capture.errors[error.code] }}</strong>
     <span class="demo-error__code"> code: <code>{{ error.code }}</code> </span>
   </p>
   }
@@ -122,7 +120,7 @@
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что делает компонент</h3>
+    <h3 class="brick__title">Что умеет компонент</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
@@ -134,7 +132,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>Входы</td>
+            <td>Inputs</td>
             <td>
               <code>video</code>, <code>maxDuration</code>,
               <code>mimeType</code>, <code>videoBitsPerSecond</code>,
@@ -144,7 +142,7 @@
             </td>
           </tr>
           <tr>
-            <td>Выходы</td>
+            <td>Outputs</td>
             <td>
               <code>recordStart</code> (запись началась),
               <code>recordStop</code> (<code>Blob</code> с фактическим MIME),

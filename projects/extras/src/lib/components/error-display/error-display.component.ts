@@ -8,16 +8,15 @@ import {
   input,
   output,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type { VideoError } from '@erridyum/ngx-video-core';
 
-import { resolveErrorMessage } from './utils';
-
 /**
- * Карточка с сообщением об ошибке плеера и кнопкой «Повторить».
+ * Карточка с сообщением об ошибке плеера и кнопкой повтора.
  *
- * Компонент presentational: он показывает то, что передал родитель, и только
- * сообщает о клике через выход `retry`. Никаких попыток исправить ошибку,
- * обратиться к медиа-элементу или `VideoService` он не делает.
+ * Показывает то, что передал родитель, и сообщает о клике через Output `retry`.
+ * Исправить ошибку, обратиться к медиа-элементу или `VideoService` компонент не
+ * пытается.
  *
  * При `error === null` карточки нет в DOM: рендер идёт через `@if`, а пустой
  * хост не перехватывает клики.
@@ -42,6 +41,7 @@ import { resolveErrorMessage } from './utils';
 })
 export class ErrorDisplayComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -60,15 +60,25 @@ export class ErrorDisplayComponent {
   readonly customClass = input('');
 
   /**
-   * Клик по кнопке «Повторить»: решение о повторе принимает родитель.
+   * Клик по кнопке повтора: решение о повторе принимает родитель.
    *
    * Компонент не вызывает `play()`, `seek()` и другие методы медиа-элемента.
    */
   readonly retry = output<void>();
 
-  /** Текст ошибки; пустой `message` заменяется на нейтральный fallback. */
-  protected readonly message = computed(() =>
-    resolveErrorMessage(this.error()),
+  /** Текст ошибки из словаря по её коду. */
+  protected readonly errorText = computed(() => {
+    const error = this.error();
+    if (!error) {
+      return '';
+    }
+
+    return this.i18n().errors[error.code] ?? this.i18n().errors.unknown;
+  });
+
+  /** Подпись кнопки повтора из словаря. */
+  protected readonly retryLabel = computed(
+    () => this.i18n().extras.errorDisplay.retry,
   );
 
   protected onRetry(): void {
@@ -79,7 +89,7 @@ export class ErrorDisplayComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, заданные пользователем вручную через `class="..."`, не
-   * затрагиваются: удаляются только те, что были добавлены этим входом.
+   * затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

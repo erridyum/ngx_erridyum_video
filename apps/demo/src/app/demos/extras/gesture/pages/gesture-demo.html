@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="GestureDirective"
+  title="Gesture"
   pkg="@erridyum/ngx-video-extras"
   selector="[ngxGesture]"
-  description="Свайпы на Pointer Events: влево и вправо — перемотка, вверх и вниз — громкость или яркость. Один жест — один выход, логику плеера применяет родитель."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
     Потяните по плееру мышью или пальцем: горизонтально — перемотка, а
@@ -79,20 +78,20 @@
   <p class="demo-note">
     Жест начинается на контейнере, поэтому у него есть
     <code>touch-action: none</code>. Директива не эмитит во время движения: один
-    жест — один выход на отпускании. Яркость — локальное состояние демо,
+    жест — один Output на отпускании. Яркость — локальное состояние демо,
     директива отдаёт только смещение. Интерактивные элементы внутри контейнера —
     кнопки, ссылки, поля ввода — жест не перехватывают.
   </p>
 
   <section class="gestures">
-    <h3 class="gestures__title">Жесты и выходы</h3>
+    <h3 class="gestures__title">Жесты и Outputs</h3>
 
     <div class="gestures__table-wrap">
       <table class="gestures__table">
         <thead>
           <tr>
             <th scope="col">Жест</th>
-            <th scope="col">Выход</th>
+            <th scope="col">Output</th>
             <th scope="col">Смещение</th>
           </tr>
         </thead>
@@ -123,7 +122,7 @@
       <p class="example__text">
         Директива ставится на контейнер плеера. Для touch контейнер получает
         <code>touch-action: none</code>, иначе браузер заберёт вертикальный жест
-        под прокрутку страницы. Выходы применяет родитель.
+        под прокрутку страницы. Outputs применяет родитель.
       </p>
       <app-code-snippet [code]="code.basic" />
     </section>
@@ -144,8 +143,9 @@
         <code>seekStep</code>, <code>volumeStep</code> и
         <code>brightnessStep</code> задают величину шага,
         <code>threshold</code> — минимальную длину свайпа, а
-        <code>enabled</code> полностью выключает обработку. Некорректные шаги
-        заменяются значениями по умолчанию.
+        <code>enabled</code> полностью выключает обработку. Шаги принимают
+        положительные конечные числа, остальные заменяются значениями по
+        умолчанию.
       </p>
       <app-code-snippet [code]="code.settings" />
     </section>

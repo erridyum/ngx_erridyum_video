@@ -12,7 +12,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { formatTime } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  formatTime,
+  formatVideoI18n,
+} from '@erridyum/ngx-video-core';
 
 import { clamp } from './utils';
 import type { TimelinePreviewContext } from './interfaces';
@@ -24,10 +28,9 @@ import type { TimelinePreviewContext } from './interfaces';
  * `<video>`. Он рисует переданные `currentTime`, `duration` и `buffered`,
  * а действия пользователя отдаёт наружу.
  *
- * Базовая версия использует вариант A: во время перетаскивания двигается только
- * локальный `dragTime`, а `seek` эмитится один раз — при отпускании. Это не
- * дёргает основной `<video>` десятками перемоток. Live-scrub (вариант B) можно
- * добавить позже отдельным входом, не ломая текущий контракт.
+ * Во время перетаскивания двигается только локальный `dragTime`, а `seek`
+ * эмитится один раз — при отпускании. Основной `<video>` при этом не получает
+ * десятки перемоток подряд.
  *
  * @example
  * ```html
@@ -49,6 +52,7 @@ import type { TimelinePreviewContext } from './interfaces';
 export class TimelineComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   /** Текущая позиция в секундах. */
@@ -72,7 +76,7 @@ export class TimelineComponent {
    */
   readonly customClass = input('');
 
-  /** Переопределение `aria-label`; по умолчанию «Перемотка». */
+  /** Переопределение `aria-label`; по умолчанию берётся из словаря. */
   readonly ariaLabel = input<string | null>(null);
 
   /**
@@ -103,7 +107,7 @@ export class TimelineComponent {
   /** Длительность, приведённая к корректному неотрицательному числу. */
   protected readonly maxValue = computed(() => this.safeDuration());
 
-  /** Отображаемое время: во время drag — локальное, иначе — входное. */
+  /** Отображаемое время: во время drag — локальное, иначе — значение Input. */
   protected readonly displayTime = computed(() => {
     const duration = this.safeDuration();
     const value = this.dragging() ? this.dragTime() : this.currentTime();
@@ -128,10 +132,15 @@ export class TimelineComponent {
     return duration > 0 && time !== null ? (time / duration) * 100 : 0;
   });
 
-  protected readonly label = computed(() => this.ariaLabel() ?? 'Перемотка');
+  protected readonly label = computed(
+    () => this.ariaLabel() ?? this.i18n().timeline.timeline.label,
+  );
 
-  protected readonly valueText = computed(
-    () => `${formatTime(this.displayTime())} из ${formatTime(this.maxValue())}`,
+  protected readonly valueText = computed(() =>
+    formatVideoI18n(this.i18n().timeline.timeline.valueText, {
+      current: formatTime(this.displayTime()),
+      duration: formatTime(this.maxValue()),
+    }),
   );
 
   protected readonly disabled = computed(() => this.maxValue() <= 0);
@@ -268,7 +277,7 @@ export class TimelineComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

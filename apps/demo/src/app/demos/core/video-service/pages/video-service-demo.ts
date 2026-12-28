@@ -2,6 +2,7 @@ import { AsyncPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
 import {
+  NGX_VIDEO_I18N,
   VideoDirective,
   VideoService,
   formatTime,
@@ -12,6 +13,7 @@ import {
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DocsLayoutComponent } from '../../../../docs/components/docs-layout/docs-layout';
 import { DocsTabsComponent } from '../../../../docs/components/docs-tabs/docs-tabs';
+import { LocaleService } from '../../../../i18n/services/locale.service';
 import { STATE_LABELS } from '../constants/video-service-demo.constants';
 
 /**
@@ -34,7 +36,9 @@ import { STATE_LABELS } from '../constants/video-service-demo.constants';
   styleUrl: './video-service-demo.scss',
 })
 export class VideoServiceDemo {
+  protected readonly i18n = inject(LocaleService);
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   protected readonly formatTime = formatTime;
 
@@ -111,9 +115,15 @@ export class PlayerComponent {
 <!-- без providers все <video ngxVideo> делили бы один root-сервис,
      и состояние перескакивало бы между элементами -->`,
 
-    errors: `<!-- ошибка нормализована: код + сообщение -->
+    errors: `// player.component.ts
+import { inject } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+
+readonly videoI18n = inject(NGX_VIDEO_I18N);
+
+<!-- player.component.html -->
 @if (video.error(); as error) {
-  <p role="alert">{{ error.message }} ({{ error.code }})</p>
+  <p role="alert">{{ videoI18n().errors[error.code] }} ({{ error.code }})</p>
 }
 
 // повторный запуск после ошибки
@@ -159,9 +169,11 @@ protected retry(): void {
     return value === null ? '—' : value ? 'да' : 'нет';
   }
 
-  /** Ошибка: код и сообщение. */
+  /** Ошибка: код и текст из словаря. */
   protected errorValue(error: VideoError | null | undefined): string {
-    return error ? `${error.code} — ${error.message}` : '—';
+    return error
+      ? `${error.code} — ${this.videoI18n().errors[error.code]}`
+      : '—';
   }
 
   protected onSeek(event: Event): void {

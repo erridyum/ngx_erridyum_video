@@ -8,7 +8,5 @@ export interface DemoGroup {
   readonly pkg: string;
   /** Маршрут README пакета без локали: `docs/<пакет>`. */
   readonly docsPath: string;
-  /** Платный пакет (capture). */
-  readonly pro?: boolean;
   readonly demos: readonly DemoEntry[];
 }

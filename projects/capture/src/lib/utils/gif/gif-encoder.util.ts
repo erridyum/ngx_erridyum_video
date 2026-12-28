@@ -32,7 +32,7 @@ export function encodeGif(
   options: GifEncoderOptionsInterface,
 ): Uint8Array<ArrayBuffer> {
   if (frames.length === 0) {
-    throw new Error('GIF: нет кадров для кодирования.');
+    throw new Error('GIF: no frames to encode.');
   }
 
   const bytes: number[] = [];
@@ -58,7 +58,7 @@ export function encodeGif(
 
   for (const frame of frames) {
     if (frame.width !== options.width || frame.height !== options.height) {
-      throw new Error('GIF: размер кадра не совпадает с размером полотна.');
+      throw new Error('GIF: frame size does not match the canvas size.');
     }
 
     writeGraphicControl(bytes, delay);

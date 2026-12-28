@@ -1,23 +1,21 @@
-# VolumeSliderComponent
+# VolumeSlider
 
 A volume slider built on the native `input[type="range"]`: it shows the passed-in
 level and reports a new value to the outside.
 
 Selector: `ngx-volume-slider`.
 
+## When to use
+
+- Let users adjust the volume with a slider.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - displays volume `0…1` and the track fill;
 - handles dragging, clicks on the track, and the keyboard;
-- emits `volumeChange` with the new value clamped to `0…1`.
-
-**Does not:**
-
-- store state: the displayed value always comes from the `volume` input;
-- call `<video>` methods or know about `VideoService`;
-- manage mute — that needs a separate button.
+- emits `volumeChange` with the new value in the `0…1` range.
 
 ## Import
 
@@ -36,11 +34,11 @@ import { VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 
 ## Inputs
 
-| Input         | Type             | Default      | Description                                                               |
-| ------------- | ---------------- | ------------ | ------------------------------------------------------------------------- |
-| `volume`      | `number`         | — (required) | Current volume `0…1`; values outside the range are clamped when displayed |
-| `customClass` | `string`         | `''`         | Additional CSS class for the `<ngx-volume-slider>` host element           |
-| `ariaLabel`   | `string \| null` | `null`       | Overrides `aria-label`; defaults to "Volume"                              |
+| Input         | Type             | Default      | Description                                                                        |
+| ------------- | ---------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `volume`      | `number`         | — (required) | Current volume `0…1`; when displayed, the value is brought to this range           |
+| `customClass` | `string`         | `''`         | Additional CSS class for the `<ngx-volume-slider>` host element                    |
+| `ariaLabel`   | `string \| null` | `null`       | Overrides `aria-label`; defaults to the dictionary (`controls.volumeSlider.label`) |
 
 ## Outputs
 
@@ -52,14 +50,14 @@ import { VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 
 - The value is emitted on the native `input` event: while dragging, the level
   updates continuously.
-- Before emitting, the value is clamped to `0…1`; invalid numbers are ignored.
+- A finite number in the `0…1` range is emitted.
 - The component does not store state: the displayed value always comes from the
   `volume` input. The parent applies it, for example through `video.setVolume()`.
 - Mute is outside the component's scope. When `video.muted() === true`, the
   slider keeps showing `volume`, not `0`: the sound state lives in a separate
   button.
 - Internally it uses the `clamp` utility exported by the package. Its behavior:
-  invalid values (`NaN`, `Infinity`) become the minimum of the range.
+  for `NaN` and `Infinity`, the minimum of the range is used.
 
 No `ng-template` is provided: inside there is only the native `input[type="range"]`.
 For custom markup, a dedicated control is needed.
@@ -162,7 +160,8 @@ the same way as with a horizontal slider.
 
 - Native `<input type="range">` with `min="0"`, `max="1"`, `step="0.01"`:
   arrows, Home/End, PageUp/PageDown, focus, and semantics work out of the box.
-- `aria-label` defaults to "Volume" and is overridden with the `ariaLabel` input.
+- `aria-label` defaults to the dictionary (`controls.volumeSlider.label`) and is
+  overridden with the `ariaLabel` input.
 - `aria-valuetext` is passed as a percentage (`42%`) so the screen reader does not
   read the raw value `0.42`.
 - A visible `:focus-visible` outline.

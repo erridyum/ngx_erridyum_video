@@ -11,7 +11,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
  *
  * Три сценария: кнопка на плеере, стилизация через `customClass` и своя иконка
  * через `ng-template`. Состояние приходит из `VideoService`, а Fullscreen API
- * вызывает родитель по выходу `toggle`.
+ * вызывает родитель по Output `toggle`.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -31,11 +31,8 @@ export class FullscreenButtonDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly responsibilities = [
-    'Входы: fullscreen, customClass, ariaLabel, iconTemplate; выход: toggle.',
-    'CSS-переменные: --ngx-fullscreen-size, --ngx-fullscreen-icon-size, --ngx-fullscreen-color, --ngx-fullscreen-bg, --ngx-fullscreen-hover-bg, --ngx-fullscreen-border-radius, --ngx-fullscreen-transition.',
-    'Иконка и подпись переключаются по входу fullscreen; aria-pressed отражает состояние.',
-    'Fullscreen API не вызывает: запрос делает родитель, например video.toggleFullscreen().',
+  protected readonly useCases = [
+    'Добавить в плеер кнопку полноэкранного режима.',
   ];
 
   /** Рецепты для блоков «Код примера». */

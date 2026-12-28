@@ -15,7 +15,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для ClickToPlayOverlayComponent.
  *
- * Один живой плеер и три блока «Код примера»: базовая разметка, своя иконка
+ * Один плеер и три блока «Код примера»: базовая разметка, своя иконка
  * через `iconTemplate` и стилизация через `customClass` + CSS-переменные.
  * Переключатели над плеером включают свою иконку и класс, чтобы оба сценария
  * можно было проверить на одном видео.
@@ -46,10 +46,9 @@ export class ClickToPlayOverlayDemo {
     this.useCustomClass() ? 'demo-overlay' : '',
   );
 
-  protected readonly responsibilities = [
-    'Входы: state, customClass, ariaLabel, iconTemplate; выход: play.',
-    'Оверлей виден только в состояниях idle и paused — в остальных его нет в DOM.',
-    'Клик эмитит play, запуск выполняет родитель. Клик по видео во время воспроизведения ставит паузу.',
+  protected readonly useCases = [
+    'Запускать видео по явному клику пользователя.',
+    'Обойти ограничения автозапуска на мобильных устройствах.',
   ];
 
   /** Рецепты для блоков «Код примера». */

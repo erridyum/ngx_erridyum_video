@@ -12,6 +12,11 @@ import { LocaleService } from './i18n/services/locale.service';
  */
 const demoRoutes: Routes = [
   {
+    path: 'docs/core/i18n',
+    loadComponent: () =>
+      import('./demos/core/i18n/pages/i18n-demo').then((m) => m.I18nDemo),
+  },
+  {
     path: 'docs/core/video-service',
     loadComponent: () =>
       import('./demos/core/video-service/pages/video-service-demo').then(
@@ -51,13 +56,6 @@ const demoRoutes: Routes = [
     loadComponent: () =>
       import('./demos/controls/buffering-indicator/pages/buffering-indicator-demo').then(
         (m) => m.BufferingIndicatorDemo,
-      ),
-  },
-  {
-    path: 'docs/controls/player',
-    loadComponent: () =>
-      import('./demos/controls/player/pages/player-demo').then(
-        (m) => m.PlayerDemo,
       ),
   },
   {

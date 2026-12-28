@@ -4,20 +4,20 @@
       type="button"
       class="ngx-clip-recorder__button ngx-clip-recorder__button--start"
       [disabled]="isStartDisabled()"
-      [attr.aria-label]="labels.startAria"
+      [attr.aria-label]="labels().startAria"
       (click)="onStart()"
     >
-      {{ labels.start }}
+      {{ labels().start }}
     </button>
 
     <button
       type="button"
       class="ngx-clip-recorder__button ngx-clip-recorder__button--stop"
       [disabled]="isStopDisabled()"
-      [attr.aria-label]="labels.stopAria"
+      [attr.aria-label]="labels().stopAria"
       (click)="onStop()"
     >
-      {{ labels.stop }}
+      {{ labels().stop }}
     </button>
   </div>
 

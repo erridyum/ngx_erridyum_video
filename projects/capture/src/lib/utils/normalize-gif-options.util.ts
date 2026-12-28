@@ -16,7 +16,7 @@ import { clampNumber } from './clamp-number.util';
 
 /**
  * Проверяет настройки GIF: некорректные значения заменяются дефолтами, а
- * корректные зажимаются в допустимый диапазон.
+ * корректные ограничиваются допустимым диапазоном.
  */
 export function normalizeGifOptions(
   options: CaptureGifOptions,

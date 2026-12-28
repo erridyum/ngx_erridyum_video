@@ -1,4 +1,4 @@
-# ClipRecorderComponent
+# ClipRecorder
 
 Clip recording UI for an already playing `<video>`. On click it calls
 `CaptureService.recordClip()`, owns the resulting `ClipRecording`, shows the timer
@@ -7,11 +7,14 @@ and the `maxDuration` limit, and hands the finished `Blob` out through the
 
 Selector: `ngx-clip-recorder`.
 
-> **PRO.** The component is part of the paid `@erridyum/ngx-video-capture` package.
+## When to use
+
+- Let users record a clip.
+- Limit the clip length and show a timer.
 
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - on click calls `CaptureService.recordClip(video, options)` and passes
   `mimeType`, `videoBitsPerSecond`, `audioBitsPerSecond`, `timeslice`;
@@ -21,17 +24,6 @@ Selector: `ngx-clip-recorder`.
 - reports start and stop errors through `recordError`, wrapping a foreign
   exception into `recording-failed`;
 - supports `customClass`, CSS variables, and `indicatorTemplate`.
-
-**Does not:**
-
-- control the player: `play()`, `pause()`, `seek()`, and `VideoService` are not
-  its scope;
-- work with Canvas and `MediaRecorder` directly — that is `CaptureService`;
-- download the file or keep a recording history: the `Blob` goes to the consumer;
-- cancel recording on click: cancellation is possible only when the component is
-  destroyed;
-- access `window`, `document`, and `MediaRecorder` at module top level — it is
-  SSR-safe.
 
 ## Import
 
@@ -79,7 +71,7 @@ export class PlayerComponent {
   }
 
   protected onError(error: CaptureError): void {
-    console.warn(error.code, error.message);
+    console.warn(error.code, error.cause);
   }
 }
 ```
@@ -104,7 +96,7 @@ unavailable, and the service returns `recording-failed`.
 | `indicatorTemplate`  | `TemplateRef<ClipRecorderIndicatorContext> \| null` | `null`      | Custom indicator instead of the default dot             |
 
 `mimeType`, the bitrates, and `timeslice` are passed to `recordClip()` as is;
-`null` for `mimeType` means auto-detection, and invalid numbers are normalized by
+`null` for `mimeType` means auto-detection, and numeric values are normalized by
 the service.
 
 ## Outputs
@@ -120,21 +112,21 @@ the native DOM event and the `no-output-native` rule.
 
 ## States and timer
 
-| State      | "Start recording" button        | "Stop" button | Timer             |
-| ---------- | ------------------------------- | ------------- | ----------------- |
-| Idle       | available when there is a video | disabled      | `00:00`           |
-| Recording  | disabled                        | available     | grows             |
-| Stopping   | disabled                        | disabled      | grows until ready |
-| After stop | available when there is a video | disabled      | actual length     |
+| State      | Start button                    | Stop button | Timer             |
+| ---------- | ------------------------------- | ----------- | ----------------- |
+| Idle       | available when there is a video | disabled    | `00:00`           |
+| Recording  | disabled                        | available   | grows             |
+| Stopping   | disabled                        | disabled    | grows until ready |
+| After stop | available when there is a video | disabled    | actual length     |
 
 - The timer updates every `250` ms, but it is created only in the click handler —
   there are no intervals on the server.
 - After stopping, the timer freezes at the actual duration; a new start begins
   again from `00:00`.
 - While recording is in progress, repeated clicks on start are ignored. A repeated
-  click on "Stop" during stopping is also ignored.
-- If the `disabled` input is set, start is blocked, but "Stop" stays available
-  while recording is active: the recording must be able to finish.
+  click on the stop button during stopping is also ignored.
+- If the `disabled` input is set, start is blocked, but the stop button stays
+  available while recording is active: the recording must be able to finish.
 - After a stop or an error, start is available again if there is a `video` and
   `disabled` is not set.
 
@@ -143,13 +135,9 @@ the native DOM event and the `no-output-native` rule.
 `maxDuration` is the limit in seconds. The value is fixed at the moment of start:
 changing the input during recording does not change the current limit.
 
-| Value                | Behavior                  |
-| -------------------- | ------------------------- |
-| `0`                  | no limit                  |
-| negative             | clamped to `0`            |
-| greater than `3600`  | clamped to `3600`         |
-| `NaN`/`Infinity`     | replaced with `30`        |
-| `5`, `10`, `30`, ... | auto-stop after N seconds |
+The valid range is `0…3600` seconds. `0` disables the limit, and a positive number
+auto-stops after N seconds. Values above `3600` are reduced to `3600`, negative
+values to `0`, and `NaN`/`Infinity` use `30`.
 
 When the limit is reached, the component performs the same stop as the button:
 `recordStop` is emitted once, and the timer freezes at the actual duration.
@@ -161,7 +149,6 @@ When the limit is reached, the component performs the same stop as the button:
 ```ts
 interface CaptureError {
   readonly code: CaptureErrorCode;
-  readonly message: string;
   readonly cause?: unknown;
 }
 ```
@@ -177,9 +164,11 @@ interface CaptureError {
 
 Current codes: `unsupported` (no API or the server), `recording-failed`
 (unsupported MIME, `captureStream()` refusal, empty recording, `MediaRecorder`
-error), and `aborted` (recording cancelled on component destruction). On
-destruction the component clears the interval, calls `cancel()` on the active
-recording, and no longer emits outputs.
+error), and `aborted` (recording cancelled on component destruction). The UI gets
+the message by code from the `NGX_VIDEO_I18N` dictionary (`capture.errors`); for
+setup, see the [package README](../../../../README.md#localization). On destruction
+the component clears the interval, calls `cancel()` on the active recording, and
+no longer emits outputs.
 
 ## CSS variables
 
@@ -257,10 +246,11 @@ template is rendered in its place; sizes and colors are up to your styles.
 
 ## Accessibility
 
-- The inner group has `role="group"` and `aria-label` "Clip recording"; `ariaLabel`
-  overrides the name.
-- The buttons are native `<button type="button">` with the names "Start recording"
-  and "Stop recording"; Enter/Space, focus, and semantics work without extra code.
+- The inner group has `role="group"` and an `aria-label` from the dictionary
+  (`capture.clipRecorder.groupLabel`); `ariaLabel` overrides the name.
+- The buttons are native `<button type="button">` with labels and names from the
+  dictionary (`capture.clipRecorder.start` / `stop`, `startAria` / `stopAria`);
+  Enter/Space, focus, and semantics work without extra code.
 - The timer is `role="timer"` with `aria-live="off"`: the value is not read out by
   a screen reader on every tick.
 - The default dot is marked `aria-hidden="true"` and does not enter the

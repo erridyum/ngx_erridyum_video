@@ -1,22 +1,11 @@
 <app-docs-layout>
-  <app-docs-tabs
-    [pkg]="route.pkg"
-    [brick]="route.brick"
-    [apiPath]="route.apiPath"
-    active="example"
-  />
+  <app-docs-tabs [pkg]="route.pkg" [brick]="route.brick" active="example" />
 
   <header class="demo-page__header">
     <div class="demo-page__titles">
       <h1 class="demo-page__title">{{ title() }}</h1>
       <p class="demo-page__pkg">{{ pkg() }}</p>
     </div>
-
-    @if (pro()) {
-    <div class="demo-page__badges">
-      <span class="chip chip--pro">PRO</span>
-    </div>
-    }
   </header>
 
   @if (selector()) {
@@ -25,15 +14,13 @@
   </p>
   }
 
-  <p class="demo-page__description">{{ description() }}</p>
+  <h2 class="demo-page__when">{{ i18n.t('whenToUse') }}</h2>
 
-  @if (responsibilities().length) {
-  <ul class="demo-page__list">
-    @for (item of responsibilities(); track item) {
-    <li>{{ item }}</li>
+  <ul class="demo-page__use-cases">
+    @for (useCase of useCases(); track $index) {
+    <li>{{ useCase }}</li>
     }
   </ul>
-  }
 
   <section class="panel">
     <h2 class="panel__title">{{ i18n.t('liveDemo') }}</h2>

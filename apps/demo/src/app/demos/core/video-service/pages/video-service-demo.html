@@ -1,19 +1,20 @@
 <app-docs-layout>
-  <app-docs-tabs
-    pkg="core"
-    brick="video-service"
-    apiPath="docs/core"
-    active="example"
-  />
+  <app-docs-tabs pkg="core" brick="video-service" active="example" />
 
   <section class="demo">
     <header class="demo__header">
       <h1 class="demo__title">ngx-video-core</h1>
-      <p class="demo__subtitle">
-        Сырой <code>&lt;video&gt;</code> под управлением
-        <code>VideoService</code>. Никаких компонентов-кирпичей — только сервис
-        и директива.
-      </p>
+      <p class="demo__when">{{ i18n.t('whenToUse') }}</p>
+      <ul class="demo__use-cases">
+        <li>
+          Следить за состоянием обычного <code>&lt;video&gt;</code> в Angular:
+          воспроизведение, время, громкость, буфер и ошибки.
+        </li>
+        <li>
+          Управлять им из своего интерфейса: запускать и ставить на паузу,
+          перематывать, менять громкость и скорость.
+        </li>
+      </ul>
     </header>
 
     <div class="player">

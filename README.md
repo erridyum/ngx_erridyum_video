@@ -1,35 +1,35 @@
-# ngx-video
+# ngx-erridyum-video
 
-Headless-библиотеки для видео-плеера в Angular. Не монолит, а набор «кирпичей»:
+Headless-библиотеки для видео-плеера в Angular. Не монолит, а набор пакетов:
 каждый пакет решает одну задачу, не навязывает разметку и стили и собирается в плеер
 любой сложности — от одной кнопки Play до собственного таймлайна с превью кадров.
 
-**Сайт:** [живые демо и документация](https://erridyum.github.io/ngx_erridyum_video/) —
+**Сайт:** [демо и документация](https://erridyum.github.io/ngx_erridyum_video/) —
 [русская версия](https://erridyum.github.io/ngx_erridyum_video/ru/docs/) ·
 [English](https://erridyum.github.io/ngx_erridyum_video/en/docs/).
 
 Философия проекта:
 
-- **Один кирпич — один npm-пакет.**
+- **Один пакет — одна задача.**
 - **Состояние — сигналы, потоки — RxJS.** Публичный API сервисов существует в двух
   представлениях, всегда согласованных.
 - **Стилизация без навязывания.** CSS-переменные, `customClass` и `ng-template` вместо
   жёстких стилей.
 - **Доступность — часть API**, а не опция.
+- **Локализация — часть API.** Подписи, ARIA-тексты и ошибки идут через общий
+  словарь: английский по умолчанию, русский готов, свой язык добавляется объектом
+  или частичными переопределениями.
 
 ## Пакеты
 
-| Пакет                          | Версия | Статус   | Что внутри                                                                                                                                                     |
-| ------------------------------ | ------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@erridyum/ngx-video-core`     | 1.0.0  | ✅ готов | `VideoService`, `VideoDirective`, типы состояния, `formatTime`                                                                                                 |
-| `@erridyum/ngx-video-controls` | 1.0.0  | ✅ готов | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
-| `@erridyum/ngx-video-timeline` | 1.0.0  | ✅ готов | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
-| `@erridyum/ngx-video-extras`   | 1.0.0  | ✅ готов | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
-| `@erridyum/ngx-video-sources`  | 1.0.0  | ✅ готов | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
-| `@erridyum/ngx-video-capture`  | 1.0.0  | 💰 PRO   | `CaptureService` (готов), `ScreenshotButtonComponent` (готов), `ClipRecorderComponent` (готов)                                                                 |
-
-Пакеты пока не опубликованы в npm: готовится версия `1.0.0`. Внутри монорепо они
-подключаются через `paths` в `tsconfig.base.json`.
+| Пакет                          | Версия | Что внутри                                                                                                                                                     |
+| ------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@erridyum/ngx-video-core`     | 1.0.0  | `VideoService`, `VideoDirective`, типы состояния, `formatTime`, словарь строк `NGX_VIDEO_I18N`                                                                 |
+| `@erridyum/ngx-video-controls` | 1.0.0  | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
+| `@erridyum/ngx-video-timeline` | 1.0.0  | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
+| `@erridyum/ngx-video-extras`   | 1.0.0  | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
+| `@erridyum/ngx-video-sources`  | 1.0.0  | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
+| `@erridyum/ngx-video-capture`  | 1.0.0  | `CaptureService`, `ScreenshotButtonComponent`, `ClipRecorderComponent`                                                                                         |
 
 ## Требования
 
@@ -50,7 +50,7 @@ npm run verify     # lint + build по всем проектам
 
 ### Скрипты
 
-| Скрипт                                     | Что делает                                                       |
+| Скрипт                                     | Что умеет                                                        |
 | ------------------------------------------ | ---------------------------------------------------------------- |
 | `npm start`                                | dev-сервер демо-песочницы                                        |
 | `npm run build`                            | сборка демо-приложения                                           |
@@ -83,12 +83,12 @@ ngx-erridyum-video/
 ├── projects/
 │   ├── core/          ← @erridyum/ngx-video-core
 │   ├── controls/      ← @erridyum/ngx-video-controls
-│   ├── capture/       ← @erridyum/ngx-video-capture (PRO)
+│   ├── capture/       ← @erridyum/ngx-video-capture
 │   ├── extras/        ← @erridyum/ngx-video-extras
 │   ├── sources/       ← @erridyum/ngx-video-sources
 │   └── timeline/      ← @erridyum/ngx-video-timeline
 ├── apps/
-│   └── demo/          ← сайт-документация и живые примеры (пререндер из README)
+│   └── demo/          ← сайт-документация и примеры (пререндер из README)
 ├── CONTEXT.md         ← рабочий документ проекта (не версионируется)
 ├── nx.json
 ├── tsconfig.base.json ← paths пакетов для локальной разработки
@@ -103,8 +103,8 @@ ngx-erridyum-video/
 
 - [@erridyum/ngx-video-core](projects/core/README.md) — сервис, директива, типы, утилиты.
 - [@erridyum/ngx-video-controls](projects/controls/README.md) — готовые контролы плеера.
-- [@erridyum/ngx-video-capture](projects/capture/README.md) — захват кадров, запись клипов и GIF (PRO).
-- [@erridyum/ngx-video-extras](projects/extras/README.md) — дополнительные кирпичи: оверлей первого запуска и другие.
+- [@erridyum/ngx-video-capture](projects/capture/README.md) — захват кадров, запись клипов и GIF.
+- [@erridyum/ngx-video-extras](projects/extras/README.md) — оверлей первого запуска, ошибки, скорость, клавиатура, жесты и субтитры.
 - [@erridyum/ngx-video-sources](projects/sources/README.md) — источники потокового видео: HLS через hls.js и DASH через dash.js.
 - [@erridyum/ngx-video-timeline](projects/timeline/README.md) — таймлайн, превью кадров и главы.
 - [docs/roadmap.md](docs/roadmap.md) — план; [docs/architecture.md](docs/architecture.md) — структура; [docs/conventions.md](docs/conventions.md) — правила кода.

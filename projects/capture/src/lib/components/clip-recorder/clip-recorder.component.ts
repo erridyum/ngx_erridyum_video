@@ -13,13 +13,13 @@ import {
   signal,
 } from '@angular/core';
 
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+
 import type { CaptureError, ClipRecording } from '../../interfaces';
-import { CaptureService } from '../../services';
+import { CaptureService } from '../../services/capture-service';
 import { createCaptureError } from '../../utils';
 import {
   CLIP_RECORDER_DEFAULT_MAX_DURATION,
-  CLIP_RECORDER_GROUP_ARIA_LABEL,
-  CLIP_RECORDER_LABELS,
   CLIP_RECORDER_MAX_MAX_DURATION,
   CLIP_RECORDER_MIN_MAX_DURATION,
   CLIP_RECORDER_TIMER_INTERVAL_MS,
@@ -32,11 +32,11 @@ import { formatClipDuration, isCaptureError } from './utils';
  *
  * Запись выполняет `CaptureService.recordClip()`: компонент передаёт ему
  * нативный `HTMLVideoElement` и настройки записи, владеет полученным
- * `ClipRecording` и отдаёт готовый `Blob` через выход `recordStop`. Компонент
+ * `ClipRecording` и отдаёт готовый `Blob` через Output `recordStop`. Компонент
  * управляет только UI-состоянием — кнопками, таймером и индикацией; плеером он
  * не управляет и файлы не скачивает.
  *
- * Пока идёт запись, старт заблокирован, а «Остановить» доступна даже при
+ * Пока идёт запись, старт заблокирован, а кнопка остановки доступна даже при
  * `disabled = true`: запись нужно уметь завершить. По достижении `maxDuration`
  * компонент останавливает запись сам.
  *
@@ -62,6 +62,7 @@ import { formatClipDuration, isCaptureError } from './utils';
 })
 export class ClipRecorderComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private readonly captureService = inject(CaptureService);
   private readonly destroyRef = inject(DestroyRef);
 
@@ -112,7 +113,7 @@ export class ClipRecorderComponent {
    */
   readonly customClass = input('');
 
-  /** Переопределение `aria-label` группы; по умолчанию «Запись клипа». */
+  /** Переопределение `aria-label` группы; по умолчанию берётся из словаря. */
   readonly ariaLabel = input<string | null>(null);
 
   /** Пользовательский индикатор вместо стандартной пульсирующей точки. */
@@ -134,10 +135,10 @@ export class ClipRecorderComponent {
    */
   readonly recordError = output<CaptureError>();
 
-  protected readonly labels = CLIP_RECORDER_LABELS;
+  protected readonly labels = computed(() => this.i18n().capture.clipRecorder);
 
   protected readonly groupLabel = computed(
-    () => this.ariaLabel() ?? CLIP_RECORDER_GROUP_ARIA_LABEL,
+    () => this.ariaLabel() ?? this.i18n().capture.clipRecorder.groupLabel,
   );
 
   protected readonly indicatorContext = computed<ClipRecorderIndicatorContext>(
@@ -151,7 +152,7 @@ export class ClipRecorderComponent {
     formatClipDuration(this.elapsedMs()),
   );
 
-  /** Старт недоступен без видео, по входу `disabled` и во время записи. */
+  /** Старт недоступен без видео, по Input `disabled` и во время записи. */
   protected readonly isStartDisabled = computed(
     () =>
       this.disabled() ||
@@ -356,7 +357,7 @@ export class ClipRecorderComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

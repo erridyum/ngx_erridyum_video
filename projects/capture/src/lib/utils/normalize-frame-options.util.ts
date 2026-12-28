@@ -13,7 +13,7 @@ import { positiveInteger } from './positive-integer.util';
 
 /**
  * Проверяет настройки кадра: неизвестный MIME заменяется PNG, качество
- * зажимается в `0..1`, лимиты размеров отбрасываются, если некорректны.
+ * ограничивается `0..1`, лимиты размеров отбрасываются, если некорректны.
  */
 export function normalizeFrameOptions(
   options: CaptureFrameOptions,

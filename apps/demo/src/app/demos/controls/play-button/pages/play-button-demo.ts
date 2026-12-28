@@ -35,11 +35,7 @@ export class PlayButtonDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly responsibilities = [
-    'Входы: state, customClass, ariaLabel, iconTemplate; выход: toggle.',
-    'CSS-переменные: --ngx-play-size, --ngx-play-icon-size, --ngx-play-color, --ngx-play-bg, --ngx-play-hover-bg, --ngx-play-border-radius, --ngx-play-transition.',
-    'Клик только эмитит toggle — воспроизведением управляет родитель.',
-  ];
+  protected readonly useCases = ['Добавить основную кнопку «играть/пауза».'];
 
   /** Рецепты для блоков «Код примера». */
   protected readonly code = {

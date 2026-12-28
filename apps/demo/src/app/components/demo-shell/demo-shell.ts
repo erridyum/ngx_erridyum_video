@@ -7,7 +7,6 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { DEMO_GROUPS } from '../../constants/demo-groups.constants';
 import { SITE_NAME } from '../../constants/site.constants';
 import { DocsLayoutComponent } from '../../docs/components/docs-layout/docs-layout';
 import { DocsTabsComponent } from '../../docs/components/docs-tabs/docs-tabs';
@@ -16,7 +15,7 @@ import { SeoService } from '../../services/seo.service';
 
 /**
  * Каркас страницы примера: заголовок компонента, описание, ответственности
- * и слот «живого демо». Вкладки «Пример» и «API» даёт `app-docs-tabs`.
+ * и слот «демо». Вкладки «Пример» и «API» даёт `app-docs-tabs`.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -29,16 +28,14 @@ export class DemoShellComponent {
   readonly title = input.required<string>();
   readonly pkg = input.required<string>();
   readonly selector = input<string>('');
-  readonly description = input.required<string>();
-  readonly responsibilities = input<readonly string[]>([]);
-  readonly pro = input(false);
+  readonly useCases = input.required<readonly string[]>();
 
   protected readonly i18n = inject(LocaleService);
   private readonly router = inject(Router);
   private readonly seo = inject(SeoService);
 
   /**
-   * Пакет, кирпич и адрес API из URL и реестра:
+   * Пакет и кирпич из URL:
    * `/<локаль>/docs/<пакет>/<кирпич>`.
    */
   protected readonly route = this.parseRoute();
@@ -52,7 +49,7 @@ export class DemoShellComponent {
 
       this.seo.apply({
         title: `${title} — ${SITE_NAME}`,
-        description: this.description(),
+        description: this.useCases().join(' '),
         type: 'webpage',
         breadcrumbs: [
           { name: this.i18n.t('navHome'), path: `/${locale}` },
@@ -64,14 +61,10 @@ export class DemoShellComponent {
     });
   }
 
-  private parseRoute(): { pkg: string; brick: string; apiPath: string } {
+  private parseRoute(): { pkg: string; brick: string } {
     const [pathname] = this.router.url.split(/[?#]/);
     const [, , pkg = '', brick = ''] = pathname.split('/').filter(Boolean);
-    const path = `docs/${pkg}/${brick}`;
-    const entry = DEMO_GROUPS.flatMap((group) => group.demos).find(
-      (demo) => demo.path === path,
-    );
 
-    return { pkg, brick, apiPath: entry?.docsPath ?? `${path}/api` };
+    return { pkg, brick };
   }
 }

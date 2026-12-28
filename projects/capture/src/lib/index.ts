@@ -1,5 +1,5 @@
 export * from './components';
-export * from './services';
+export * from './services/capture-service';
 export type {
   CaptureError,
   CaptureFrameOptions,

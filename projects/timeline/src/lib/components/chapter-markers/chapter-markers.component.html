@@ -9,7 +9,7 @@
         class="ngx-chapter-markers__marker"
         [class.ngx-chapter-markers__marker--active]="isActive(marker.chapter)"
         [style.left.%]="marker.percent"
-        [attr.aria-label]="chapterLabel(marker.chapter)"
+        [attr.aria-label]="chapterLabel(marker.chapter, markerLabel())"
         [attr.aria-current]="isActive(marker.chapter) ? 'true' : null"
         (click)="onSelect(marker.chapter, $event)"
       >

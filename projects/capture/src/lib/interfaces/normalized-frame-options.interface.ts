@@ -1,6 +1,6 @@
 import type { CaptureFrameType } from '../types';
 
-/** Настройки захвата кадра после проверки и зажима значений. Внутренний тип. */
+/** Настройки захвата кадра после проверки и ограничения значений. Внутренний тип. */
 export interface NormalizedFrameOptions {
   readonly type: CaptureFrameType;
   readonly quality: number;

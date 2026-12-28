@@ -5,11 +5,13 @@ import {
   ElementRef,
   PLATFORM_ID,
   TemplateRef,
+  computed,
   effect,
   inject,
   input,
   signal,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type { VideoState } from '@erridyum/ngx-video-core';
 
 /**
@@ -33,6 +35,7 @@ import type { VideoState } from '@erridyum/ngx-video-core';
 })
 export class BufferingIndicatorComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly show = signal(false);
   private appliedClasses: readonly string[] = [];
@@ -85,7 +88,7 @@ export class BufferingIndicatorComponent {
    * Пользовательский визуальный индикатор вместо стандартного спиннера.
    *
    * Шаблон заменяет только визуальную часть: обёртка с `role="status"` и
-   * скрытым текстом «Загрузка…» остаётся за компонентом. Содержимое шаблона
+   * скрытым текстом из словаря остаётся за компонентом. Содержимое шаблона
    * помечается `aria-hidden="true"`, потому что о загрузке уже сообщает
    * скрытый текст. Контекст в шаблон не передаётся.
    *
@@ -99,11 +102,16 @@ export class BufferingIndicatorComponent {
   /** Виден ли индикатор с учётом задержки появления. */
   protected readonly visible = this.show.asReadonly();
 
+  /** Текст для скринридера из словаря. */
+  protected readonly loadingText = computed(
+    () => this.i18n().controls.bufferingIndicator.loading,
+  );
+
   /**
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

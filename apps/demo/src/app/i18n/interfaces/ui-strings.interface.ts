@@ -12,9 +12,9 @@ export interface UiStrings {
   readonly tabsNav: string;
   readonly example: string;
   readonly api: string;
-  readonly fullPlayer: string;
   readonly liveDemo: string;
   readonly selector: string;
+  readonly whenToUse: string;
   readonly demosTitle: string;
   readonly demosSubtitle: string;
   readonly docsTitle: string;

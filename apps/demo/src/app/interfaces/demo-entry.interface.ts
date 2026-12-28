@@ -1,4 +1,3 @@
-import type { UiKey } from '../i18n/types/ui-key.type';
 /** Один кирпич в реестре сайта. */
 export interface DemoEntry {
   /** Идентификатор внутри группы (совпадает с именем каталога демо). */
@@ -10,9 +9,5 @@ export interface DemoEntry {
    * и маршрут не находится.
    */
   readonly path: string;
-  /** Маршрут API-справки без локали: `docs/<пакет>` или `docs/<пакет>/<кирпич>`. */
-  readonly docsPath: string;
   readonly title: string;
-  /** Ключ перевода для заголовков, которые отличаются в локалях. */
-  readonly titleKey?: UiKey;
 }

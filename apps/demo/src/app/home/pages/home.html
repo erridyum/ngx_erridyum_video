@@ -3,8 +3,20 @@
 <div class="home">
   <section class="hero">
     <p class="hero__eyebrow">{{ c.heroEyebrow }}</p>
-    <h1 class="hero__title">{{ c.heroTitle }}</h1>
-    <p class="hero__subtitle">{{ c.heroSubtitle }}</p>
+    <h1 class="hero__title">
+      @for (line of c.heroTitle; track $index) {
+      <span class="hero__title-line">
+        @for (part of line.parts; track $index) { @if (part.brand) {
+        <span class="hero__title-brand">{{ part.text }}</span>
+        } @else { {{ part.text }} } }
+      </span>
+      }
+    </h1>
+    <p class="hero__subtitle">
+      @for (sentence of c.heroSubtitle; track $index) {
+      <span class="hero__subtitle-line">{{ sentence }}</span>
+      }
+    </p>
 
     <div class="hero__actions">
       <a class="button button--primary" [routerLink]="i18n.docsLink()"
@@ -47,9 +59,6 @@
       <article class="package">
         <header class="package__header">
           <h3 class="package__title">{{ group.title }}</h3>
-          @if (group.pro) {
-          <span class="chip chip--pro">PRO</span>
-          }
         </header>
 
         <code class="package__name">{{ group.pkg }}</code>
@@ -59,7 +68,7 @@
           @for (demo of group.demos; track demo.id) {
           <li>
             <a class="package__brick" [routerLink]="link(demo.path)"
-              >{{ demoTitle(demo) }}</a
+              >{{ demo.title }}</a
             >
           </li>
           }
@@ -71,11 +80,6 @@
             [routerLink]="link(group.docsPath)"
             >{{ c.docsLink }}</a
           >
-          @if (group.demos.length) {
-          <a class="package__action" [routerLink]="link(firstDemoPath(group))"
-            >{{ c.examplesLink }}</a
-          >
-          }
         </footer>
       </article>
       }
@@ -92,7 +96,6 @@
       <div class="quick-start__column">
         <h3 class="quick-start__label">{{ c.installLabel }}</h3>
         <app-code-snippet title="shell" [code]="installCode" [open]="true" />
-        <p class="quick-start__note">{{ c.installNote }}</p>
       </div>
 
       <div class="quick-start__column">

@@ -1,12 +1,11 @@
 <app-demo-shell
-  title="SubtitleRendererComponent"
+  title="SubtitleRenderer"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-subtitle-renderer"
-  description="Слой субтитров WebVTT поверх видео: компонент получает уже загруженную строку и текущее время, выбирает активные cues и рисует их plain text."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
-    Дорожка статическая: 6 cues на первые 30 секунд, среди них есть
+    Дорожка статическая: 6 реплик на первые 30 секунд, среди них есть
     <code>NOTE</code>, многострочная реплика, HTML-тег и сущность
     <code>&amp;amp;</code>. Переключатели управляют <code>enabled</code> и
     <code>customClass</code>: «Крупный текст» меняет размер, «Кастомный стиль» —
@@ -79,28 +78,28 @@
     </caption>
     <thead>
       <tr>
-        <th scope="col">Вход</th>
+        <th scope="col">Input</th>
         <th scope="col">Значение в демо</th>
-        <th scope="col">Что делает компонент</th>
+        <th scope="col">Что умеет компонент</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>vtt</code></td>
-        <td>6 cues на первые 30 секунд</td>
-        <td>Разбирает строку только при её изменении</td>
+        <td>6 реплик на первые 30 секунд</td>
+        <td>Парсит строку только при её изменении</td>
       </tr>
       <tr>
         <td><code>currentTime</code></td>
         <td><code>{{ video.time().toFixed(1) }}</code> с</td>
-        <td>Берёт cues из полуинтервала <code>[start, end)</code></td>
+        <td>Берёт реплики из полуинтервала <code>[start, end)</code></td>
       </tr>
       <tr>
         <td><code>enabled</code></td>
         <td>{{ subtitlesEnabled() ? 'вкл' : 'выкл' }}</td>
         <td>
-          {{ subtitlesEnabled() ? 'Активные cues есть в DOM' : 'Cues удалены из
-          DOM' }}
+          {{ subtitlesEnabled() ? 'Активные реплики есть в DOM' : 'Реплики
+          удалены из DOM' }}
         </td>
       </tr>
       <tr>
@@ -115,7 +114,7 @@
     Компонент не скачивает VTT и не управляет дорожками: в демо строка задана
     константой, а в реальном приложении её загрузит родитель. Парсинг зависит
     только от <code>vtt</code>; <code>currentTime</code> лишь выбирает активные
-    cues.
+    реплики.
   </p>
 
   <div class="examples">

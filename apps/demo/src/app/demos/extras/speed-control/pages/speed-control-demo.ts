@@ -19,7 +19,7 @@ import {
 /**
  * Демо для SpeedControlComponent.
  *
- * Один живой плеер и три блока «Код примера»: базовая разметка, применение
+ * Один плеер и три блока «Код примера»: базовая разметка, применение
  * скорости через `VideoService` и стилизация через `customClass` +
  * CSS-переменные. Переключатель `rates` показывает, что текущая скорость
  * добавляется в конец списка, если её нет среди доступных.
@@ -59,10 +59,8 @@ export class SpeedControlDemo {
     return state === 'playing' || state === 'buffering';
   });
 
-  protected readonly responsibilities = [
-    'Входы: playbackRate, rates, customClass; выход: rateChange.',
-    'Не хранит состояние, не вызывает setPlaybackRate() и не знает о VideoService.',
-    'Если текущей скорости нет в rates, она добавляется в конец списка.',
+  protected readonly useCases = [
+    'Дать пользователю выбрать скорость воспроизведения.',
   ];
 
   /** Рецепты для блоков «Код примера». */

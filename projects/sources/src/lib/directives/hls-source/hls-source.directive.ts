@@ -10,6 +10,7 @@ import {
   output,
   untracked,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type {
   QualityInterface,
   VideoError,
@@ -18,7 +19,6 @@ import type {
 
 import {
   HLS_AUTO_LEVEL,
-  HLS_ERROR_MESSAGES,
   HLS_EVENT_ERROR,
   HLS_EVENT_LEVEL_SWITCHED,
   HLS_EVENT_MANIFEST_PARSED,
@@ -62,7 +62,7 @@ export class HlsSourceDirective {
   /** URL HLS-манифеста; `null` или пустая строка выгружают поток. */
   readonly ngxHlsSource = input<string | null>(null);
 
-  /** Запускать воспроизведение после успешного разбора манифеста. */
+  /** Запускать воспроизведение после успешного парсинга манифеста. */
   readonly autoplay = input(false);
 
   /** Включает источник: `false` уничтожает hls.js и очищает `<video>`. */
@@ -71,21 +71,22 @@ export class HlsSourceDirective {
   /** `id` уровня из `QualityInterface`; `null` — автоматический выбор. */
   readonly level = input<string | null>(null);
 
-  /** Доступные уровни после разбора манифеста, без «auto». */
+  /** Доступные уровни после парсинга манифеста, без «auto». */
   readonly levelsChange = output<readonly QualityInterface[]>();
 
   /** Фактически выбранный уровень; `null` означает автоматический выбор. */
   readonly levelChange = output<QualityInterface | null>();
 
   /** Фатальная ошибка hls.js, неподдерживаемый браузер или блокировка autoplay. */
-  // Имя входа задано публичным API пакета: это не DOM-событие `error`,
-  // а выход директивы. Правило про нативные имена здесь неприменимо.
+  // Имя Input задано публичным API пакета: это не DOM-событие `error`,
+  // а Output директивы. Правило про нативные имена здесь неприменимо.
   // eslint-disable-next-line @angular-eslint/no-output-native
   readonly error = output<VideoError>();
 
   private readonly host = inject<ElementRef<HTMLVideoElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly i18n = inject(NGX_VIDEO_I18N);
 
   /** Поколение источника: отсекает результаты устаревших асинхронных шагов. */
   private generation = 0;
@@ -205,7 +206,7 @@ export class HlsSourceDirective {
       return;
     }
 
-    this.levels = mapHlsLevels(hls.levels);
+    this.levels = mapHlsLevels(hls.levels, this.i18n().sources.levelFallback);
     this.levelsChange.emit(this.levels);
 
     this.applyLevel(untracked(() => this.level()));
@@ -292,7 +293,7 @@ export class HlsSourceDirective {
     }
   }
 
-  /** Сбрасывает уровни: выходы получают пустой список и auto. */
+  /** Сбрасывает уровни: Outputs получают пустой список и auto. */
   private resetLevels(): void {
     if (this.levels.length === 0) {
       return;
@@ -336,9 +337,9 @@ export class HlsSourceDirective {
     return video.canPlayType(HLS_NATIVE_MIME_TYPE) !== '';
   }
 
-  /** Эмитит ошибку с готовым сообщением. */
+  /** Эмитит ошибку с кодом; текст пользователю подставляет интерфейс. */
   private fail(code: VideoErrorCode, cause?: unknown): void {
-    this.error.emit({ code, message: HLS_ERROR_MESSAGES[code], cause });
+    this.error.emit({ code, cause });
   }
 
   /** Проверяет, что асинхронный шаг всё ещё актуален. */

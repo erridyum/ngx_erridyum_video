@@ -1,15 +1,14 @@
 <app-demo-shell
-  title="HlsSourceDirective"
+  title="HlsSource"
   pkg="@erridyum/ngx-video-sources"
   selector="[ngxHlsSource]"
-  description="Подключает HLS-манифест к <video>: hls.js через динамический импорт, а без MSE — нативный HLS. Отдаёт уровни качества и ошибки, не управляет интерфейсом и не меняет API core."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
-    Поток играет через hls.js: плеер получает манифест, а селект показывает
-    уровни из <code>levelsChange</code>. Выбор уровня уходит во вход
+    Поток играет через hls.js: плеер получает манифест, а выпадающий список
+    показывает уровни из <code>levelsChange</code>. Выбор уровня уходит в Input
     <code>level</code>, «Auto» — это <code>null</code>. Кнопки «Поток» и
-    «autoplay» переключают входы директивы.
+    «autoplay» переключают Inputs директивы.
   </p>
   <div class="player">
     <video
@@ -94,25 +93,25 @@
 
   @if (error(); as error) {
   <p class="demo-error" role="alert">
-    <strong>{{ error.message }}</strong>
+    <strong>{{ videoI18n().errors[error.code] }}</strong>
     <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
   </p>
   }
 
   <p class="demo-note">
-    Директива не управляет интерфейсом: селект, статус и обработку ошибок рисует
-    демо. <code>autoplay</code> применяется при следующем разборе манифеста —
-    переключите «Поток» выкл/вкл, чтобы применить его к уже загруженному потоку.
-    <code>enabled = false</code> уничтожает hls.js, убирает <code>src</code> и
-    вызывает <code>video.load()</code>. Без MSE (iOS Safari) директива не грузит
-    hls.js, а выставляет <code>video.src</code> — уровней в этом режиме нет. На
-    <code>&lt;video&gt;</code> имя выхода <code>error</code> совпадает с
-    нативным событием, поэтому демо отбрасывает события без <code>code</code> и
-    <code>message</code>.
+    Директива не управляет интерфейсом: выпадающий список, статус и обработку
+    ошибок рисует демо. <code>autoplay</code> применяется при следующем парсинге
+    манифеста — переключите «Поток» выкл/вкл, чтобы применить его к уже
+    загруженному потоку. <code>enabled = false</code> уничтожает hls.js, убирает
+    <code>src</code> и вызывает <code>video.load()</code>. Без MSE (iOS Safari)
+    директива не грузит hls.js, а выставляет <code>video.src</code> — уровней в
+    этом режиме нет. На <code>&lt;video&gt;</code> имя Output
+    <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает
+    события без <code>code</code>.
   </p>
 
   <section class="brick">
-    <h3 class="brick__title">Что делает директива</h3>
+    <h3 class="brick__title">Что умеет директива</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
@@ -156,7 +155,7 @@
           <tr>
             <td><code>(levelsChange)</code></td>
             <td>{{ levels().length }} уровней</td>
-            <td>доступные уровни после разбора манифеста, без «auto»</td>
+            <td>доступные уровни после парсинга манифеста, без «auto»</td>
           </tr>
           <tr>
             <td><code>(levelChange)</code></td>
@@ -195,8 +194,9 @@
       <h3 class="example__title">Уровни и выбор качества</h3>
       <p class="example__text">
         <code>levelsChange</code> приносит уровни без «auto», а
-        <code>levelChange</code> сообщает фактический уровень. Значение селекта
-        — <code>id</code> уровня; «Auto» — это <code>null</code>.
+        <code>levelChange</code> сообщает фактический уровень. Значение
+        выпадающего списка — <code>id</code> уровня; «Auto» — это
+        <code>null</code>.
       </p>
       <app-code-snippet [code]="code.levels" />
     </section>
@@ -209,9 +209,9 @@
         <code>source-not-supported</code>, <code>playback-blocked</code> или
         <code>unknown</code>. Автоматического recover нет. На
         <code>&lt;video&gt;</code> этот же обработчик получает нативное событие
-        <code>error</code>, поэтому <code>VideoError</code> отличают по полям
-        <code>code</code> и <code>message</code>. На сервере директива не
-        трогает DOM и не импортирует hls.js.
+        <code>error</code>, поэтому <code>VideoError</code> отличают по полю
+        <code>code</code>. На сервере директива не трогает DOM и не импортирует
+        hls.js.
       </p>
       <app-code-snippet [code]="code.errors" />
     </section>

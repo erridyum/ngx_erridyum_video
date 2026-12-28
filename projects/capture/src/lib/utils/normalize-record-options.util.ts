@@ -11,7 +11,7 @@ import { clampNumber } from './clamp-number.util';
 
 /**
  * Проверяет настройки записи: пустой MIME не передаётся, битрейты и
- * `timeslice` зажимаются в разумные границы.
+ * `timeslice` ограничиваются разумными границами.
  */
 export function normalizeRecordOptions(
   options: RecordClipOptions,

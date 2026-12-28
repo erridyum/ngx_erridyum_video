@@ -8,7 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
-import { formatTime } from '@erridyum/ngx-video-core';
+import { NGX_VIDEO_I18N, formatTime } from '@erridyum/ngx-video-core';
 
 import { chapterLabel } from './utils';
 import type { ChapterInterface } from './interfaces';
@@ -39,6 +39,7 @@ import type { ChapterMarkerView } from './interfaces/chapter-marker-view.interfa
 })
 export class ChapterMarkersComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   /** Список глав; можно передать пустой массив. */
@@ -58,7 +59,7 @@ export class ChapterMarkersComponent {
    */
   readonly customClass = input('');
 
-  /** Переопределение `aria-label`; по умолчанию «Главы». */
+  /** Переопределение `aria-label`; по умолчанию берётся из словаря. */
   readonly ariaLabel = input<string | null>(null);
 
   /** Клик по главе: родитель решает, как применить перемотку. */
@@ -104,7 +105,14 @@ export class ChapterMarkersComponent {
     return active;
   });
 
-  protected readonly label = computed(() => this.ariaLabel() ?? 'Главы');
+  protected readonly label = computed(
+    () => this.ariaLabel() ?? this.i18n().timeline.chapterMarkers.groupLabel,
+  );
+
+  /** Шаблон подписи маркера из словаря. */
+  protected readonly markerLabel = computed(
+    () => this.i18n().timeline.chapterMarkers.markerLabel,
+  );
 
   /** Форматирование времени главы для шаблона. */
   protected readonly formatTime = formatTime;
@@ -134,7 +142,7 @@ export class ChapterMarkersComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

@@ -14,9 +14,9 @@ import { findActiveCues, parseVtt } from './utils';
 /**
  * Слой субтитров WebVTT поверх видео.
  *
- * Компонент presentational: получает уже загруженное содержимое `vtt` и
- * текущее время, разбирает дорожку и рисует активные cues простым текстом.
- * Он не скачивает VTT, не управляет дорожками и не знает о `VideoService`.
+ * Получает уже загруженное содержимое `vtt` и текущее время, парсит дорожку
+ * и рисует активные cues простым текстом. Загрузка VTT и управление дорожками
+ * остаются на стороне родителя; о `VideoService` компонент не знает.
  *
  * @example
  * ```html
@@ -63,7 +63,7 @@ export class SubtitleRendererComponent {
   /** Дополнительный CSS-класс для хост-элемента `<ngx-subtitle-renderer>`. */
   readonly customClass = input('');
 
-  /** Разобранные cues; пересчитываются только при изменении `vtt`. */
+  /** Распарсенные реплики; пересчитываются только при изменении `vtt`. */
   private readonly cues = computed(() => parseVtt(this.vtt()));
 
   /** Cues, активные в текущий момент; при `enabled = false` — пусто. */
@@ -76,7 +76,7 @@ export class SubtitleRendererComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, заданные пользователем вручную через `class="..."`, не
-   * затрагиваются: удаляются только те, что были добавлены этим входом.
+   * затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

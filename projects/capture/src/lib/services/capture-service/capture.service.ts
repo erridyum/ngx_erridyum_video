@@ -2,7 +2,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 import type { Signal } from '@angular/core';
 
-import { CAPTURE_MIME_CANDIDATES, GIF_MIME_TYPE } from '../constants';
+import { CAPTURE_MIME_CANDIDATES, GIF_MIME_TYPE } from '../../constants';
 import type {
   CanvasSurfaceInterface,
   CaptureError,
@@ -13,8 +13,8 @@ import type {
   RecordClipOptions,
   VideoCaptureStreamInterface,
   VideoSizeInterface,
-} from '../interfaces';
-import type { CaptureFrameType, ClipRecordingState } from '../types';
+} from '../../interfaces';
+import type { CaptureFrameType, ClipRecordingState } from '../../types';
 import {
   createCaptureError,
   delay,
@@ -25,7 +25,7 @@ import {
   normalizeRecordOptions,
   scaleDimensions,
   toIndexedPixels,
-} from '../utils';
+} from '../../utils';
 
 /**
  * Захват кадра, запись фрагмента и GIF из играющего `<video>`.
@@ -35,8 +35,8 @@ import {
  * `play()`, `pause()` и `seek()` не вызываются, элементы не меняются, файлы не
  * скачиваются — это задача потребителя.
  *
- * Состояние не хранится: вернул `Blob` — забыл. Единственное живое состояние —
- * `ClipRecording.state`, и оно принадлежит конкретной записи.
+ * Состояние не хранится: вернул `Blob` — забыл. Остаётся только
+ * `ClipRecording.state` — он принадлежит конкретной записи.
  *
  * В браузере без нужных API и на сервере (`SSR`) методы отклоняются с ошибкой
  * `unsupported`; `window`, `document` и `MediaRecorder` не трогаются на верхнем
@@ -499,7 +499,7 @@ class ClipRecordingHandle implements ClipRecording {
     this.recorder.removeEventListener('error', this.handleError);
   }
 
-  /** Останавливает треки `MediaStream`, если они ещё живые. */
+  /** Останавливает треки `MediaStream`, если они ещё не остановлены. */
   private stopStream(): void {
     if (this.streamStopped) {
       return;

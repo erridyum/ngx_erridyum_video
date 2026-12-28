@@ -6,6 +6,7 @@
  */
 
 export * from './directives';
+export * from './i18n';
 export * from './interfaces';
 export * from './services';
 export * from './types';

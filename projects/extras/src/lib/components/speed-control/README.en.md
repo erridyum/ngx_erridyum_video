@@ -1,4 +1,4 @@
-# SpeedControlComponent
+# SpeedControl
 
 A playback rate selector: it shows the current value and reports the choice of a
 new one. It does not apply the rate to the video — the parent does that, usually
@@ -6,9 +6,13 @@ through `VideoService.setPlaybackRate()`.
 
 Selector: `ngx-speed-control`.
 
+## When to use
+
+- Let users choose the playback speed.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - shows the current rate in a native `<select>`;
 - builds the option list from `rates` in the given order, without duplicates;
@@ -16,14 +20,6 @@ Selector: `ngx-speed-control`.
 - reports a selection through the `rateChange` output only when it is a finite
   positive number;
 - supports `customClass` and the `--ngx-speed-*` CSS variables.
-
-**Does not:**
-
-- store state or remember the selected value;
-- call `setPlaybackRate()`, `play()`, `pause()`, or other media element methods;
-- know about `VideoService` or read player state;
-- modify the passed `playbackRate` and `rates`;
-- translate labels or manage i18n.
 
 ## Import
 
@@ -81,23 +77,22 @@ support, and syncing with the service are the parent's responsibility.
 ## Behavior
 
 - Options are built from `rates` in the order they are passed. Duplicates are
-  collapsed: a repeated rate does not create a second option.
-- Invalid values in `rates` (non-finite numbers or values less than or equal to
-  zero) are discarded — they can neither be displayed meaningfully nor applied.
+  removed: a repeated rate does not create a second option.
+- Only positive finite numbers from `rates`, such as `0.5`, `1.5`, or `2`, appear
+  in the list. Such rates can be displayed and applied.
 - If `playbackRate` is missing from `rates`, it is appended to the end of the
   list. So the select never shows an empty value because the current rate is
   missing from the available ones.
 - Option labels are `0.5x`, `1x`, `1.5x`, `2x`: a number and the `x` suffix.
-- The value is read from the native `change` event, converted via `Number`, and
-  emitted only if it is finite and greater than zero. An invalid value is
-  silently ignored.
+- The value is read from the native `change` event and converted via `Number`.
+  A finite positive number is emitted.
 - The component does not store the selected value: the displayed rate is
   determined by the `playbackRate` input. If the parent does not apply the
   emitted value, the select stays under the control of the input signal.
 
 ## Rate list
 
-`rates` lets you define a custom set. For example, for slow motion and faster
+Use `rates` to define your own list. For example, for slow motion and faster
 playback:
 
 ```ts
@@ -110,6 +105,13 @@ readonly rates = [0.25, 1, 3] as const;
 
 If the current rate is `1.5` and it is not in `rates`, the select shows `0.25x`,
 `1x`, `3x`, `1.5x` — the current rate appended to the end.
+
+## Localization
+
+The select's accessible name comes from the shared `NGX_VIDEO_I18N` dictionary
+under `extras.speedControl.label`. Option labels (`0.5x`, `1x`, …) consist of a
+number and the technical suffix `x` and need no translation. For Russian setup and
+custom languages, see the [package README](../../../../README.md#localization).
 
 ## CSS variables
 
@@ -163,25 +165,13 @@ Via `customClass` — the class is applied to the **host element**
 `<ngx-speed-control class="layout-wide" customClass="my-speed">` keeps both
 classes.
 
-## i18n
-
-There is no separate i18n layer — this is a Sprint 4 decision:
-
-- option labels (`0.5x`, `1x`, …) consist of a number and the technical suffix
-  `x`, so they do not need translation;
-- the select's `aria-label` is a fixed Russian string meaning “Playback speed”;
-- if the application needs another language, the label can be moved to an
-  additive `ariaLabel` input in a future version without breaking the current
-  API.
-
-The component does not translate text or replace labels by locale.
-
 ## Accessibility
 
 - A native `<select>` is used: keyboard, type-ahead by first letter, focus, and
   semantics work without extra code.
-- The select has a permanent `aria-label="Playback speed"` — the label is not
-  lost if there is no visual `<label>` nearby.
+- The select has a permanent `aria-label` from the dictionary
+  (`extras.speedControl.label`) — the label is not lost if there is no visual
+  `<label>` nearby.
 - A visible `:focus-visible` outline with a configurable color
   `--ngx-speed-focus-color`.
 - With `prefers-reduced-motion: reduce`, the border and background transition is

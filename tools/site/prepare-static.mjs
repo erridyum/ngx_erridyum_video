@@ -67,9 +67,9 @@ await fillRouteDirs(browserDir, '');
 pages.sort((left, right) => left.relative.localeCompare(right.relative));
 
 console.log(
-  `✔ SPA-shell в каталогах клиентских маршрутов: ${routeDirs} (ожидается 38)`,
+  `✔ SPA-shell в каталогах клиентских маршрутов: ${routeDirs} (ожидается 44)`,
 );
-console.log(`✔ Пререндеренных страниц: ${pages.length} (ожидается 54)`);
+console.log(`✔ Пререндеренных страниц: ${pages.length} (ожидается 60)`);
 
 for (const page of pages) assertSeo(page.relative, page.html);
 console.log(

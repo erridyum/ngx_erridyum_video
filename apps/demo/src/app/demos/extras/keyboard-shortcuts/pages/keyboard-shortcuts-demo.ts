@@ -21,9 +21,9 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для KeyboardShortcutsDirective.
  *
- * Живой плеер и три блока «Код примера»: базовая разметка, обработчики через
+ * Плеер и три блока «Код примера»: базовая разметка, обработчики через
  * `VideoService` и настройка шагов/`enabled`. Контейнер получает фокус по клику
- * или Tab, а директива только переводит клавиши в выходы.
+ * или Tab, а директива только переводит клавиши в Outputs.
  */
 @Component({
   selector: 'app-keyboard-shortcuts-demo',
@@ -84,10 +84,8 @@ export class KeyboardShortcutsDemo {
     this.video.fullscreen() ? 'да' : 'нет',
   );
 
-  protected readonly responsibilities = [
-    'Селектор [ngxKeyboardShortcuts]; клавиши переводятся в выходы.',
-    'Space — togglePlay, стрелки — seekBy/volumeChange, F — fullscreen, M — mute.',
-    'Состояние не хранится: VideoService вызывается только в обработчиках демо.',
+  protected readonly useCases = [
+    'Управлять плеером с клавиатуры: пробел — play/pause, стрелки — перемотка и громкость, F — полный экран, M — звук.',
   ];
 
   /** Рецепты для блоков «Код примера». */

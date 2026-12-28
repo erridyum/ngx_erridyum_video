@@ -1,26 +1,23 @@
-# TimelinePreviewComponent
+# TimelinePreview
 
 Frame preview for the timeline: shows what is at the selected point without
 seeking the main player.
 
 Selector: `ngx-timeline-preview`.
 
+## When to use
+
+- Show a frame at the hovered point on the timeline.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - accepts the time and the video source;
 - lazily creates a separate hidden `<video>`;
 - seeks only that element and draws the frame into a `<canvas>`;
 - shows the time and a placeholder while the frame is not ready;
 - can be fully disabled with the `enabled` input.
-
-**Does not:**
-
-- does not touch the main `<video>` or its `currentTime`;
-- does not control playback;
-- does not call `video.seek()` and knows nothing about `VideoService`;
-- is not an interactive element: the preview is decorative.
 
 ## Import
 
@@ -88,13 +85,19 @@ The component does not set `crossorigin` by default: if the server does not send
 `Access-Control-Allow-Origin`, a video with this attribute may not load at all.
 Caching frames as data URLs would require CORS and separate configuration.
 
-Sprint 3 limitations:
+The preview works with progressive video (`MP4`/`WebM`); HLS/DASH need the
+`sources` package. On some mobile browsers a second video element gets limited
+decoding, and DRM-protected sources may not provide a frame to canvas — the
+placeholder remains.
 
-- regular progressive video (`MP4`/`WebM`);
-- HLS/DASH require integration with the `sources` package;
-- on some mobile browsers a second video element gets limited decoding;
-- DRM/protected sources may not provide a frame to canvas — the placeholder
-  remains.
+## Disabling
+
+```html
+<ngx-timeline-preview [time]="time" [src]="src" [enabled]="previewEnabled()" />
+```
+
+When `enabled = false`, the component hides the preview and leaves the video
+position unchanged. The load really disappears, not just the visual layer.
 
 ## CSS variables
 
@@ -134,15 +137,6 @@ Through `customClass` — the class is applied to the **host element**
 }
 ```
 
-## Disabling
-
-```html
-<ngx-timeline-preview [time]="time" [src]="src" [enabled]="previewEnabled()" />
-```
-
-When `enabled = false`, the component does not create the hidden video and does
-not seek. This is not just `display: none` — the load really disappears.
-
 ## Accessibility
 
 - The root block is marked `aria-hidden="true"`: this is a decorative preview.
@@ -155,7 +149,7 @@ not seek. This is not just `display: none` — the load really disappears.
 The hidden video and canvas are created only in the browser
 (`isPlatformBrowser`). On the server an empty/temporary block without DOM APIs is
 rendered. `customClass` is synchronized via `ElementRef`, as in the other
-building blocks.
+components.
 
 ---
 

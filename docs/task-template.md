@@ -54,8 +54,8 @@
 
 ## API
 
-- Входы: ...
-- Выходы: ...
+- Inputs: ...
+- Outputs: ...
 - CSS-переменные: ...
 - `customClass` / `ng-template`: ...
 
@@ -71,7 +71,7 @@
 - [ ] Компонент реализован.
 - [ ] README кирпича рядом с компонентом.
 - [ ] Демо-страница с блоками «Код примера».
-- [ ] `npx nx format:check --all`, `npx nx affected -t lint,build` зелёные.
+- [ ] Перед коммитом — проверки из `AGENTS.md` зелёные.
 - [ ] Браузерная проверка (если UI).
 - [ ] `CONTEXT.md` и `docs/` обновлены.
 ```
@@ -109,19 +109,24 @@
 ## Готово, когда
 
 - [ ] <результат>
-- [ ] `npx nx format:check --all` зелёный; для кода — ещё `npx nx affected -t lint,build`.
+- [ ] Перед коммитом — проверки из `AGENTS.md` зелёные.
 - [ ] Пункт отмечен в `docs/roadmap.md`, строка добавлена в `docs/journal.md`.
 ```
 
 ## Завершение задачи
 
-1. `npx prettier --write` по изменённым файлам.
-2. `npx nx lint <project>`, `npx nx build <project>`; для документации —
-   `npx nx format:check --all`.
-3. Для UI — браузерная проверка демо-страницы.
-4. Обновить `CONTEXT.md` (статус, следующий шаг), `docs/journal.md`,
+Проверки запускаются только здесь, перед коммитом; после каждого изменения их не
+делаем.
+
+1. Обновить `CONTEXT.md` (статус, следующий шаг), `docs/journal.md`,
    `docs/roadmap.md`; README пакета и кирпича — если менялись.
-5. Закоммитить и запушить после зелёных проверок. `CONTEXT.md` в `.gitignore`,
+2. `npm run docs:verify`.
+3. `npx prettier --write` по изменённым файлам.
+4. `npx nx format:check --all`.
+5. `npx nx lint demo`.
+6. `npx nx build demo`.
+7. Для UI — браузерная проверка демо-страницы.
+8. Закоммитить и запушить после зелёных проверок. `CONTEXT.md` в `.gitignore`,
    `docs/` версионируется.
 
 ## Почему так

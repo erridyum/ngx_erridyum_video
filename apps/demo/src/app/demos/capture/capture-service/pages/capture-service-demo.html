@@ -1,9 +1,7 @@
 <app-demo-shell
   title="CaptureService"
   pkg="@erridyum/ngx-video-capture"
-  [pro]="true"
-  description="Захват кадров и запись фрагментов: captureFrame, recordClip и captureGif через Canvas и MediaRecorder. Сервис получает HTMLVideoElement и возвращает Blob или объект записи, но не управляет плеером и не скачивает файлы."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
     Сервис получает нативный <code>HTMLVideoElement</code> и возвращает
@@ -24,6 +22,12 @@
       playsinline
     ></video>
   </div>
+
+  <p class="demo-note">
+    Кнопки ниже — интерфейс демо, а не часть <code>CaptureService</code>.
+    Готовый компонент с кнопками, таймером и лимитом —
+    <code>ClipRecorder</code>.
+  </p>
 
   <div class="demo-toolbar">
     <button type="button" class="demo-toggle" (click)="togglePlay()">
@@ -92,7 +96,7 @@
 
   @if (error(); as error) {
   <p class="demo-error" role="alert">
-    <strong>{{ error.message }}</strong>
+    <strong>{{ videoI18n().capture.errors[error.code] }}</strong>
     <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
   </p>
   }
@@ -154,7 +158,7 @@
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что делает сервис</h3>
+    <h3 class="brick__title">Что умеет сервис</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
@@ -204,11 +208,11 @@
           </tr>
           <tr>
             <td>Ошибки</td>
-            <td><code>code</code>, <code>message</code>, <code>cause</code></td>
+            <td><code>code</code>, <code>cause</code></td>
             <td>
               Обычный объект <code>CaptureError</code>, как
               <code>VideoError</code> в <code>core</code>; <code>code</code> —
-              контракт, текст русский
+              контракт, текст — из словаря <code>NGX_VIDEO_I18N</code>
             </td>
           </tr>
           <tr>
@@ -223,8 +227,9 @@
             <td>Границы</td>
             <td>—</td>
             <td>
-              Без UI и селектора, без <code>VideoService</code>, без
-              auto-download и без хранения результатов
+              Сам сервис — только программный API; кнопки на странице написаны в
+              демо-приложении, а не входят в пакет. Без
+              <code>VideoService</code>, auto-download и хранения результатов.
             </td>
           </tr>
         </tbody>

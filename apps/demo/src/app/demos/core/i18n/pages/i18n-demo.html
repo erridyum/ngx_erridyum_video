@@ -1,0 +1,89 @@
+<app-demo-shell
+  [title]="text().title"
+  pkg="@erridyum/ngx-video-core"
+  [useCases]="text().useCases"
+>
+  <p class="demo-hint">{{ text().hint }}</p>
+
+  <div class="modes" role="group" [attr.aria-label]="text().languageLabel">
+    @for (item of modes; track item) {
+    <button
+      type="button"
+      class="mode"
+      [class.mode--active]="mode() === item"
+      [attr.aria-pressed]="mode() === item"
+      (click)="selectMode(item)"
+    >
+      {{ text().modes[item] }}
+    </button>
+    }
+  </div>
+
+  <section class="result">
+    <h3 class="result__title">{{ text().previewTitle }}</h3>
+
+    <div class="result__stage">
+      <ngx-error-display [error]="demoError()" (retry)="onRetry()" />
+    </div>
+
+    @if (!demoError()) {
+    <div class="result__toolbar">
+      <button type="button" class="demo-button" (click)="showError()">
+        {{ text().showError }}
+      </button>
+    </div>
+    }
+
+    <div class="dictionary-wrap">
+      <table class="dictionary">
+        <caption class="dictionary__caption">
+          {{ text().tableCaption }}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ text().keyColumn }}</th>
+            <th scope="col">{{ text().valueColumn }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.key) {
+          <tr>
+            <th scope="row">{{ row.key }}</th>
+            <td>{{ row.value }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="examples">
+    <section class="example">
+      <h3 class="example__title">{{ text().examples.ready.title }}</h3>
+      <p class="example__text">{{ text().examples.ready.text }}</p>
+      <app-code-snippet
+        [open]="true"
+        [title]="text().codeTitle"
+        [code]="code.ready"
+      />
+    </section>
+
+    <section class="example">
+      <h3 class="example__title">{{ text().examples.own.title }}</h3>
+      <p class="example__text">{{ text().examples.own.text }}</p>
+      <app-code-snippet [title]="text().codeTitle" [code]="code.own" />
+    </section>
+
+    <section class="example">
+      <h3 class="example__title">{{ text().examples.single.title }}</h3>
+      <p class="example__text">{{ text().examples.single.text }}</p>
+      <app-code-snippet [title]="text().codeTitle" [code]="code.single" />
+    </section>
+
+    <section class="example">
+      <h3 class="example__title">{{ text().examples.runtime.title }}</h3>
+      <p class="example__text">{{ text().examples.runtime.text }}</p>
+      <app-code-snippet [title]="text().codeTitle" [code]="code.runtime" />
+    </section>
+  </div>
+</app-demo-shell>

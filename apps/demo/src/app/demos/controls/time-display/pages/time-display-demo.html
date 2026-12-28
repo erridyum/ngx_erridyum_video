@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="TimeDisplayComponent"
+  title="TimeDisplay"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-time-display"
-  description="Пара «текущее время / длительность»: форматирует значения через formatTime из core и ничего не запрашивает у сервиса — данные приходят через входы."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
     Время обновляется сигналами <code>VideoService</code>: клик по видео

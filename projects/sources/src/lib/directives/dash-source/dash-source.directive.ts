@@ -10,6 +10,7 @@ import {
   output,
   untracked,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type {
   QualityInterface,
   VideoError,
@@ -19,7 +20,6 @@ import type {
 import {
   DASH_ABR_AUTO_SWITCH_OFF,
   DASH_ABR_AUTO_SWITCH_ON,
-  DASH_ERROR_MESSAGES,
   DASH_EVENT_ERROR,
   DASH_EVENT_PLAYBACK_NOT_ALLOWED,
   DASH_EVENT_QUALITY_CHANGE_RENDERED,
@@ -89,14 +89,15 @@ export class DashSourceDirective {
   readonly levelChange = output<QualityInterface | null>();
 
   /** Фатальная ошибка dash.js, неподдерживаемый браузер или блокировка autoplay. */
-  // Имя входа задано публичным API пакета: это не DOM-событие `error`,
-  // а выход директивы. Правило про нативные имена здесь неприменимо.
+  // Имя Input задано публичным API пакета: это не DOM-событие `error`,
+  // а Output директивы. Правило про нативные имена здесь неприменимо.
   // eslint-disable-next-line @angular-eslint/no-output-native
   readonly error = output<VideoError>();
 
   private readonly host = inject<ElementRef<HTMLVideoElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly i18n = inject(NGX_VIDEO_I18N);
 
   /** Поколение источника: отсекает результаты устаревших асинхронных шагов. */
   private generation = 0;
@@ -105,7 +106,7 @@ export class DashSourceDirective {
   private player: DashPlayerInterface | null = null;
   private levels: readonly DashLevelViewInterface[] = [];
 
-  /** Текущий выбор уровня управляется ABR, а не входом `level`. */
+  /** Текущий выбор уровня управляется ABR, а не Input `level`. */
   private autoQuality = true;
 
   /** Защита от дублей `playback-blocked` при одновременном отказе и событии. */
@@ -224,7 +225,10 @@ export class DashSourceDirective {
       DASH_MEDIA_TYPE_VIDEO,
     );
 
-    this.levels = mapDashLevels(representations);
+    this.levels = mapDashLevels(
+      representations,
+      this.i18n().sources.levelFallback,
+    );
     this.levelsChange.emit(this.levels.map((level) => level.quality));
 
     this.applyLevel(untracked(() => this.level()));
@@ -349,7 +353,7 @@ export class DashSourceDirective {
     this.fail('playback-blocked', cause);
   }
 
-  /** Сбрасывает уровни: выходы получают пустой список и auto. */
+  /** Сбрасывает уровни: Outputs получают пустой список и auto. */
   private resetLevels(): void {
     this.autoQuality = true;
 
@@ -402,9 +406,9 @@ export class DashSourceDirective {
     video.load();
   }
 
-  /** Эмитит ошибку с готовым сообщением. */
+  /** Эмитит ошибку с кодом; текст пользователю подставляет интерфейс. */
   private fail(code: VideoErrorCode, cause?: unknown): void {
-    this.error.emit({ code, message: DASH_ERROR_MESSAGES[code], cause });
+    this.error.emit({ code, cause });
   }
 
   /** Проверяет, что асинхронный шаг всё ещё актуален. */

@@ -9,7 +9,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для TimeDisplayComponent.
  *
- * Три сценария: живой вывод времени из `VideoService`, стилизация через
+ * Три сценария: вывод времени из `VideoService`, стилизация через
  * `customClass` и статичный пример с часами, чтобы показать формат `ч:мм:сс`.
  */
 @Component({
@@ -34,11 +34,8 @@ export class TimeDisplayDemo {
   protected readonly longCurrent = 3725;
   protected readonly longDuration = 7325;
 
-  protected readonly responsibilities = [
-    'Входы: currentTime, duration, customClass; выходов нет.',
-    'Формат: мм:сс, а для значений больше часа — ч:мм:сс; некорректные числа — 00:00.',
-    'Форматирование — общая утилита formatTime из core.',
-    'Не следит за видео и не запрашивает данные у VideoService: значения приходят через входы.',
+  protected readonly useCases = [
+    'Показать рядом с плеером текущее время и общую длительность.',
   ];
 
   /** Рецепты для блоков «Код примера». */

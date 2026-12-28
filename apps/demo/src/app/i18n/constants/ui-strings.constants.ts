@@ -8,7 +8,7 @@ import type { Locale } from '../types/locale.type';
  */
 export const UI_STRINGS = {
   ru: {
-    siteName: 'ngx-video',
+    siteName: 'ngx-erridyum-video',
     siteDescription:
       'Angular-библиотеки для видео-плеера: состояние, контролы, таймлайн, HLS/DASH, жесты, субтитры и захват видео.',
     skipToContent: 'Перейти к содержимому',
@@ -21,15 +21,15 @@ export const UI_STRINGS = {
     tabsNav: 'Разделы страницы',
     example: 'Пример',
     api: 'API',
-    fullPlayer: 'Полный плеер',
-    liveDemo: 'Живое демо',
+    liveDemo: 'Демо',
     selector: 'Селектор',
-    demosTitle: 'ngx-video — живые примеры',
+    whenToUse: 'Когда использовать',
+    demosTitle: 'ngx-erridyum-video — примеры',
     demosSubtitle:
-      'Кирпичи экосистемы ngx-video: у каждого — рабочий пример и API-справка, собранная из README.',
+      'Компоненты, директивы и сервисы ngx-erridyum-video: у каждого — рабочий пример и API-справка, собранная из README.',
     docsTitle: 'Документация',
     docsSubtitle:
-      'API-справка пакетов и кирпичей. Страницы собираются из README на этапе сборки сайта.',
+      'Обзоры пакетов и API-справка входящих в них компонентов, директив и сервисов. Страницы собираются из README на этапе сборки сайта.',
     onThisPage: 'На этой странице',
     translationFallback:
       'Английский перевод ещё не готов — показан русский оригинал.',
@@ -37,10 +37,10 @@ export const UI_STRINGS = {
     loading: 'Загружаем…',
     loadError:
       'Не удалось загрузить страницу. Обновите страницу и попробуйте снова.',
-    footerCopyright: '© 2026 ngx-video · MIT',
+    footerCopyright: '© 2026 ngx-erridyum-video · MIT',
   },
   en: {
-    siteName: 'ngx-video',
+    siteName: 'ngx-erridyum-video',
     siteDescription:
       'Angular libraries for a video player: state, controls, timeline, HLS/DASH, gestures, subtitles and video capture.',
     skipToContent: 'Skip to content',
@@ -53,21 +53,21 @@ export const UI_STRINGS = {
     tabsNav: 'Page sections',
     example: 'Example',
     api: 'API',
-    fullPlayer: 'Full player',
     liveDemo: 'Live demo',
     selector: 'Selector',
-    demosTitle: 'ngx-video live examples',
+    whenToUse: 'When to use',
+    demosTitle: 'ngx-erridyum-video live examples',
     demosSubtitle:
-      'Building blocks of the ngx-video ecosystem: every item has a live example and an API reference generated from its README.',
+      'Components, directives, and services of the ngx-erridyum-video ecosystem: each one has a live example and an API reference generated from its README.',
     docsTitle: 'Documentation',
     docsSubtitle:
-      'API reference for packages and building blocks. Pages are generated from README files at build time.',
+      'Package overviews and API reference for their components, directives, and services. Pages are generated from README files at build time.',
     onThisPage: 'On this page',
     translationFallback:
       'The English translation is not ready yet. Showing the Russian original.',
     notFound: 'Page not found',
     loading: 'Loading…',
     loadError: 'Could not load the page. Refresh the page and try again.',
-    footerCopyright: '© 2026 ngx-video · MIT',
+    footerCopyright: '© 2026 ngx-erridyum-video · MIT',
   },
 } as const satisfies Record<Locale, UiStrings>;

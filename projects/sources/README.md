@@ -1,33 +1,34 @@
 # @erridyum/ngx-video-sources
 
-Источники потокового видео для плеера `ngx-video`: HLS-манифест в `<video>`
+Источники потокового видео для плеера `ngx-erridyum-video`: HLS-манифест в `<video>`
 через `hls.js` или нативный HLS, DASH-манифест через `dash.js`. Директива не
 управляет интерфейсом и не подменяет `VideoService`: она доставляет поток,
 отдаёт уровни качества и ошибки, а состояние плеера остаётся за сервисом.
 
-## Кирпичи
+## Когда использовать
 
-Подробная документация каждого готового кирпича лежит рядом с исходниками. На
-сайте она открывается в разделе `/docs`.
+- Подключить HLS- или DASH-поток.
+- Получить уровни качества и ошибки и дать выбрать качество.
 
-| Кирпич                     | Селектор               | Статус   | Что решает                            | Документация                                            |
-| -------------------------- | ---------------------- | -------- | ------------------------------------- | ------------------------------------------------------- |
-| `HlsSourceDirective`       | `ngxHlsSource`         | ✅ готов | HLS-поток через hls.js или native HLS | [README](src/lib/directives/hls-source/README.md)       |
-| `DashSourceDirective`      | `ngxDashSource`        | ✅ готов | DASH-поток через dash.js (MSE-only)   | [README](src/lib/directives/dash-source/README.md)      |
-| `QualitySwitcherComponent` | `ngx-quality-switcher` | ✅ готов | Выбор качества видео                  | [README](src/lib/components/quality-switcher/README.md) |
+## Что в пакете
 
-Пакет `sources` собран полностью: директивы доставляют поток и отдают уровни,
-компонент выбирает качество, а применение выбора остаётся за родителем.
+У каждого элемента свой README; на сайте он открывается в разделе `/docs`.
+
+| Элемент                    | Селектор               | За что отвечает                       | Документация                                            |
+| -------------------------- | ---------------------- | ------------------------------------- | ------------------------------------------------------- |
+| `HlsSourceDirective`       | `ngxHlsSource`         | HLS-поток через hls.js или native HLS | [README](src/lib/directives/hls-source/README.md)       |
+| `DashSourceDirective`      | `ngxDashSource`        | DASH-поток через dash.js (MSE-only)   | [README](src/lib/directives/dash-source/README.md)      |
+| `QualitySwitcherComponent` | `ngx-quality-switcher` | Выбор качества видео                  | [README](src/lib/components/quality-switcher/README.md) |
 
 ## Требования
 
 - Angular 22+
 - `@erridyum/ngx-video-core` (peer-зависимость)
-- `hls.js` 1.x (peer-зависимость; нужен только для `HlsSourceDirective`)
-- `dashjs` 5.x (peer-зависимость; нужен только для `DashSourceDirective`)
+- `hls.js` (peer-зависимость; нужен только для `HlsSourceDirective`)
+- `dashjs` (peer-зависимость; нужен только для `DashSourceDirective`)
 
-Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
-подключается через `paths` в `tsconfig.base.json`.
+Совместимые диапазоны версий `hls.js` и `dashjs` указаны в `peerDependencies`
+пакета.
 
 ## Установка
 
@@ -54,7 +55,7 @@ export class PlayerComponent {
   readonly level = signal<string | null>(null);
 
   protected onLevelsChange(levels: readonly QualityInterface[]): void {
-    // Отрисовать селект качества: value — level.id, «Auto» — пустое значение.
+    // Отрисовать выпадающий список качества: value — level.id, автоматический выбор — пустое значение.
   }
 
   protected onError(error: VideoError | Event): void {
@@ -63,7 +64,7 @@ export class PlayerComponent {
       return;
     }
 
-    // error.code — машинный контракт, error.message — готовый текст.
+    // error.code — машинный контракт; текст для интерфейса — из словаря NGX_VIDEO_I18N.
   }
 }
 ```
@@ -73,7 +74,7 @@ export class PlayerComponent {
 загружается: URL выставляется в `video.src`, а уровни качества недоступны.
 
 Для DASH используется `DashSourceDirective` (`[ngxDashSource]`) и `dashjs`:
-манифест грузится только через MSE, нативного fallback нет. Уровни, вход `level`
+манифест грузится только через MSE, нативного fallback нет. Уровни, Input `level`
 и ошибки устроены так же, как у HLS:
 
 ```html
@@ -82,9 +83,10 @@ export class PlayerComponent {
 
 ## Выбор качества
 
-`QualitySwitcherComponent` — presentational-селект на нативном `<select>`: он
-показывает «Auto» и уровни из `levels`, а на выбор эмитит `id` уровня или `null`
-для Auto. Манифесты он не парсит, состояние не хранит и качество не применяет.
+`QualitySwitcherComponent` — выпадающий список на нативном `<select>`: показывает пункт
+автоматического выбора с подписью из словаря и уровни из `levels`, а на выбор
+эмитит `id` уровня или `null` для автоматического выбора. Манифесты он не парсит,
+состояние не хранит и качество не применяет.
 
 ```html
 <video ngxVideo [ngxHlsSource]="src" [level]="level()" (levelsChange)="onLevelsChange($event)" (levelChange)="onLevelChange($event)" playsinline></video>
@@ -113,13 +115,19 @@ protected onLevelChange(level: QualityInterface | null): void {
 ```
 
 Полная документация — в
-[README кирпича](src/lib/components/quality-switcher/README.md).
+[README компонента](src/lib/components/quality-switcher/README.md).
+
+## Локализация
+
+Подписи выпадающего списка качества, названия уровней-заглушек и тексты ошибок
+`VideoError` берутся из общего словаря `NGX_VIDEO_I18N` пакета `core`. По
+умолчанию используется английский, русский готов в `NGX_VIDEO_I18N_RU`.
+Подключение, свой язык и частичные переопределения — на [странице локализации](../core/src/lib/i18n/README.md).
 
 ## Совместимость
 
-Селекторы, входы, выходы и формат `QualityInterface` — публичный контракт. Пока
-версия `0.x`, API может меняться в минорных релизах; ломающие изменения — только
-в мажорной версии. Публичный API `core` пакет не меняет.
+Селекторы, Inputs, Outputs и формат `QualityInterface` — публичный контракт.
+Публичный API `core` пакет не меняет.
 
 ## Лицензия
 

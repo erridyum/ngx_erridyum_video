@@ -1,4 +1,4 @@
-/** Настройки GIF после проверки и зажима значений. Внутренний тип. */
+/** Настройки GIF после проверки и ограничения значений. Внутренний тип. */
 export interface NormalizedGifOptions {
   readonly fps: number;
   readonly duration: number;

@@ -16,7 +16,7 @@ import { DEMO_VTT } from '../constants/subtitle-renderer-demo.constants';
 /**
  * Демо для SubtitleRendererComponent.
  *
- * Один живой плеер: компонент получает статическую VTT-строку и
+ * Один плеер: компонент получает статическую VTT-строку и
  * `video.time()`, а переключатели управляют `enabled` и `customClass`.
  * Три блока «Код примера» показывают разметку, загрузку VTT родителем и
  * стилизацию через CSS-переменные.
@@ -59,11 +59,7 @@ export class SubtitleRendererDemo {
     return state === 'playing' || state === 'buffering';
   });
 
-  protected readonly responsibilities = [
-    'Входы: vtt (содержимое, не URL), currentTime, enabled, customClass; выходов нет.',
-    'Парсит WebVTT только при изменении vtt и выбирает активные cues по currentTime.',
-    'Не загружает VTT, не управляет дорожками и не знает о VideoService; pointer-events: none.',
-  ];
+  protected readonly useCases = ['Показать субтитры WebVTT.'];
 
   /** Рецепты для блоков «Код примера». */
   protected readonly code = {

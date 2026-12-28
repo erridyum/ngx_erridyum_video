@@ -9,7 +9,11 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
 import type {
   CaptureError,
@@ -27,7 +31,7 @@ import { buildDemoFileName } from '../utils/build-demo-file-name.util';
 /**
  * Демо для ScreenshotButtonComponent.
  *
- * Живое видео с публичного CDN: воспроизведением управляет `VideoService`,
+ * Видео с публичного CDN: воспроизведением управляет `VideoService`,
  * захват выполняет `CaptureService`, а кнопка только передаёт нативный элемент
  * и настройки, получает готовый `Blob` и скачивает файл. Предпросмотр и ручная
  * ссылка `download` показывают тот же `Blob`.
@@ -52,6 +56,7 @@ export class ScreenshotButtonDemo {
   private readonly objectUrls = new Set<string>();
 
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичное видео с CORS-заголовками: иначе canvas станет «грязным». */
   protected readonly src =
@@ -113,12 +118,9 @@ export class ScreenshotButtonDemo {
     () => this.frameInfo()?.fileName ?? '—',
   );
 
-  protected readonly responsibilities = [
-    'Вызывает CaptureService.captureFrame() для переданного HTMLVideoElement и отдаёт готовый Blob через capture.',
-    'При download = true скачивает файл временной ссылкой <a download>; имя собирается с расширением по MIME.',
-    'Ошибки отдаёт в captureError как CaptureError; чужое исключение оборачивает в canvas-failed с cause.',
-    'Плеером не управляет: play(), pause() и seek() остаются за VideoService; SSR без DOM на верхнем уровне.',
-    'Пакет PRO — распространяется платно.',
+  protected readonly useCases = [
+    'Дать пользователю кнопку, которая делает снимок текущего кадра.',
+    'Скачать готовый снимок файлом.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -179,7 +181,7 @@ import type { CaptureError } from '@erridyum/ngx-video-capture';
 protected onError(error: CaptureError): void {
   // code — контракт: unsupported | no-video | canvas-failed.
   // Чужое исключение компонент сам оборачивает в canvas-failed с cause.
-  console.warn(error.code, error.message, error.cause);
+  console.warn(error.code, error.cause);
 }
 
 // SSR: на верхнем уровне модуля нет window, document и MediaRecorder.

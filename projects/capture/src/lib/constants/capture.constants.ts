@@ -1,4 +1,4 @@
-import type { CaptureErrorCode, CaptureFrameType } from '../types';
+import type { CaptureFrameType } from '../types';
 
 /** MIME-тип кадра по умолчанию. */
 export const CAPTURE_DEFAULT_FRAME_TYPE: CaptureFrameType = 'image/png';
@@ -68,20 +68,3 @@ export const CAPTURE_GIF_MAX_WIDTH = 640;
 
 /** Зацикливать GIF по умолчанию. */
 export const CAPTURE_GIF_DEFAULT_LOOP = true;
-
-/**
- * Тексты сообщений об ошибках захвата.
- *
- * `code` — контракт, текст можно менять. Ядро не экспортирует свои тексты,
- * поэтому пакет держит собственные.
- */
-export const CAPTURE_ERROR_MESSAGES: Readonly<
-  Record<CaptureErrorCode, string>
-> = {
-  unsupported: 'Захват видео не поддерживается в этом окружении.',
-  'no-video': 'У видео ещё нет кадра — дождитесь загрузки метаданных.',
-  'canvas-failed': 'Не удалось получить кадр через Canvas.',
-  'recording-failed': 'Не удалось записать фрагмент видео.',
-  'gif-failed': 'Не удалось создать GIF.',
-  aborted: 'Запись отменена.',
-};

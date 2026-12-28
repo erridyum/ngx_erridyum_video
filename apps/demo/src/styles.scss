@@ -18,29 +18,79 @@ body {
     sans-serif;
 }
 
+html {
+  /* Фиксированный footer не должен перекрывать якоря и фокус при прокрутке. */
+  scroll-padding-bottom: calc(
+    var(--app-footer-height) + env(safe-area-inset-bottom, 0px)
+  );
+}
+
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Статусы кирпичей: используются и на главной (`home`), и в `demo-shell`. */
-.chip {
-  display: inline-block;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
+/* ==========================================================================
+   Скроллбары: тёмная тема сайта и документации.
+   WebKit/Blink получают скруглённый ползунок, Firefox — тонкую полосу.
+   ========================================================================== */
+
+:root {
+  --scrollbar-size: 12px;
+  --scrollbar-thumb: #64748b;
+  --scrollbar-track: transparent;
+  /* Высота фиксированного footer’а без учёта safe-area. */
+  --app-footer-height: 2.75rem;
 }
 
-.chip--pro {
-  border-color: #9a3412;
-  background: #7c2d12;
-  color: #fdba74;
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+}
+
+*::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+*::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #64748b 0%, #475569 100%) padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #6ee7b7 0%, #10b981 100%) padding-box;
+}
+
+*::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%) padding-box;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* В сайдбаре и блоках кода полоса компактнее: там она не должна спорить
+   с содержимым. */
+.docs-nav,
+.docs-content pre,
+.docs-content table,
+.code__body {
+  --scrollbar-size: 10px;
 }
 
 /* ==========================================================================

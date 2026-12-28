@@ -11,7 +11,6 @@ import type { Observable } from 'rxjs';
 import { VideoErrorCode } from '../types';
 import { VideoState } from '../types';
 import { VideoError } from '../interfaces';
-import { ERROR_MESSAGES } from './constants';
 import { bufferedEnd, normalizeError, resolveState } from './utils';
 
 /**
@@ -432,7 +431,7 @@ export class VideoService {
   }
 
   private fail(code: VideoErrorCode, cause?: unknown): void {
-    this._error.set({ code, message: ERROR_MESSAGES[code], cause });
+    this._error.set({ code, cause });
     this._state.set('error');
   }
 

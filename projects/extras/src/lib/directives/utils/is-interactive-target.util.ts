@@ -1,6 +1,6 @@
 import { INTERACTIVE_SELECTOR } from '../constants';
 
-/** Цель события — поле ввода, селект, кнопка, ссылка или редактируемая область. */
+/** Цель события — поле ввода, выпадающий список, кнопка, ссылка или редактируемая область. */
 export const isInteractiveTarget = (target: EventTarget | null): boolean => {
   if (!(target instanceof Element)) {
     return false;

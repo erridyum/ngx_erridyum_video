@@ -1,28 +1,25 @@
-# TimelineComponent
+# Timeline
 
 The base seek bar: it shows progress, buffer, and the thumb, and handles clicks,
 dragging, and the keyboard.
 
 Selector: `ngx-timeline`.
 
+## When to use
+
+- Add a seek bar with progress and buffering.
+- Let users seek with mouse, touch, or keyboard.
+- Report the chosen position so you can pass it to VideoService.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - renders `currentTime`, `duration`, and `buffered`;
 - computes the time from the pointer coordinate;
 - handles clicks, drag, and the keyboard;
 - emits `seek`, `scrubStart`, and `scrubEnd`;
 - accepts an optional `previewTemplate` for a preview above the bar.
-
-**Does not:**
-
-- call `<video>` methods or know about `VideoService`;
-- store the current time as the source of truth;
-- render frame previews or manage chapters — `TimelinePreviewComponent` and
-  `ChapterMarkersComponent` are for that;
-- seek the video continuously during a drag: the base version emits `seek` once
-  on release.
 
 ## Import
 
@@ -40,15 +37,15 @@ import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 
 ## Inputs
 
-| Input             | Type                                          | Default      | Description                                                          |
-| ----------------- | --------------------------------------------- | ------------ | -------------------------------------------------------------------- |
-| `currentTime`     | `number`                                      | — (required) | Current position in seconds                                          |
-| `duration`        | `number`                                      | — (required) | Total duration; `0` until metadata is loaded                         |
-| `buffered`        | `number`                                      | `0`          | End of the buffered range in seconds                                 |
-| `keyboardStep`    | `number`                                      | `5`          | Keyboard arrow step in seconds                                       |
-| `customClass`     | `string`                                      | `''`         | Additional CSS class for the `<ngx-timeline>` host element           |
-| `ariaLabel`       | `string \| null`                              | `null`       | Overrides `aria-label`; defaults to "Seek"                           |
-| `previewTemplate` | `TemplateRef<TimelinePreviewContext> \| null` | `null`       | Preview template rendered above the bar on hover; context `{ time }` |
+| Input             | Type                                          | Default      | Description                                                                    |
+| ----------------- | --------------------------------------------- | ------------ | ------------------------------------------------------------------------------ |
+| `currentTime`     | `number`                                      | — (required) | Current position in seconds                                                    |
+| `duration`        | `number`                                      | — (required) | Total duration; `0` until metadata is loaded                                   |
+| `buffered`        | `number`                                      | `0`          | End of the buffered range in seconds                                           |
+| `keyboardStep`    | `number`                                      | `5`          | Keyboard arrow step in seconds                                                 |
+| `customClass`     | `string`                                      | `''`         | Additional CSS class for the `<ngx-timeline>` host element                     |
+| `ariaLabel`       | `string \| null`                              | `null`       | Overrides `aria-label`; defaults to the dictionary (`timeline.timeline.label`) |
+| `previewTemplate` | `TemplateRef<TimelinePreviewContext> \| null` | `null`       | Preview template rendered above the bar on hover; context `{ time }`           |
 
 ## Outputs
 
@@ -61,10 +58,9 @@ import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 ## Behavior
 
 - During a drag, only the local `dragTime` moves; `seek` is emitted once on
-  release. This is option A: the video is not seeked dozens of times per
-  gesture.
+  release. The video is not seeked on every movement of the thumb.
 - On release, the event order is `seek(target)`, then `scrubEnd`. The parent has
-  time to apply the seek before a possible resume.
+  time to apply the seek before playback resumes.
 - `pointercancel` emits `scrubEnd` without `seek`.
 - A click is a short gesture: `scrubStart` → `seek` → `scrubEnd`.
 - The keyboard emits only `seek`:
@@ -75,11 +71,7 @@ import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 - When `duration <= 0`, the component is non-interactive: `tabindex="-1"`,
   `aria-disabled="true"`, and `seek` is not emitted.
 - After `seek`, the component does not change `currentTime` itself: if the parent
-  does not update the input, the thumb returns to its previous position. This is
-  a controlled component.
-
-Live-scrub (continuous `seek` during drag) is not enabled in the base version.
-It can be added later as a separate input without breaking the current contract.
+  does not update the input, the thumb returns to its previous position.
 
 ## CSS variables
 
@@ -153,7 +145,8 @@ If `previewTemplate` is not passed, the preview is not rendered.
 
 - `role="slider"`, `aria-orientation="horizontal"`.
 - `aria-valuemin="0"`, `aria-valuemax="duration"`, `aria-valuenow="currentTime"`.
-- `aria-valuetext` — "00:45 of 02:10" via `formatTime`.
+- `aria-valuetext` — the dictionary template (`timeline.timeline.valueText`) filled
+  by `formatTime`; with the English dictionary it is "00:45 of 02:10".
 - `aria-disabled="true"` and `tabindex="-1"` when `duration <= 0`.
 - A visible `:focus-visible` outline.
 - Keyboard: arrows, Home, End.
@@ -166,7 +159,7 @@ If `previewTemplate` is not passed, the preview is not rendered.
 The component does not access `window`/`document`: coordinates are computed via
 `getBoundingClientRect()` only in pointer event handlers, and on the server those
 handlers are never called. Host classes are synchronized through `ElementRef`,
-as in the other building blocks.
+as in the other components.
 
 ---
 

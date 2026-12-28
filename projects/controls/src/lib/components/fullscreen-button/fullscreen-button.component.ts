@@ -11,6 +11,8 @@ import {
   output,
 } from '@angular/core';
 
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+
 import type { FullscreenButtonIconContext } from './interfaces';
 
 /**
@@ -37,6 +39,7 @@ import type { FullscreenButtonIconContext } from './interfaces';
 })
 export class FullscreenButtonComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -56,8 +59,8 @@ export class FullscreenButtonComponent {
   readonly customClass = input('');
 
   /**
-   * Переопределение `aria-label`; по умолчанию «Полноэкранный режим» или
-   * «Выйти из полноэкранного режима».
+   * Переопределение `aria-label`; по умолчанию берётся из словаря —
+   * «Полноэкранный режим» или «Выйти из полноэкранного режима».
    */
   readonly ariaLabel = input<string | null>(null);
 
@@ -79,8 +82,8 @@ export class FullscreenButtonComponent {
     () =>
       this.ariaLabel() ??
       (this.fullscreen()
-        ? 'Выйти из полноэкранного режима'
-        : 'Полноэкранный режим'),
+        ? this.i18n().controls.fullscreenButton.exit
+        : this.i18n().controls.fullscreenButton.enter),
   );
 
   protected readonly iconContext = computed<FullscreenButtonIconContext>(
@@ -97,7 +100,7 @@ export class FullscreenButtonComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

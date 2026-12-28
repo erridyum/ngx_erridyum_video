@@ -2,9 +2,14 @@
 
 .docs-nav {
   position: sticky;
-  top: 74px;
+  /* Высота .app-bar + верхний отступ .docs-layout: меню стоит на месте
+     с первого пикселя прокрутки, а не подтягивается под шапку. */
+  top: 93px;
   align-self: start;
-  max-height: calc(100vh - 96px);
+  /* Фиксированный footer не должен перекрывать конец меню. */
+  max-height: calc(
+    100vh - 96px - var(--app-footer-height) - env(safe-area-inset-bottom, 0px)
+  );
   padding-right: 0.5rem;
   overflow-y: auto;
   font-size: 0.875rem;
@@ -27,6 +32,12 @@
   margin-bottom: 1.25rem;
 }
 
+/* Запас снизу последней группы попадает в scrollHeight из-за overflow-y:
+   auto и сам вызывает скроллбар, даже когда пункты помещаются. */
+.docs-nav__group:last-child {
+  margin-bottom: 0;
+}
+
 .docs-nav__package {
   display: block;
   padding: 0.25rem 0;
@@ -37,6 +48,7 @@
 
 .docs-nav__package:hover,
 .docs-nav__package.is-active,
+.docs-nav__group.is-current-section .docs-nav__package,
 .docs-nav__link:hover,
 .docs-nav__link.is-active {
   color: #34d399;

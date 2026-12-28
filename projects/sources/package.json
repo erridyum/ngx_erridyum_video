@@ -1,7 +1,7 @@
 {
   "name": "@erridyum/ngx-video-sources",
   "version": "1.0.0",
-  "description": "HLS and DASH streaming sources plus a quality switcher for Angular video players built on ngx-video.",
+  "description": "HLS and DASH streaming sources plus a quality switcher for Angular video players built on ngx-erridyum-video.",
   "keywords": [
     "angular",
     "video",

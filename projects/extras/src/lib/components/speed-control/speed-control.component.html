@@ -1,6 +1,6 @@
 <select
   class="ngx-speed-control__select"
-  aria-label="Скорость воспроизведения"
+  [attr.aria-label]="label()"
   (change)="onChange($event)"
 >
   @for (rate of options(); track rate) {

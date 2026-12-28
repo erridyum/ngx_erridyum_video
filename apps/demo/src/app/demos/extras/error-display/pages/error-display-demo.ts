@@ -16,7 +16,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для ErrorDisplayComponent.
  *
- * Живой плеер и три блока «Код примера»: базовая разметка, обработка `retry`
+ * Плеер и три блока «Код примера»: базовая разметка, обработка `retry`
  * и стилизация через `customClass` + CSS-переменные. Ошибка симулируется
  * сигналом, а не реальным сетевым сбоем, чтобы сценарий можно было повторить.
  */
@@ -39,7 +39,7 @@ export class ErrorDisplayDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  /** Локальная ошибка: демонстрирует вход `error`, не трогая состояние core. */
+  /** Локальная ошибка: демонстрирует Input `error`, не трогая состояние core. */
   protected readonly demoError = signal<VideoError | null>(null);
 
   protected readonly useCustomClass = signal(false);
@@ -48,10 +48,8 @@ export class ErrorDisplayDemo {
     this.useCustomClass() ? 'demo-error' : '',
   );
 
-  protected readonly responsibilities = [
-    'Входы: error, customClass; выход: retry.',
-    'При error === null карточки нет в DOM; сообщение берётся из error.message.',
-    'Клик по «Повторить» только эмитит retry — повтор выполняет родитель.',
+  protected readonly useCases = [
+    'Показать сообщение, если видео не загрузилось или не запустилось.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -110,11 +108,7 @@ protected onRetry(): void {
   } as const;
 
   protected showError(): void {
-    this.demoError.set({
-      code: 'network',
-      message:
-        'Не удалось загрузить видео. Проверьте соединение и попробуйте снова.',
-    });
+    this.demoError.set({ code: 'network' });
   }
 
   protected onRetry(): void {

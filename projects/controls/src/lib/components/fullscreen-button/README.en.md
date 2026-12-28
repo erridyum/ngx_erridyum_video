@@ -1,24 +1,21 @@
-# FullscreenButtonComponent
+# FullscreenButton
 
 A button for entering and exiting fullscreen mode. It shows an icon and a label
 based on the `fullscreen` input and reports clicks to the outside.
 
 Selector: `ngx-fullscreen-button`.
 
+## When to use
+
+- Add a fullscreen button to the player.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - chooses the icon, label, and `aria-pressed` based on the `fullscreen` input;
 - handles clicks and emits the `toggle` output;
 - supports `customClass` and a custom icon via `iconTemplate`.
-
-**Does not:**
-
-- call the Fullscreen API: the parent performs the request, for example
-  `video.toggleFullscreen()` or `container.requestFullscreen()`;
-- store fullscreen state;
-- decide which element to request fullscreen on.
 
 ## Import
 
@@ -36,17 +33,17 @@ import { FullscreenButtonComponent } from '@erridyum/ngx-video-controls';
 
 If the control panel should remain visible in fullscreen mode, request
 fullscreen on the player container rather than on `<video>`. See the
-[package README](../../../../README.md#full-player) for an example with a local
+[package README](../../../../README.md#building-a-player-from-controls) for an example with a local
 signal and `fullscreenchange`.
 
 ## Inputs
 
-| Input          | Type                                               | Default      | Description                                                          |
-| -------------- | -------------------------------------------------- | ------------ | -------------------------------------------------------------------- |
-| `fullscreen`   | `boolean`                                          | — (required) | Whether fullscreen mode is enabled: determines the icon and label    |
-| `customClass`  | `string`                                           | `''`         | Extra CSS class for the host element `<ngx-fullscreen-button>`       |
-| `ariaLabel`    | `string \| null`                                   | `null`       | Overrides `aria-label`; defaults to "Fullscreen" / "Exit fullscreen" |
-| `iconTemplate` | `TemplateRef<FullscreenButtonIconContext> \| null` | `null`       | Custom icon instead of the default one                               |
+| Input          | Type                                               | Default      | Description                                                                                     |
+| -------------- | -------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
+| `fullscreen`   | `boolean`                                          | — (required) | Whether fullscreen mode is enabled: determines the icon and label                               |
+| `customClass`  | `string`                                           | `''`         | Extra CSS class for the host element `<ngx-fullscreen-button>`                                  |
+| `ariaLabel`    | `string \| null`                                   | `null`       | Overrides `aria-label`; defaults to the dictionary (`controls.fullscreenButton.enter` / `exit`) |
+| `iconTemplate` | `TemplateRef<FullscreenButtonIconContext> \| null` | `null`       | Custom icon instead of the default one                                                          |
 
 ## Outputs
 
@@ -56,10 +53,10 @@ signal and `fullscreenchange`.
 
 ## Behavior by state
 
-| `fullscreen` | Icon     | `aria-pressed` | Default `aria-label` |
-| ------------ | -------- | -------------- | -------------------- |
-| `false`      | expand   | `false`        | Fullscreen           |
-| `true`       | collapse | `true`         | Exit fullscreen      |
+| `fullscreen` | Icon     | `aria-pressed` | `aria-label` from the dictionary  |
+| ------------ | -------- | -------------- | --------------------------------- |
+| `false`      | expand   | `false`        | `controls.fullscreenButton.enter` |
+| `true`       | collapse | `true`         | `controls.fullscreenButton.exit`  |
 
 ## CSS variables
 
@@ -138,7 +135,7 @@ icon; the container size and colors are still set by CSS variables.
 
 - Renders a native `<button type="button">` — Enter/Space, focus, and button
   semantics work without extra code.
-- `aria-label` changes with state and is overridden by the `ariaLabel` input.
+- `aria-label` changes with state through the dictionary and is overridden by the `ariaLabel` input.
 - `aria-pressed` reflects whether fullscreen mode is enabled.
 - SVG icons are marked `aria-hidden="true"` and `focusable="false"` so they do
   not enter the accessibility tree.

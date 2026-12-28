@@ -1,4 +1,4 @@
-# ScreenshotButtonComponent
+# ScreenshotButton
 
 A screenshot button for an already playing `<video>`. It delegates frame capture
 to `CaptureService`, returns a ready `Blob` through the `capture` output and
@@ -6,12 +6,14 @@ downloads the file by default. It does not control the player.
 
 Selector: `ngx-screenshot-button`.
 
-> **PRO.** The component is part of the paid package
-> `@erridyum/ngx-video-capture`.
+## When to use
+
+- Give users a button that captures the current frame.
+- Download the captured image as a file.
 
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - on click calls `CaptureService.captureFrame(video, options)` and passes
   `type`, `quality`, `maxWidth`, `maxHeight`;
@@ -23,18 +25,6 @@ Selector: `ngx-screenshot-button`.
 - passes errors to `captureError`, wrapping a foreign exception in
   `canvas-failed`;
 - supports `customClass`, CSS variables and `iconTemplate`.
-
-**Does not:**
-
-- does not capture the frame itself and does not work with Canvas — that is
-  `CaptureService`;
-- does not call `play()`, `pause()`, `seek()` and does not control
-  `VideoService`;
-- does not keep a frame history and downloads nothing on initialization;
-- does not access `window`, `document` or `MediaRecorder` at the top level of
-  the module — SSR is safe;
-- is not mandatory: if `CaptureService` is not needed, the button can be left
-  out.
 
 ## Import
 
@@ -75,7 +65,7 @@ export class PlayerComponent {
   }
 
   protected onError(error: CaptureError): void {
-    console.warn(error.code, error.message);
+    console.warn(error.code, error.cause);
   }
 }
 ```
@@ -138,7 +128,7 @@ The name is built by the `buildFileName(fileName, type)` function:
 | `frame`          | `image/webp` | `frame.webp`     |
 | `''`             | `image/jpeg` | `screenshot.jpg` |
 
-`fileName` is not sanitized: path and invalid characters are the consumer's
+`fileName` is used as-is: path and invalid characters are the consumer's
 responsibility.
 
 ## Errors
@@ -148,7 +138,6 @@ responsibility.
 ```ts
 interface CaptureError {
   readonly code: CaptureErrorCode;
-  readonly message: string;
   readonly cause?: unknown;
 }
 ```
@@ -157,7 +146,9 @@ Service codes: `unsupported`, `no-video`, `canvas-failed`, `recording-failed`,
 `gif-failed`, `aborted`; the first three are relevant for a frame. If something
 else arrives from the service, the component wraps the exception in
 `canvas-failed` with the original error in `cause`. The exception is not
-rethrown — react to `captureError` and build logic on `code`.
+rethrown — react to `captureError` and build logic on `code`. The UI gets the
+message by code from the `NGX_VIDEO_I18N` dictionary (`capture.errors`); for
+setup, see the [package README](../../../../README.md#localization).
 
 ## CSS variables
 
@@ -239,8 +230,8 @@ the container size and colors are still set by CSS variables.
 
 - A native `<button type="button">` is rendered — Enter/Space, focus and button
   semantics work without extra code.
-- The default `aria-label` is “Take a screenshot”, during capture it is “Saving
-  the frame…”; the `ariaLabel` input overrides both.
+- The `aria-label` comes from the dictionary (`capture.screenshotButton.capture` /
+  `capturing`); the `ariaLabel` input overrides both values.
 - `aria-busy` reflects the capture state, `disabled` — the button being
   unavailable. While a frame is being captured, repeated clicks are ignored.
 - A visible `:focus-visible` outline.

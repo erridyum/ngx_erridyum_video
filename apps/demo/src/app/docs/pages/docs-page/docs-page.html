@@ -3,15 +3,31 @@
   <app-docs-tabs [pkg]="pkg()" [brick]="brick()" active="api" />
   } @if (docsPage(); as doc) { @if (doc.fallback) {
   <p class="docs-notice">{{ i18n.t('translationFallback') }}</p>
-  } @if (toc().length) {
+  } @if (tocGroups().length) {
   <nav class="docs-toc" [attr.aria-label]="i18n.t('onThisPage')">
     <p class="docs-toc__title">{{ i18n.t('onThisPage') }}</p>
     <ul class="docs-toc__list">
-      @for (heading of toc(); track heading.id) {
-      <li [class.docs-toc__item--nested]="heading.level === 3">
-        <a [href]="'#' + heading.id" (click)="onTocClick($event, heading.id)"
-          >{{ heading.text }}</a
+      @for (group of tocGroups(); track group.heading.id) {
+      <li class="docs-toc__group">
+        <a
+          class="docs-toc__link"
+          [href]="'#' + group.heading.id"
+          (click)="onTocClick($event, group.heading.id)"
+          >{{ group.heading.text }}</a
         >
+        @if (group.children.length) {
+        <ul class="docs-toc__sublist">
+          @for (heading of group.children; track heading.id) {
+          <li>
+            <a
+              [href]="'#' + heading.id"
+              (click)="onTocClick($event, heading.id)"
+              >{{ heading.text }}</a
+            >
+          </li>
+          }
+        </ul>
+        }
       </li>
       }
     </ul>

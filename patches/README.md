@@ -26,7 +26,7 @@ NX   Package subpath './node/index' is not defined by "exports" in
      .../node_modules/@angular-devkit/architect/package.json
 ```
 
-**Что делает патч.** Меняет один импорт в `ngcli-adapter.js`:
+**Что меняет патч.** Меняет один импорт в `ngcli-adapter.js`:
 
 ```diff
 - '@angular-devkit/architect/node/index.js'

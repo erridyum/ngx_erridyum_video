@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
 import { LocaleService } from '../../../i18n/services/locale.service';
 
 /**
- * Вкладки страницы компонента.
+ * Вкладки страницы кирпича.
  *
  * «Пример» и «API» — отдельные адреса, поэтому вкладку можно дать ссылкой,
  * а кнопка «Назад» возвращает на предыдущую.
@@ -24,20 +24,12 @@ import { LocaleService } from '../../../i18n/services/locale.service';
 })
 export class DocsTabsComponent {
   readonly pkg = input.required<string>();
-  readonly brick = input.required<string>();
+  readonly brick = input('');
   readonly active = input<'example' | 'api'>('example');
-  /** Относительный путь API; по умолчанию — текущий кирпич + `/api`. */
-  readonly apiPath = input<string | null>(null);
 
   protected readonly i18n = inject(LocaleService);
   protected readonly exampleLink = computed(
     () => `/${this.i18n.locale()}/docs/${this.pkg()}/${this.brick()}`,
   );
-  protected readonly apiLink = computed(() => {
-    const path = this.apiPath();
-
-    return path
-      ? `/${this.i18n.locale()}/${path}`
-      : `${this.exampleLink()}/api`;
-  });
+  protected readonly apiLink = computed(() => `${this.exampleLink()}/api`);
 }

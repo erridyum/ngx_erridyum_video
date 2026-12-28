@@ -1,16 +1,19 @@
-# ScreenshotButtonComponent
+# ScreenshotButton
 
 Кнопка скриншота для уже играющего `<video>`. Захват кадра делегирует
-`CaptureService`, отдаёт готовый `Blob` через выход `capture` и по умолчанию
+`CaptureService`, отдаёт готовый `Blob` через Output `capture` и по умолчанию
 скачивает файл. Плеером не управляет.
 
 Селектор: `ngx-screenshot-button`.
 
-> **PRO.** Компонент входит в платный пакет `@erridyum/ngx-video-capture`.
+## Когда использовать
+
+- Дать пользователю кнопку, которая делает снимок текущего кадра.
+- Скачать готовый снимок файлом.
 
 ## Назначение и границы ответственности
 
-**Делает:**
+**Что умеет:**
 
 - по клику вызывает `CaptureService.captureFrame(video, options)` и передаёт
   `type`, `quality`, `maxWidth`, `maxHeight`;
@@ -20,16 +23,6 @@
 - собирает имя файла с расширением по MIME-типу кадра;
 - отдаёт ошибки в `captureError`, оборачивая чужое исключение в `canvas-failed`;
 - поддерживает `customClass`, CSS-переменные и `iconTemplate`.
-
-**Не делает:**
-
-- не снимает кадр сам и не работает с Canvas — это `CaptureService`;
-- не вызывает `play()`, `pause()`, `seek()` и не управляет `VideoService`;
-- не хранит историю кадров и не скачивает ничего при инициализации;
-- не обращается к `window`, `document` и `MediaRecorder` на верхнем уровне
-  модуля — SSR безопасен;
-- не является обязательным: если `CaptureService` не нужен, кнопку можно не
-  подключать.
 
 ## Импорт
 
@@ -70,7 +63,7 @@ export class PlayerComponent {
   }
 
   protected onError(error: CaptureError): void {
-    console.warn(error.code, error.message);
+    console.warn(error.code, error.cause);
   }
 }
 ```
@@ -79,9 +72,9 @@ export class PlayerComponent {
 CORS-заголовков: иначе Canvas станет «грязным» и `CaptureService` отдаст
 `canvas-failed`.
 
-## Входы
+## Inputs
 
-| Вход           | Тип                                                | По умолчанию | Описание                                                     |
+| Input          | Тип                                                | По умолчанию | Описание                                                     |
 | -------------- | -------------------------------------------------- | ------------ | ------------------------------------------------------------ |
 | `video`        | `HTMLVideoElement \| null`                         | `null`       | Видео, с которого снимается кадр; без него кнопка отключена  |
 | `type`         | `'image/png' \| 'image/jpeg' \| 'image/webp'`      | `image/png`  | MIME-тип кадра                                               |
@@ -98,14 +91,14 @@ CORS-заголовков: иначе Canvas станет «грязным» и 
 `maxWidth`/`maxHeight` — это максимум, а не цель: сервис сохраняет пропорции и
 не увеличивает кадр. `quality` учитывается только для JPEG и WebP.
 
-## Выходы
+## Outputs
 
-| Выход          | Тип            | Описание                                                                  |
+| Output         | Тип            | Описание                                                                  |
 | -------------- | -------------- | ------------------------------------------------------------------------- |
 | `capture`      | `Blob`         | Успешный кадр; скачивание (если включено) уже запущено                    |
 | `captureError` | `CaptureError` | Ошибка захвата; кнопка снова активна, исключение наружу не пробрасывается |
 
-Выход называется `captureError`, а не `error`: имя `error` конфликтует с
+Output называется `captureError`, а не `error`: имя `error` конфликтует с
 нативным DOM-событием и правилом `no-output-native`.
 
 ## Скачивание и имя файла
@@ -132,7 +125,7 @@ CORS-заголовков: иначе Canvas станет «грязным» и 
 | `frame`          | `image/webp` | `frame.webp`     |
 | `''`             | `image/jpeg` | `screenshot.jpg` |
 
-`fileName` не санитизируется: путь и недопустимые символы — ответственность
+`fileName` используется как есть: путь и недопустимые символы — ответственность
 потребителя.
 
 ## Ошибки
@@ -142,7 +135,6 @@ CORS-заголовков: иначе Canvas станет «грязным» и 
 ```ts
 interface CaptureError {
   readonly code: CaptureErrorCode;
-  readonly message: string;
   readonly cause?: unknown;
 }
 ```
@@ -151,7 +143,9 @@ interface CaptureError {
 `gif-failed`, `aborted`; для кадра актуальны первые три. Если из сервиса
 прилетело нечто иное, компонент оборачивает исключение в `canvas-failed` с
 исходной ошибкой в `cause`. Исключение не пробрасывается — реагируйте на
-`captureError` и стройте логику на `code`.
+`captureError` и стройте логику на `code`. Текст сообщения интерфейс берёт по
+коду из словаря `NGX_VIDEO_I18N` (`capture.errors`); подключение — в
+[README пакета](../../../../README.md#локализация).
 
 ## CSS-переменные
 
@@ -233,8 +227,8 @@ interface ScreenshotButtonIconContext {
 
 - Рендерится нативный `<button type="button">` — Enter/Space, фокус и семантика
   кнопки работают без дополнительного кода.
-- `aria-label` по умолчанию «Сделать скриншот», во время захвата — «Сохранение
-  кадра…»; вход `ariaLabel` переопределяет оба.
+- `aria-label` берётся из словаря (`capture.screenshotButton.capture` /
+  `capturing`); Input `ariaLabel` переопределяет оба значения.
 - `aria-busy` отражает состояние захвата, `disabled` — недоступность кнопки.
   Пока кадр снимается, повторные клики игнорируются.
 - Видимый `:focus-visible` outline.

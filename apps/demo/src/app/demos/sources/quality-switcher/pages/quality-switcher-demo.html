@@ -1,15 +1,14 @@
 <app-demo-shell
-  title="QualitySwitcherComponent"
+  title="QualitySwitcher"
   pkg="@erridyum/ngx-video-sources"
   selector="ngx-quality-switcher"
-  description="Presentational-селект качества на нативном <select>: показывает Auto и уровни из levels в заданном порядке, эмитит id выбора или null для Auto. Манифесты не парсит, состояние не хранит и качество не применяет."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
     Компонент только выбирает <code>id</code>: применение качества делает
     директива через <code>[level]</code>, а фактический уровень приходит из её
     <code>(levelChange)</code>. Пока идёт переключение, подпись может отставать
-    от селекта — это поведение источника, а не компонента.
+    от выпадающего списка — это поведение источника, а не компонента.
   </p>
 
   <div class="player">
@@ -97,7 +96,7 @@
 
   @if (error(); as error) {
   <p class="demo-error" role="alert">
-    <strong>{{ error.message }}</strong>
+    <strong>{{ videoI18n().errors[error.code] }}</strong>
     <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
   </p>
   }
@@ -108,13 +107,13 @@
     <code>levelChange</code> директивы сообщает фактический уровень. Если
     выбранный <code>id</code> исчез из нового списка, демо сбрасывает
     <code>level</code> в <code>null</code>. Пустой <code>levels</code> оставляет
-    в селекте один пункт Auto. Компонент не грузит манифесты и не вызывает
-    медиа-API: <code>autoplay</code>, <code>enabled</code> и ошибки — это входы
-    и выходы директивы.
+    в выпадающем списке один пункт Auto. Компонент не грузит манифесты и не
+    вызывает медиа-API: <code>autoplay</code>, <code>enabled</code> и ошибки —
+    это Inputs и Outputs директивы.
   </p>
 
   <section class="brick">
-    <h3 class="brick__title">Что делает компонент</h3>
+    <h3 class="brick__title">Что умеет компонент</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
@@ -162,7 +161,9 @@
           <tr>
             <td><code>ariaLabel</code></td>
             <td>по умолчанию «Качество видео»</td>
-            <td>уходит в <code>aria-label</code> нативного селекта</td>
+            <td>
+              уходит в <code>aria-label</code> нативного выпадающего списка
+            </td>
           </tr>
           <tr>
             <td>CSS-переменные</td>
@@ -176,7 +177,7 @@
             <td>Auto</td>
             <td>первый пункт, значение <code>''</code></td>
             <td>
-              <code>null</code> во входе и выходе; в списке уровней «auto» нет
+              <code>null</code> в Input и Output; в списке уровней «auto» нет
             </td>
           </tr>
           <tr>
@@ -198,8 +199,8 @@
 
     <p class="example__text">
       CSS-переменные — публичный контракт с дефолтами в <code>:host</code>.
-      Переключатель меняет класс в <code>customClass</code> и у живого селекта,
-      и у предпросмотра: класс вешается на хост
+      Переключатель меняет класс в <code>customClass</code> и у выпадающего
+      списка, и у предпросмотра: класс вешается на хост
       <code>&lt;ngx-quality-switcher&gt;</code>, а внутри остаётся тот же
       нативный <code>&lt;select&gt;</code>. Классы, заданные вручную, не
       затираются.
@@ -208,7 +209,7 @@
     <div
       class="style-lab__controls"
       role="group"
-      aria-label="Тема оформления селекта качества"
+      aria-label="Тема оформления выпадающего списка качества"
     >
       @for (item of themes; track item.id) {
       <button

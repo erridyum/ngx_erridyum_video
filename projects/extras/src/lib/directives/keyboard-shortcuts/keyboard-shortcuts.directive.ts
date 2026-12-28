@@ -6,7 +6,7 @@ import { isInteractiveTarget } from '../utils';
 /**
  * Горячие клавиши плеера.
  *
- * Директива слушает `keydown` на хост-элементе и переводит клавиши в выходы:
+ * Директива слушает `keydown` на хост-элементе и переводит клавиши в Outputs:
  * Space — `togglePlay`, стрелки — `seekBy`/`volumeChange`, F — `toggleFullscreen`,
  * M — `toggleMute`. preventDefault вызывается только для распознанных клавиш,
  * чтобы Space и стрелки не прокручивали страницу.

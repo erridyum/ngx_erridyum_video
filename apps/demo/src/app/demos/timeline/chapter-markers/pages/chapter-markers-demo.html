@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="ChapterMarkersComponent"
+  title="ChapterMarkers"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-chapter-markers"
-  description="Метки глав поверх таймлайна: рисует маркеры по массиву «время + название», подсвечивает активную главу и отдаёт chapterSelect с полным объектом главы."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
     Маркеры — это отдельный слой над таймлайном. Наведите или сфокусируйте
@@ -12,7 +11,7 @@
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Живой плеер с главами</h3>
+      <h3 class="example__title">Пример плеера с главами</h3>
 
       <div class="player">
         <video

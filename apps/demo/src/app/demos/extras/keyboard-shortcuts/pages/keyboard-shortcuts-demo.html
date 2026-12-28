@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="KeyboardShortcutsDirective"
+  title="KeyboardShortcuts"
   pkg="@erridyum/ngx-video-extras"
   selector="[ngxKeyboardShortcuts]"
-  description="Горячие клавиши: Space — play/pause, стрелки — перемотка и громкость, F — фуллскрин, M — mute. Переводит клавиши в события, логику плеера не содержит."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
     Кликните по плееру или нажмите <kbd>Tab</kbd>, затем используйте клавиши.
@@ -112,7 +111,7 @@
           <tr>
             <th scope="col">Клавиша</th>
             <th scope="col">Действие</th>
-            <th scope="col">Выход</th>
+            <th scope="col">Output</th>
           </tr>
         </thead>
         <tbody>
@@ -170,7 +169,7 @@
     <section class="example">
       <h3 class="example__title">Обработчики через VideoService</h3>
       <p class="example__text">
-        Директива только эмитит выходы. Перемотку и громкость применяет
+        Директива только эмитит Outputs. Перемотку и громкость применяет
         родитель: смещения передаются в <code>seekBy()</code> и
         <code>setVolume()</code>.
       </p>

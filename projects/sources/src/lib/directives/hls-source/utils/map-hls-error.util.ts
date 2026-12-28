@@ -2,7 +2,6 @@ import type { VideoError, VideoErrorCode } from '@erridyum/ngx-video-core';
 
 import {
   HLS_ERROR_DETAIL_INCOMPATIBLE_CODECS,
-  HLS_ERROR_MESSAGES,
   HLS_ERROR_TYPE_MEDIA,
   HLS_ERROR_TYPE_NETWORK,
 } from '../constants';
@@ -24,7 +23,6 @@ export function mapHlsError(data: unknown): VideoError | null {
 
   return {
     code,
-    message: HLS_ERROR_MESSAGES[code],
     cause: data,
   };
 }

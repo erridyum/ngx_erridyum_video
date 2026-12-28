@@ -34,11 +34,8 @@ export class VolumeSliderDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly responsibilities = [
-    'Входы: volume (0…1), customClass, ariaLabel; выход: volumeChange.',
-    'CSS-переменные: --ngx-volume-width, --ngx-volume-track-height, --ngx-volume-track-color, --ngx-volume-fill-color, --ngx-volume-thumb-color, --ngx-volume-thumb-hover-color, --ngx-volume-thumb-size, --ngx-volume-border-radius, --ngx-volume-thumb-border-radius, --ngx-volume-transition.',
-    'Нативный input[type="range"]: клавиатура, фокус и семантика работают из коробки, aria-valuetext — в процентах.',
-    'Не хранит состояние и не управляет mute: в примере ниже звук переключает отдельная кнопка, а слайдер продолжает показывать громкость.',
+  protected readonly useCases = [
+    'Дать пользователю менять громкость ползунком.',
   ];
 
   /** Рецепты для блоков «Код примера». */

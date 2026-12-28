@@ -9,22 +9,19 @@ import {
   output,
 } from '@angular/core';
 
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type { QualityInterface } from '@erridyum/ngx-video-core';
 
-import {
-  QUALITY_AUTO_LABEL,
-  QUALITY_AUTO_VALUE,
-  QUALITY_SWITCHER_ARIA_LABEL,
-} from './constants';
+import { QUALITY_AUTO_VALUE } from './constants';
 
 /**
  * Селектор качества видео.
  *
- * Показывает пункт «Auto» и доступные уровни в заданном порядке, а на выбор
- * пользователя эмитит `id` уровня или `null` для Auto. Компонент presentational:
- * не хранит состояние, не парсит манифесты, не знает о `VideoService` и не
- * применяет качество — это делает родитель через вход `level` директивы
- * `HlsSourceDirective`/`DashSourceDirective`.
+ * Показывает пункт автоматического выбора (подпись из словаря) и доступные
+ * уровни в заданном порядке, а на выбор пользователя эмитит `id` уровня или
+ * `null` для автоматического выбора. Состояние не хранит, манифесты не парсит и
+ * о `VideoService` не знает: качество применяет родитель через Input `level`
+ * директивы `HlsSourceDirective`/`DashSourceDirective`.
  *
  * @example
  * ```html
@@ -43,6 +40,7 @@ import {
 })
 export class QualitySwitcherComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -60,7 +58,7 @@ export class QualitySwitcherComponent {
   /**
    * `id` выбранного уровня; `null` — автоматический выбор.
    *
-   * Если значения нет среди `levels`, селект показывает Auto, но выход ничего не
+   * Если значения нет среди `levels`, выпадающий список показывает Auto, но Output ничего не
    * эмитит: качество нельзя «выдумать».
    */
   readonly level = input<string | null>(null);
@@ -73,8 +71,8 @@ export class QualitySwitcherComponent {
    */
   readonly customClass = input('');
 
-  /** Доступное имя нативного `<select>`. */
-  readonly ariaLabel = input(QUALITY_SWITCHER_ARIA_LABEL);
+  /** Доступное имя нативного `<select>`; по умолчанию берётся из словаря. */
+  readonly ariaLabel = input<string | null>(null);
 
   /**
    * Выбранный `id` уровня или `null` для Auto.
@@ -84,14 +82,21 @@ export class QualitySwitcherComponent {
    */
   readonly levelChange = output<string | null>();
 
-  /** Подпись пункта Auto. */
-  protected readonly autoLabel = QUALITY_AUTO_LABEL;
+  /** Доступное имя выпадающего списка из словаря. */
+  protected readonly label = computed(
+    () => this.ariaLabel() ?? this.i18n().sources.qualitySwitcher.label,
+  );
+
+  /** Подпись пункта Auto из словаря. */
+  protected readonly autoLabel = computed(
+    () => this.i18n().sources.qualitySwitcher.auto,
+  );
 
   /** Значение пункта Auto в нативном `<select>`. */
   protected readonly autoValue = QUALITY_AUTO_VALUE;
 
   /**
-   * Значение, отмеченное в селекте.
+   * Значение, отмеченное в выпадающем списке.
    *
    * Известный `id` выбирает свой уровень, всё остальное (включая `null` и
    * неизвестный `id`) — Auto.
@@ -118,7 +123,7 @@ export class QualitySwitcherComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, заданные пользователем вручную через `class="..."`, не
-   * затрагиваются: удаляются только те, что были добавлены этим входом.
+   * затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

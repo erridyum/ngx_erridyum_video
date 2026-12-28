@@ -1,31 +1,32 @@
 # @erridyum/ngx-video-extras
 
-Дополнительные кирпичи для плеера `ngx-video`: оверлей первого запуска, ошибки,
-скорость, клавиатура, жесты и субтитры. Каждый кирпич — самостоятельный
-компонент или директива, который не управляет медиа и не знает о `VideoService`:
-состояние приходит через входы, действия уходят через выходы.
+Дополнительные возможности для плеера `ngx-erridyum-video`: оверлей первого запуска,
+ошибки, скорость, клавиатура, жесты и субтитры. Каждый элемент самостоятелен: он не
+управляет медиа и не знает о `VideoService` — состояние приходит через Inputs,
+действия уходят через Outputs.
 
-## Кирпичи
+## Когда использовать
 
-Подробная документация каждого готового кирпича лежит рядом с исходниками. На
-сайте она открывается в разделе `/docs`.
+- Добавить оверлей первого запуска и показ ошибок.
+- Дать пользователю выбор скорости, клавиатуру, жесты или субтитры WebVTT.
 
-| Кирпич                        | Селектор                    | Статус   | Что решает                                  | Документация                                                 |
-| ----------------------------- | --------------------------- | -------- | ------------------------------------------- | ------------------------------------------------------------ |
-| `ClickToPlayOverlayComponent` | `ngx-click-to-play-overlay` | ✅ готов | Оверлей с кнопкой Play для запуска по жесту | [README](src/lib/components/click-to-play-overlay/README.md) |
-| `ErrorDisplayComponent`       | `ngx-error-display`         | ✅ готов | Сообщение об ошибке и кнопка «Повторить»    | [README](src/lib/components/error-display/README.md)         |
-| `SpeedControlComponent`       | `ngx-speed-control`         | ✅ готов | Выбор скорости воспроизведения              | [README](src/lib/components/speed-control/README.md)         |
-| `KeyboardShortcutsDirective`  | `ngxKeyboardShortcuts`      | ✅ готов | Управление плеером с клавиатуры             | [README](src/lib/directives/keyboard-shortcuts/README.md)    |
-| `GestureDirective`            | `ngxGesture`                | ✅ готов | Свайпы: перемотка, громкость, яркость       | [README](src/lib/directives/gesture/README.md)               |
-| `SubtitleRendererComponent`   | `ngx-subtitle-renderer`     | ✅ готов | Рендер WebVTT-субтитров                     | [README](src/lib/components/subtitle-renderer/README.md)     |
+## Что в пакете
+
+У каждого элемента свой README; на сайте он открывается в разделе `/docs`.
+
+| Элемент                       | Селектор                    | За что отвечает                             | Документация                                                 |
+| ----------------------------- | --------------------------- | ------------------------------------------- | ------------------------------------------------------------ |
+| `ClickToPlayOverlayComponent` | `ngx-click-to-play-overlay` | Оверлей с кнопкой Play для запуска по жесту | [README](src/lib/components/click-to-play-overlay/README.md) |
+| `ErrorDisplayComponent`       | `ngx-error-display`         | Сообщение об ошибке и кнопка повтора        | [README](src/lib/components/error-display/README.md)         |
+| `SpeedControlComponent`       | `ngx-speed-control`         | Выбор скорости воспроизведения              | [README](src/lib/components/speed-control/README.md)         |
+| `KeyboardShortcutsDirective`  | `ngxKeyboardShortcuts`      | Управление плеером с клавиатуры             | [README](src/lib/directives/keyboard-shortcuts/README.md)    |
+| `GestureDirective`            | `ngxGesture`                | Свайпы: перемотка, громкость, яркость       | [README](src/lib/directives/gesture/README.md)               |
+| `SubtitleRendererComponent`   | `ngx-subtitle-renderer`     | Рендер WebVTT-субтитров                     | [README](src/lib/components/subtitle-renderer/README.md)     |
 
 ## Требования
 
 - Angular 22+
 - `@erridyum/ngx-video-core` (peer-зависимость)
-
-Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
-подключается через `paths` в `tsconfig.base.json`.
 
 ## Установка
 
@@ -68,9 +69,9 @@ export class PlayerComponent {
 
 ## Стилизация
 
-У кирпичей есть CSS-переменные с дефолтами в `:host` и вход `customClass`,
-который вешается на хост-элемент. Это позволяет переопределять оформление
-обычными scoped-стилями компонента — без `::ng-deep`.
+У элементов есть CSS-переменные с дефолтами в `:host` и Input `customClass`,
+который вешается на хост-элемент. Оформление переопределяется обычными
+scoped-стилями компонента — без `::ng-deep`.
 
 ```scss
 ngx-click-to-play-overlay {
@@ -84,13 +85,18 @@ ngx-click-to-play-overlay {
 <ngx-click-to-play-overlay customClass="my-overlay" [state]="video.state()" (play)="video.play()" />
 ```
 
-Подробная таблица переменных — в README кирпича.
+Подробная таблица переменных — в README каждого элемента.
+
+## Локализация
+
+Подписи компонентов, ARIA-тексты и сообщения об ошибках берутся из общего словаря
+`NGX_VIDEO_I18N` пакета `core`. По умолчанию используется английский, русский
+готов в `NGX_VIDEO_I18N_RU`. Подключение, свой язык и частичные переопределения — на
+[странице локализации](../core/src/lib/i18n/README.md).
 
 ## Совместимость
 
-Селекторы, входы, выходы и CSS-переменные — публичный контракт. Пока версия
-`0.x`, API может меняться в минорных релизах; ломающие изменения — только в
-мажорной версии.
+Селекторы, Inputs, Outputs и CSS-переменные — публичный контракт.
 
 ## Лицензия
 

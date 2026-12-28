@@ -1,26 +1,28 @@
 # @erridyum/ngx-video-core
 
-Фундамент экосистемы `ngx-video`: headless-сервис и директива для работы с
-`<video>`. Пакет не содержит разметки и стилей — только состояние и управление
-медиа-элементом.
+Основа `ngx-erridyum-video`: сервис и директива для работы с `<video>` в Angular.
+Своей разметки и стилей у пакета нет — только состояние видео и управление им.
 
-## Что внутри
+## Когда использовать
 
-| Сущность                                     | Назначение                                                                                  |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `VideoService`                               | Единственный источник правды о состоянии `<video>`: сигналы, Observable, команды управления |
-| `VideoDirective` (`[ngxVideo]`)              | Связывает элемент `<video>` с сервисом: `connect()` / `disconnect()`                        |
-| `VideoState`, `VideoError`, `VideoErrorCode` | Типы состояния и ошибок                                                                     |
-| `Quality`                                    | Общий тип уровня качества для будущего пакета `sources`                                     |
-| `formatTime`                                 | Форматирование секунд в `мм:сс` / `ч:мм:сс`                                                 |
+- Следить за состоянием обычного `<video>` в Angular: воспроизведение, время, громкость, буфер и ошибки.
+- Управлять им из своего интерфейса: запускать и ставить на паузу, перематывать, менять громкость и скорость.
+
+## Что в пакете
+
+| Сущность                                     | Назначение                                                                                                         | Документация                                       |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------- |
+| `VideoService`                               | Хранит состояние видео и умеет им управлять: время, громкость, воспроизведение, ошибки. Есть сигналы и Observable. | [README](src/lib/services/video-service/README.md) |
+| `VideoDirective` (`[ngxVideo]`)              | Связывает `<video>` в разметке с сервисом. Обычно достаточно повесить директиву на элемент.                        | —                                                  |
+| `VideoState`, `VideoError`, `VideoErrorCode` | Типы состояния и ошибок.                                                                                           | —                                                  |
+| `QualityInterface`                           | Описание уровня качества для HLS/DASH-потоков; используется пакетом `sources` и выпадающим списком качества.       | —                                                  |
+| `formatTime`                                 | Превращает секунды в `мм:сс` или `ч:мм:сс`.                                                                        | —                                                  |
+| `NGX_VIDEO_I18N`, `NgxVideoI18n`             | Общий словарь пользовательских строк, его тип и провайдер `provideNgxVideoI18n`.                                   | [Локализация](#локализация)                        |
 
 ## Требования
 
 - Angular 22+
 - RxJS 7.8+
-
-Пакет пока не опубликован в npm (готовится версия `1.0.0`). Внутри монорепо
-подключается через `paths` в `tsconfig.base.json`.
 
 ## Установка
 
@@ -54,143 +56,22 @@ export class PlayerComponent {
 }
 ```
 
-Директива находит `<video>`, при инициализации вызывает `connect()` и с этого
-момента сервис слушает нативные события элемента. При уничтожении компонента —
-`disconnect()` и сброс состояния.
+Директива сама подключает сервис к `<video>` и слушает его события. Когда компонент исчезает, она отключает сервис и сбрасывает состояние.
 
-## Как это работает
-
-**Источник правды — сигналы.** Внутри сервиса состояние хранится в
-`WritableSignal`, наружу отдаётся через `asReadonly()`. Observable-зеркала
-создаются из сигналов через `toObservable()`, поэтому оба представления всегда
-согласованы: нельзя получить расхождение между `time()` и `time$`.
-
-**Никакой магии с DOM.** Сервис не создаёт элементов, не управляет вёрсткой и не
-знает про CSS. Всё, что он делает, — читает и пишет свойства `HTMLVideoElement` и
-слушает его события.
-
-**Ошибки нормализуются.** Нативные `MediaError` и отказы браузера превращаются в
-`VideoError` с машинным кодом, чтобы UI не зависел от текста сообщения.
-
-### Несколько плееров на странице
-
-По умолчанию `VideoService` — синглтон (`providedIn: 'root'`), этого достаточно
-для одного плеера. Если плееров несколько, добавьте `providers: [VideoService]` в
-компонент плеера — директива внутри его шаблона получит локальный экземпляр:
-
-```typescript
-@Component({
-  selector: 'app-player',
-  imports: [VideoDirective],
-  providers: [VideoService],
-  templateUrl: './player.html',
-})
-export class PlayerComponent {
-  readonly video = inject(VideoService);
-}
-```
-
-Без локального провайдера два `<video ngxVideo>` в одном приложении будут делить
-один экземпляр сервиса, и состояние будет «перескакивать» между элементами.
+Подробная документация сервиса — сигналы, Observable, команды, состояния, ошибки
+и SSR — в [README VideoService](src/lib/services/video-service/README.md).
 
 ## API
 
-### Жизненный цикл
-
-| Метод                                      | Описание                                                                                                   |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `connect(element: HTMLVideoElement): void` | Привязать сервис к элементу. Вызывается директивой; вручную нужен только при использовании сервиса без неё |
-| `disconnect(): void`                       | Снять слушатели и сбросить состояние. Элемент из DOM не удаляется                                          |
-
-```typescript
-export class PlayerComponent implements AfterViewInit, OnDestroy {
-  readonly video = inject(VideoService);
-  private readonly videoEl = viewChild.required<ElementRef<HTMLVideoElement>>('videoEl');
-
-  ngAfterViewInit(): void {
-    this.video.connect(this.videoEl().nativeElement);
-  }
-
-  ngOnDestroy(): void {
-    this.video.disconnect();
-  }
-}
-```
-
-### Сигналы состояния
-
-| Сигнал         | Тип                          | Описание                                                                 |
-| -------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| `time`         | `Signal<number>`             | Текущая позиция в секундах                                               |
-| `duration`     | `Signal<number>`             | Длительность в секундах (`0`, пока нет метаданных)                       |
-| `state`        | `Signal<VideoState>`         | Состояние плеера                                                         |
-| `volume`       | `Signal<number>`             | Громкость `0…1`                                                          |
-| `muted`        | `Signal<boolean>`            | Звук выключен                                                            |
-| `playbackRate` | `Signal<number>`             | Скорость воспроизведения                                                 |
-| `buffered`     | `Signal<number>`             | Конец буферизованного диапазона, содержащего текущую позицию, в секундах |
-| `fullscreen`   | `Signal<boolean>`            | Полноэкранный режим                                                      |
-| `error`        | `Signal<VideoError \| null>` | Последняя ошибка                                                         |
-
-Производные значения:
-
-| Сигнал      | Тип               | Описание                                                      |
-| ----------- | ----------------- | ------------------------------------------------------------- |
-| `progress`  | `Signal<number>`  | Прогресс `0…1` (`time / duration`, ограничен сверху единицей) |
-| `isPlaying` | `Signal<boolean>` | `state === 'playing'` (буферизация сюда не входит)            |
-| `hasError`  | `Signal<boolean>` | Есть активная ошибка                                          |
-
-### Observable-зеркала
-
-Для каждого сигнала есть RxJS-представление:
-
-`time$`, `duration$`, `state$`, `volume$`, `muted$`, `playbackRate$`,
-`buffered$`, `fullscreen$`, `error$`.
-
-```typescript
-import { toSignal } from '@angular/core/rxjs-interop';
-
-readonly time = toSignal(inject(VideoService).time$, { initialValue: 0 });
-```
-
-Для шаблонов удобнее сигналы, для операторов (`debounceTime`, `switchMap`,
-`combineLatest`) — Observable. Оба представления синхронны между собой.
-
-### Команды
-
-| Метод                           | Возвращает      | Описание                                                                         |
-| ------------------------------- | --------------- | -------------------------------------------------------------------------------- |
-| `play()`                        | `Promise<void>` | Запуск воспроизведения. Не бросает исключений: отказ браузера попадает в `error` |
-| `pause()`                       | `void`          | Пауза                                                                            |
-| `toggle()`                      | `void`          | Переключить воспроизведение                                                      |
-| `seek(time: number)`            | `void`          | Перемотка на абсолютную позицию; значение обрезается границами видео             |
-| `seekBy(delta: number)`         | `void`          | Перемотка на смещение (может быть отрицательным)                                 |
-| `setVolume(volume: number)`     | `void`          | Громкость `0…1`; значение обрезается                                             |
-| `setMuted(muted: boolean)`      | `void`          | Включить/выключить звук                                                          |
-| `toggleMute()`                  | `void`          | Переключить звук                                                                 |
-| `setPlaybackRate(rate: number)` | `void`          | Скорость воспроизведения (значения `<= 0` игнорируются)                          |
-| `requestFullscreen()`           | `Promise<void>` | Запросить полноэкранный режим для `<video>`                                      |
-| `exitFullscreen()`              | `Promise<void>` | Выйти из полноэкранного режима                                                   |
-| `toggleFullscreen()`            | `Promise<void>` | Переключить полноэкранный режим                                                  |
-
-Особенности:
-
-- `play()` игнорирует `AbortError` (воспроизведение прервали `pause`/`seek`) и
-  превращает `NotAllowedError` (автоплей заблокирован) в ошибку с кодом
-  `playback-blocked`.
-- `seek()` не падает, если элемент ещё не готов к перемотке: команда
-  игнорируется, а актуальное время придёт из событий элемента.
-- `requestFullscreen()`/`exitFullscreen()` не бросают исключений: отказ браузера
-  (например, iframe без `allowfullscreen`) просто игнорируется.
-
 ### Директива
 
-Селектор: `video[ngxVideo]`, `exportAs: 'ngxVideo'`.
+Директива вешается на `<video>` (селектор `video[ngxVideo]`, `exportAs: 'ngxVideo'`):
 
 ```html
 <video ngxVideo [src]="src"></video>
 ```
 
-Доступ к сервису через `exportAs`:
+Сервис можно достать и через саму директиву:
 
 ```html
 <video ngxVideo #player="ngxVideo" [src]="src"></video> <button (click)="player.service.toggle()">Play</button>
@@ -205,7 +86,6 @@ type VideoErrorCode = 'aborted' | 'network' | 'decode' | 'source-not-supported' 
 
 interface VideoError {
   readonly code: VideoErrorCode;
-  readonly message: string;
   readonly cause?: unknown;
 }
 
@@ -218,8 +98,8 @@ interface QualityInterface {
 }
 ```
 
-`Quality` объявлен в `core` как общий тип для пакета `sources` (HLS/DASH и выбор
-качества). Сам `VideoService` его не использует.
+`QualityInterface` — общий тип для пакета `sources` (HLS/DASH и выбор качества).
+Сам `VideoService` уровни качества не хранит.
 
 ### Утилита `formatTime`
 
@@ -237,75 +117,164 @@ formatTime(-5); // '00:00'
 formatTime(null); // '00:00'
 ```
 
-Некорректные значения (`NaN`, `Infinity`, `null`, `undefined`, отрицательные)
-превращаются в `'00:00'`, чтобы шаблон никогда не показывал мусор.
+Поддерживаются конечные неотрицательные числа; остальные значения превращаются
+в `'00:00'`, чтобы шаблон никогда не показывал мусор.
 
-## Машина состояний
+## Локализация
 
-`VideoState` меняется в ответ на нативные события элемента:
+Пользовательские строки библиотеки — подписи, ARIA-тексты и сообщения об ошибках —
+лежат в типизированном словаре `NgxVideoI18n`. Компоненты получают его через токен
+`NGX_VIDEO_I18N`, поэтому текст не зашит в их логику. Кодов языков и списка языков
+у библиотеки нет: приложение само выбирает, какой словарь передать. Демо и API
+слоя — на [странице локализации](src/lib/i18n/README.md).
 
-| Событие           | Результат                                                    |
-| ----------------- | ------------------------------------------------------------ |
-| `play`, `playing` | `playing`                                                    |
-| `pause`           | `paused` (кроме случая, когда воспроизведение уже завершено) |
-| `ended`           | `ended`                                                      |
-| `waiting`         | `buffering`                                                  |
-| `canplay`         | `paused`/`playing`, если до этого была буферизация           |
-| `seeking`         | `seeking`                                                    |
-| `seeked`          | `ended`, `paused` или `playing` — в зависимости от элемента  |
-| `loadedmetadata`  | `paused`/`playing`, плюс запись `duration` и `time`          |
-| `loadstart`       | сброс ошибки, `idle`                                         |
-| `emptied`         | `time = 0`, `duration = 0`, `buffered = 0`, `idle`           |
-| `error`           | `error` + заполненный `VideoError`                           |
+### Словарь и API
 
-Смысл значений:
+- `NGX_VIDEO_I18N_EN` — английский словарь, используется по умолчанию.
+- `NGX_VIDEO_I18N_RU` — готовый русский словарь.
+- `provideNgxVideoI18n(база, переопределения?)` — подключает базовый словарь и
+  необязательные частичные переопределения. Оба аргумента могут быть сигналами.
+- `NgxVideoI18nOverrides` — тип частичного словаря: можно переопределить только
+  нужные строки.
+- `mergeVideoI18n(база, переопределения)` — накладывает частичный словарь на
+  базовый и возвращает полный.
+- `NGX_VIDEO_I18N` — токен для чтения словаря и переключения языка в рантайме.
+- `formatVideoI18n(шаблон, значения)` — подставляет значения в шаблоны вида
+  `{title}` и `{time}`.
 
-- `idle` — элемент есть, но метаданные ещё не загружены;
-- `playing` — идёт воспроизведение;
-- `paused` — пауза;
-- `buffering` — идёт подгрузка, воспроизведение приостановлено;
-- `seeking` — выполняется перемотка;
-- `ended` — воспроизведение завершено;
-- `error` — произошла ошибка.
+Ключи сгруппированы по пакетам:
 
-## Ошибки
+- `errors` — сообщения `VideoError` по кодам `VideoErrorCode`;
+- `controls` — `bufferingIndicator.loading`, `fullscreenButton.enter`/`exit`,
+  `playButton.play`/`pause`, `timeDisplay.of`, `volumeSlider.label`;
+- `timeline` — `timeline.label`/`valueText`,
+  `chapterMarkers.groupLabel`/`markerLabel`;
+- `extras` — `clickToPlayOverlay.label`, `errorDisplay.retry`,
+  `speedControl.label`;
+- `sources` — `levelFallback`, `qualitySwitcher.auto`/`label`;
+- `capture` — `errors` по кодам `CaptureErrorCode`,
+  `clipRecorder.groupLabel`/`start`/`stop`/`startAria`/`stopAria`,
+  `screenshotButton.capture`/`capturing`.
 
-| Код                    | Источник                                                      |
-| ---------------------- | ------------------------------------------------------------- |
-| `aborted`              | `MediaError` 1: загрузка прервана                             |
-| `network`              | `MediaError` 2: ошибка сети                                   |
-| `decode`               | `MediaError` 3: не удалось декодировать поток                 |
-| `source-not-supported` | `MediaError` 4: формат не поддерживается                      |
-| `playback-blocked`     | `NotAllowedError` при `play()`: браузер заблокировал автоплей |
-| `unknown`              | всё остальное                                                 |
+`timeline.timeline.valueText`, `timeline.chapterMarkers.markerLabel` и
+`sources.levelFallback` — шаблоны с плейсхолдерами; их заполняет
+`formatVideoI18n`. Inputs компонентов вроде `ariaLabel` переопределяют подпись
+конкретного экземпляра поверх словаря.
 
-`message` — готовый текст для пользователя (по умолчанию на русском), `cause` —
-исходная ошибка (`MediaError`, `DOMException` или объект без типа). Для логики и
-локализации используйте `code`, а не `message`.
+### Текст ошибки
 
-## SSR
+`VideoError` и `CaptureError` содержат только `code` и `cause`: готового текста в
+ошибке нет. Интерфейс получает сообщение по коду из словаря:
 
-Сервис SSR-безопасен: вне браузера `connect()` не навешивает слушатели и не
-трогает DOM, состояние остаётся `idle`. Это позволяет рендерить страницы с
-плеером на сервере и не падать на отсутствии `HTMLVideoElement`.
+```ts
+readonly i18n = inject(NGX_VIDEO_I18N);
 
-## Зона ответственности
+@if (video.error(); as error) {
+  <p role="alert">{{ i18n().errors[error.code] }}</p>
+}
+```
 
-`VideoService` **не**:
+`ErrorDisplayComponent` из пакета `extras` делает это сам. Для собственного экрана
+берите текст из `errors` для `VideoError` и из `capture.errors` для `CaptureError`.
 
-- управляет DOM-структурой плеера и не создаёт кнопок;
-- рендерит субтитры и превью кадров;
-- знает о CSS, вёрстке и темах;
-- хранит список уровней качества — это задача пакета `sources`.
+### Готовый язык
 
-Компоненты интерфейса живут в `@erridyum/ngx-video-controls` и следующих пакетах
-экосистемы.
+Английский словарь используется без настройки. Русский подключается одной строкой:
+
+```ts
+import { NGX_VIDEO_I18N_RU, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [provideNgxVideoI18n(NGX_VIDEO_I18N_RU)],
+});
+```
+
+### Свой язык
+
+Полный словарь любого языка — это объект `NgxVideoI18n`; его можно передать первым
+аргументом `provideNgxVideoI18n`. Для постепенного перевода удобнее взять готовую
+базу и переопределить только переведённые ключи:
+
+```ts
+import { NGX_VIDEO_I18N_EN, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideNgxVideoI18n(NGX_VIDEO_I18N_EN, {
+      errors: {
+        network: 'Das Video konnte nicht geladen werden.',
+      },
+      controls: {
+        playButton: {
+          play: 'Abspielen',
+          pause: 'Pause',
+        },
+      },
+    }),
+  ],
+});
+```
+
+Непереведённые ключи останутся английскими. Если нужен самостоятельный полный
+словарь для повторного использования, соберите его через
+`mergeVideoI18n(NGX_VIDEO_I18N_EN, переопределения)`.
+
+### Частичные переопределения
+
+Второй аргумент `provideNgxVideoI18n` — глубокий partial: можно изменить одну строку,
+не перечисляя остальные ключи и даже остальные сообщения в той же группе.
+
+```ts
+import { NGX_VIDEO_I18N_RU, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideNgxVideoI18n(NGX_VIDEO_I18N_RU, {
+      errors: {
+        network: 'Нет соединения с сервером видео.',
+      },
+    }),
+  ],
+});
+```
+
+Так работают все ключи словаря: сообщения ошибок, подписи, ARIA-тексты и шаблоны.
+Если переопределение зависит от локали, передайте сигналы базового словаря и
+переопределений — компоненты обновятся при их изменении.
+
+### Переключение языка в рантайме
+
+Язык выбирает приложение: библиотека только получает словарь. Если локаль хранится
+в сигнале, соберите `computed` по таблице локалей и передайте его в
+`provideNgxVideoI18n`. При изменении сигнала компоненты обновятся без перезагрузки.
+
+```ts
+import { computed, signal } from '@angular/core';
+import { NGX_VIDEO_I18N_EN, NGX_VIDEO_I18N_RU, provideNgxVideoI18n, type NgxVideoI18n } from '@erridyum/ngx-video-core';
+
+// Соответствие локалей приложения и словарей библиотеки.
+const LIBRARY_I18N: Record<'en' | 'ru', NgxVideoI18n> = {
+  en: NGX_VIDEO_I18N_EN,
+  ru: NGX_VIDEO_I18N_RU,
+};
+
+// locale — сигнал текущей локали приложения.
+const locale = signal<'en' | 'ru'>('en');
+const i18n = computed(() => LIBRARY_I18N[locale()]);
+
+bootstrapApplication(AppComponent, {
+  providers: [provideNgxVideoI18n(i18n)],
+});
+```
+
+Если локаль приходит из DI-сервиса, такой же `computed` можно вернуть из фабрики
+провайдера `NGX_VIDEO_I18N` — так выбирает словарь демо сайта. Добавление языка в
+приложение сводится к его словарю и записи в таблице локалей; библиотека не
+ограничивает их количество.
 
 ## Совместимость
 
-Публичный контракт (имена сигналов, Observable, методов, полей типов) фиксируется
-по semver. Ломающие изменения — только в мажорной версии. Пока версия `0.x`,
-API может меняться в минорных релизах, но мы стараемся этого избегать.
+Имена сигналов, Observable, методов и полей типов — публичный контракт.
 
 ## Лицензия
 

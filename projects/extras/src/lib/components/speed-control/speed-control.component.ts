@@ -8,6 +8,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 
 import { formatRate, isValidRate } from './utils';
 
@@ -15,12 +16,11 @@ import { formatRate, isValidRate } from './utils';
  * Селектор скорости воспроизведения.
  *
  * Показывает текущую скорость и сообщает о выборе новой через `rateChange`.
- * Компонент presentational: не хранит состояние, не вызывает
- * `setPlaybackRate()` и не знает о `VideoService` — скорость к видео применяет
- * родитель.
+ * Состояние не хранит, `setPlaybackRate()` не вызывает и о `VideoService` не
+ * знает — скорость к видео применяет родитель.
  *
  * Если `playbackRate` нет среди `rates`, он добавляется в конец списка, чтобы
- * селект не показывал пустое значение.
+ * выпадающий список не показывал пустое значение.
  *
  * @example
  * ```html
@@ -38,6 +38,7 @@ import { formatRate, isValidRate } from './utils';
 })
 export class SpeedControlComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -50,9 +51,8 @@ export class SpeedControlComponent {
   /**
    * Доступные скорости в порядке показа.
    *
-   * Некорректные значения (не конечные или не больше нуля) отбрасываются,
-   * дубликаты схлопываются. Текущая скорость добавляется в конец, если её нет
-   * в списке.
+   * В список попадают только положительные конечные числа; дубликаты
+   * удаляются. Текущая скорость добавляется в конец, если её нет в списке.
    */
   readonly rates = input<readonly number[]>([0.5, 1, 1.5, 2]);
 
@@ -72,7 +72,7 @@ export class SpeedControlComponent {
    */
   readonly rateChange = output<number>();
 
-  /** Опции селекта: `rates` без дублей плюс текущая скорость, если её нет. */
+  /** Опции выпадающего списка: `rates` без дублей плюс текущая скорость, если её нет. */
   protected readonly options = computed<readonly number[]>(() => {
     const result: number[] = [];
 
@@ -90,7 +90,7 @@ export class SpeedControlComponent {
     return result;
   });
 
-  /** Скорость, отмеченная в селекте; при некорректном входе — первая опция. */
+  /** Скорость, отмеченная в выпадающем списке; при некорректном Input — первая опция. */
   protected readonly selectedRate = computed(() => {
     const current = this.playbackRate();
     const options = this.options();
@@ -100,6 +100,11 @@ export class SpeedControlComponent {
 
   /** Подпись скорости для шаблона. */
   protected readonly formatRate = formatRate;
+
+  /** Доступное имя выпадающего списка из словаря. */
+  protected readonly label = computed(
+    () => this.i18n().extras.speedControl.label,
+  );
 
   protected onChange(event: Event): void {
     const rate = Number((event.target as HTMLSelectElement).value);
@@ -114,7 +119,7 @@ export class SpeedControlComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, заданные пользователем вручную через `class="..."`, не
-   * затрагиваются: удаляются только те, что были добавлены этим входом.
+   * затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

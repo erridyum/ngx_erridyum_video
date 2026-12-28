@@ -1,4 +1,4 @@
-# ChapterMarkersComponent
+# ChapterMarkers
 
 Chapter markers on top of the timeline: draws markers from an array of
 "time + title", highlights the active chapter and reports the selection
@@ -6,22 +6,20 @@ outward.
 
 Selector: `ngx-chapter-markers`.
 
+## When to use
+
+- Show video chapters as marks on the timeline.
+- Jump to a chapter by clicking its marker.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - accepts chapters and duration;
 - sorts chapters and filters out invalid ones;
 - draws marker buttons at the required positions;
 - highlights the active chapter based on `currentTime`;
 - emits `chapterSelect` with the full chapter object.
-
-**Does not:**
-
-- does not call `video.seek()` and knows nothing about `VideoService`;
-- does not parse video metadata;
-- does not edit or save chapters;
-- does not render the timeline — that is a separate building block.
 
 ## Import
 
@@ -64,13 +62,13 @@ interface ChapterInterface {
 
 ## Inputs
 
-| Input         | Type                          | Default      | Description                                                        |
-| ------------- | ----------------------------- | ------------ | ------------------------------------------------------------------ |
-| `chapters`    | `readonly ChapterInterface[]` | — (required) | List of chapters; an empty array can be passed                     |
-| `duration`    | `number`                      | — (required) | Video duration in seconds: needed to convert time into percentages |
-| `currentTime` | `number`                      | `0`          | Current position: the active chapter is highlighted based on it    |
-| `customClass` | `string`                      | `''`         | Additional CSS class for the `<ngx-chapter-markers>` host element  |
-| `ariaLabel`   | `string \| null`              | `null`       | Override for the group `aria-label`; defaults to "Chapters"        |
+| Input         | Type                          | Default      | Description                                                                                            |
+| ------------- | ----------------------------- | ------------ | ------------------------------------------------------------------------------------------------------ |
+| `chapters`    | `readonly ChapterInterface[]` | — (required) | List of chapters; an empty array can be passed                                                         |
+| `duration`    | `number`                      | — (required) | Video duration in seconds: needed to convert time into percentages                                     |
+| `currentTime` | `number`                      | `0`          | Current position: the active chapter is highlighted based on it                                        |
+| `customClass` | `string`                      | `''`         | Additional CSS class for the `<ngx-chapter-markers>` host element                                      |
+| `ariaLabel`   | `string \| null`              | `null`       | Override for the group `aria-label`; defaults to the dictionary (`timeline.chapterMarkers.groupLabel`) |
 
 ## Outputs
 
@@ -90,8 +88,8 @@ onChapterSelect(chapter: ChapterInterface): void {
 
 ## Behavior
 
-- Chapters are sorted by `time`; the source array is not mutated.
-- Invalid times (`NaN`, negative, greater than `duration`) are ignored.
+- Chapters are sorted by `time`; the source array is not modified.
+- Chapters with a finite time in the `0…duration` range are included.
 - When `duration <= 0` or the list is empty, nothing is rendered.
 - The active chapter is the last one whose `time <= currentTime`.
 - A marker click does not fall through to the timeline: `stopPropagation()`.
@@ -145,8 +143,10 @@ Through `customClass` — the class is applied to the **host element**
 
 ## Accessibility
 
-- The container is `role="group"` with `aria-label="Chapters"`.
-- Each marker is a native button with an `aria-label` like
+- The container is `role="group"` with an `aria-label` from the dictionary
+  (`timeline.chapterMarkers.groupLabel`).
+- Each marker is a native button with an `aria-label` from the dictionary template
+  (`timeline.chapterMarkers.markerLabel`); with the English dictionary it is
   "Chapter: Introduction, 00:00".
 - The active chapter has `aria-current="true"`.
 - A visible `:focus-visible` outline.

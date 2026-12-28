@@ -1,12 +1,11 @@
 <app-demo-shell
-  title="BufferingIndicatorComponent"
+  title="BufferingIndicator"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-buffering-indicator"
-  description="Индикатор загрузки (спиннер). Показывается, когда переданное состояние равно buffering; момент включения буферизации определяет VideoService."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
-    Индикатор ничего не решает сам: состояние приходит через вход
+    Индикатор ничего не решает сам: состояние приходит через Input
     <code>state</code>. Под каждым примером — блок «Код примера».
   </p>
 

@@ -1,7 +1,13 @@
-import { formatTime } from '@erridyum/ngx-video-core';
+import { formatTime, formatVideoI18n } from '@erridyum/ngx-video-core';
 
 import type { ChapterInterface } from '../interfaces';
 
-/** Подпись маркера главы для скринридера: название и отформатированное время. */
-export const chapterLabel = (chapter: ChapterInterface): string =>
-  `Глава: ${chapter.title}, ${formatTime(chapter.time)}`;
+/** Подпись маркера главы для скринридера по шаблону словаря. */
+export const chapterLabel = (
+  chapter: ChapterInterface,
+  template: string,
+): string =>
+  formatVideoI18n(template, {
+    title: chapter.title,
+    time: formatTime(chapter.time),
+  });

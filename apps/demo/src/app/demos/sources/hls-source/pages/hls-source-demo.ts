@@ -7,7 +7,11 @@ import {
 } from '@angular/core';
 
 import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
@@ -17,10 +21,10 @@ import { isVideoError } from '../../../../utils/is-video-error.util';
 /**
  * Демо для HlsSourceDirective.
  *
- * Живой HLS-плеер и три блока «Код примера»: базовая разметка, уровни качества
+ * HLS-плеер и три блока «Код примера»: базовая разметка, уровни качества
  * и ошибки/autoplay/SSR. Директива только подключает поток и отдаёт уровни;
  * воспроизведением управляет `VideoService`, а выбор качества — локальный
- * сигнал демо, который уходит во вход `level`.
+ * сигнал демо, который уходит в Input `level`.
  */
 @Component({
   selector: 'app-hls-source-demo',
@@ -37,6 +41,7 @@ import { isVideoError } from '../../../../utils/is-video-error.util';
 })
 export class HlsSourceDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичный HLS-манифест с несколькими уровнями качества. */
   protected readonly src = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
@@ -67,10 +72,10 @@ export class HlsSourceDemo {
     () => this.currentLevel()?.label ?? 'auto',
   );
 
-  protected readonly responsibilities = [
-    'Селектор [ngxHlsSource]: hls.js через динамический импорт или нативный HLS.',
-    'Уровни и ошибки — только через выходы; интерфейс рисует потребитель.',
-    'Состояние ведёт VideoService: директиву не вызывают через play() и seek().',
+  protected readonly useCases = [
+    'Воспроизводить HLS-поток, например файл .m3u8.',
+    'Получить список уровней качества и ошибки.',
+    'Использовать нативный HLS там, где hls.js не нужен.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -124,9 +129,15 @@ protected onLevelSelect(event: Event): void {
 </select>`,
 
     errors: `// player.component.ts
+import { inject } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+import type { VideoError } from '@erridyum/ngx-video-core';
+
+readonly videoI18n = inject(NGX_VIDEO_I18N);
+
 protected onError(error: VideoError | Event): void {
-  // На <video> имя выхода совпадает с нативным событием error:
-  // обработчик получает и его. У VideoError есть code и message.
+  // На <video> имя Output совпадает с нативным событием error:
+  // обработчик получает и его. У VideoError есть только code и cause.
   if (!isVideoError(error)) {
     return;
   }
@@ -146,7 +157,7 @@ protected onError(error: VideoError | Event): void {
 ></video>
 
 @if (error(); as error) {
-  <p role="alert">{{ error.message }} ({{ error.code }})</p>
+  <p role="alert">{{ videoI18n().errors[error.code] }} ({{ error.code }})</p>
 }
 
 // SSR: hls.js импортируется динамически только в браузере.
@@ -168,9 +179,9 @@ protected onError(error: VideoError | Event): void {
   }
 
   protected onError(error: VideoError | Event): void {
-    // На `<video>` имя выхода `error` совпадает с нативным событием:
+    // На `<video>` имя Output `error` совпадает с нативным событием:
     // Angular позовёт обработчик и для него. Нативные ошибки медиа ведёт
-    // VideoService, а директорный `VideoError` приходит с `code` и `message`.
+    // VideoService, а директорный `VideoError` приходит с `code` и `cause`.
     if (!isVideoError(error)) {
       return;
     }

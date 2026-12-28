@@ -1,13 +1,12 @@
 <app-demo-shell
-  title="TimelineComponent"
+  title="Timeline"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-timeline"
-  description="Базовая полоса перемотки: текущая позиция, буфер и перетаскивание. Отдаёт seek на отпускании, а scrubStart/scrubEnd — границы жеста."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
-    Таймлайн — controlled-компонент: он рисует переданные значения и сообщает
-    наружу о действиях. Под каждым примером — блок «Код примера».
+    Таймлайн рисует переданные значения и сообщает наружу о действиях. Под
+    каждым примером — блок «Код примера».
   </p>
 
   <div class="examples">

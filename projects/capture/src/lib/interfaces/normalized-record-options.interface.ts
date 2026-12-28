@@ -1,4 +1,4 @@
-/** Настройки записи после проверки и зажима значений. Внутренний тип. */
+/** Настройки записи после проверки и ограничения значений. Внутренний тип. */
 export interface NormalizedRecordOptions {
   readonly mimeType?: string;
   readonly videoBitsPerSecond: number;

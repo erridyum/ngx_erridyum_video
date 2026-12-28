@@ -1,7 +1,7 @@
 {
   "name": "@erridyum/ngx-video-core",
   "version": "1.0.0",
-  "description": "Headless Angular video service and directive: playback state, controls and time formatting for ngx-video.",
+  "description": "Headless Angular video service and directive: playback state, controls and time formatting for ngx-erridyum-video.",
   "keywords": [
     "angular",
     "video",

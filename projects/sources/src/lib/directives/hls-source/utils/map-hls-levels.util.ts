@@ -1,4 +1,7 @@
-import type { QualityInterface } from '@erridyum/ngx-video-core';
+import {
+  formatVideoI18n,
+  type QualityInterface,
+} from '@erridyum/ngx-video-core';
 
 import type { HlsLevelLike } from '../interfaces';
 
@@ -6,16 +9,17 @@ import type { HlsLevelLike } from '../interfaces';
  * Переводит уровни hls.js в публичные `QualityInterface`.
  *
  * - `label` — высота кадра (`720p`), иначе `name` из манифеста, иначе
- *   `Уровень N`;
+ *   шаблон `fallbackLabel` из словаря;
  * - `id` — `name` из манифеста, иначе `<height>p`, иначе `level-<index>`.
  *   Если такой `id` уже занят, к нему добавляется `-<index>`: идентификатор
- *   остаётся уникальным для `<select>` и входа `level`.
+ *   остаётся уникальным для `<select>` и Input `level`.
  *
- * Уровня «auto» в списке нет: автоматический выбор — это `null` во входе
- * `level` и в выходе `levelChange`.
+ * Уровня «auto» в списке нет: автоматический выбор — это `null` в Input
+ * `level` и в Output `levelChange`.
  */
 export function mapHlsLevels(
   levels: readonly HlsLevelLike[],
+  fallbackLabel: string,
 ): readonly QualityInterface[] {
   const usedIds = new Set<string>();
 
@@ -31,7 +35,7 @@ export function mapHlsLevels(
 
     return {
       id,
-      label: toLabel(height, name, index),
+      label: toLabel(height, name, index, fallbackLabel),
       width: width ?? undefined,
       height: height ?? undefined,
       bitrate: bitrate ?? undefined,
@@ -52,10 +56,17 @@ function toFallbackId(height: number | null, index: number): string {
 }
 
 /** Подпись уровня для интерфейса. */
-function toLabel(height: number | null, name: string, index: number): string {
+function toLabel(
+  height: number | null,
+  name: string,
+  index: number,
+  fallbackLabel: string,
+): string {
   if (height !== null) {
     return `${height}p`;
   }
 
-  return name.length > 0 ? name : `Уровень ${index + 1}`;
+  return name.length > 0
+    ? name
+    : formatVideoI18n(fallbackLabel, { index: index + 1 });
 }

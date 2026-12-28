@@ -7,7 +7,11 @@ import {
 } from '@angular/core';
 
 import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { DashSourceDirective } from '@erridyum/ngx-video-sources';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
@@ -17,10 +21,10 @@ import { isVideoError } from '../../../../utils/is-video-error.util';
 /**
  * Демо для DashSourceDirective.
  *
- * Живой DASH-плеер и три блока «Код примера»: базовая разметка, уровни качества
+ * DASH-плеер и три блока «Код примера»: базовая разметка, уровни качества
  * и ошибки/autoplay/SSR. Директива только подключает поток и отдаёт уровни;
  * воспроизведением управляет `VideoService`, а выбор качества — локальный
- * сигнал демо, который уходит во вход `level`.
+ * сигнал демо, который уходит в Input `level`.
  */
 @Component({
   selector: 'app-dash-source-demo',
@@ -37,6 +41,7 @@ import { isVideoError } from '../../../../utils/is-video-error.util';
 })
 export class DashSourceDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичный DASH-манифест с несколькими уровнями качества (180–1080p). */
   protected readonly src =
@@ -68,10 +73,9 @@ export class DashSourceDemo {
     () => this.currentLevel()?.label ?? 'auto',
   );
 
-  protected readonly responsibilities = [
-    'Селектор [ngxDashSource]: DASH-манифест через dash.js, только MSE.',
-    'Уровни и ошибки — только через выходы; интерфейс рисует потребитель.',
-    'Состояние ведёт VideoService: директиву не вызывают через play() и seek().',
+  protected readonly useCases = [
+    'Воспроизводить DASH-поток, например файл .mpd.',
+    'Получить список уровней качества и ошибки.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -125,9 +129,15 @@ protected onLevelSelect(event: Event): void {
 </select>`,
 
     errors: `// player.component.ts
+import { inject } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+import type { VideoError } from '@erridyum/ngx-video-core';
+
+readonly videoI18n = inject(NGX_VIDEO_I18N);
+
 protected onError(error: VideoError | Event): void {
-  // На <video> имя выхода совпадает с нативным событием error:
-  // обработчик получает и его. У VideoError есть code и message.
+  // На <video> имя Output совпадает с нативным событием error:
+  // обработчик получает и его. У VideoError есть только code и cause.
   if (!isVideoError(error)) {
     return;
   }
@@ -147,7 +157,7 @@ protected onError(error: VideoError | Event): void {
 ></video>
 
 @if (error(); as error) {
-  <p role="alert">{{ error.message }} ({{ error.code }})</p>
+  <p role="alert">{{ videoI18n().errors[error.code] }} ({{ error.code }})</p>
 }
 
 // SSR: dashjs импортируется динамически только в браузере.
@@ -170,9 +180,9 @@ protected onError(error: VideoError | Event): void {
   }
 
   protected onError(error: VideoError | Event): void {
-    // На `<video>` имя выхода `error` совпадает с нативным событием:
+    // На `<video>` имя Output `error` совпадает с нативным событием:
     // Angular позовёт обработчик и для него. Нативные ошибки медиа ведёт
-    // VideoService, а директорный `VideoError` приходит с `code` и `message`.
+    // VideoService, а директорный `VideoError` приходит с `code` и `cause`.
     if (!isVideoError(error)) {
       return;
     }

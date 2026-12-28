@@ -1,24 +1,21 @@
-# PlayButtonComponent
+# PlayButton
 
 Кнопка Play/Pause для плеера. Показывает иконку по переданному состоянию и
 сообщает наружу о клике.
 
 Селектор: `ngx-play-button`.
 
+## Когда использовать
+
+- Добавить основную кнопку «играть/пауза».
+
 ## Назначение и границы ответственности
 
-**Делает:**
+**Что умеет:**
 
-- выбирает иконку, подпись и `aria-pressed` по входу `state`;
-- обрабатывает клик и эмитит выход `toggle`;
+- выбирает иконку, подпись и `aria-pressed` по Input `state`;
+- обрабатывает клик и эмитит Output `toggle`;
 - поддерживает `customClass` и собственную иконку через `iconTemplate`.
-
-**Не делает:**
-
-- не вызывает методы `<video>` и не знает о `VideoService`;
-- не хранит состояние плеера;
-- не решает, запускать воспроизведение или ставить паузу, — это задача
-  родителя, который подписывается на `toggle`.
 
 ## Импорт
 
@@ -53,18 +50,18 @@ export class PlayerComponent {
 }
 ```
 
-## Входы
+## Inputs
 
-| Вход           | Тип                                          | По умолчанию | Описание                                                             |
-| -------------- | -------------------------------------------- | ------------ | -------------------------------------------------------------------- |
-| `state`        | `VideoState`                                 | — (required) | Текущее состояние плеера; по нему выбирается иконка и подпись        |
-| `customClass`  | `string`                                     | `''`         | Дополнительный CSS-класс для хост-элемента `<ngx-play-button>`       |
-| `ariaLabel`    | `string \| null`                             | `null`       | Переопределение `aria-label`; по умолчанию «Воспроизвести» / «Пауза» |
-| `iconTemplate` | `TemplateRef<PlayButtonIconContext> \| null` | `null`       | Пользовательская иконка вместо стандартной                           |
+| Input          | Тип                                          | По умолчанию | Описание                                                                                     |
+| -------------- | -------------------------------------------- | ------------ | -------------------------------------------------------------------------------------------- |
+| `state`        | `VideoState`                                 | — (required) | Текущее состояние плеера; по нему выбирается иконка и подпись                                |
+| `customClass`  | `string`                                     | `''`         | Дополнительный CSS-класс для хост-элемента `<ngx-play-button>`                               |
+| `ariaLabel`    | `string \| null`                             | `null`       | Переопределение `aria-label`; по умолчанию из словаря (`controls.playButton.play` / `pause`) |
+| `iconTemplate` | `TemplateRef<PlayButtonIconContext> \| null` | `null`       | Пользовательская иконка вместо стандартной                                                   |
 
-## Выходы
+## Outputs
 
-| Выход    | Тип    | Описание                                                                                                           |
+| Output   | Тип    | Описание                                                                                                           |
 | -------- | ------ | ------------------------------------------------------------------------------------------------------------------ |
 | `toggle` | `void` | Клик по кнопке. Может совпадать с именем нативного DOM-события `toggle` — это безопасно, так как элемент кастомный |
 
@@ -73,15 +70,15 @@ export class PlayerComponent {
 `playing = state === 'playing' || state === 'buffering'` — во время буферизации
 кнопка показывает паузу, потому что воспроизведение уже запущено.
 
-| `state`     | Иконка  | `aria-pressed` | `aria-label` по умолчанию |
-| ----------- | ------- | -------------- | ------------------------- |
-| `idle`      | ▶ play  | `false`        | Воспроизвести             |
-| `playing`   | ⏸ pause | `true`         | Пауза                     |
-| `buffering` | ⏸ pause | `true`         | Пауза                     |
-| `paused`    | ▶ play  | `false`        | Воспроизвести             |
-| `seeking`   | ▶ play  | `false`        | Воспроизвести             |
-| `ended`     | ▶ play  | `false`        | Воспроизвести             |
-| `error`     | ▶ play  | `false`        | Воспроизвести             |
+| `state`     | Иконка  | `aria-pressed` | `aria-label` из словаря     |
+| ----------- | ------- | -------------- | --------------------------- |
+| `idle`      | ▶ play  | `false`        | `controls.playButton.play`  |
+| `playing`   | ⏸ pause | `true`         | `controls.playButton.pause` |
+| `buffering` | ⏸ pause | `true`         | `controls.playButton.pause` |
+| `paused`    | ▶ play  | `false`        | `controls.playButton.play`  |
+| `seeking`   | ▶ play  | `false`        | `controls.playButton.play`  |
+| `ended`     | ▶ play  | `false`        | `controls.playButton.play`  |
+| `error`     | ▶ play  | `false`        | `controls.playButton.play`  |
 
 ## CSS-переменные
 
@@ -159,8 +156,8 @@ interface PlayButtonIconContext {
 
 - Рендерится нативный `<button type="button">` — Enter/Space, фокус и семантика
   кнопки работают без дополнительного кода.
-- `aria-label` вычисляется из состояния (`Воспроизвести`/`Пауза`) и
-  переопределяется входом `ariaLabel`.
+- `aria-label` вычисляется из состояния по словарю (`controls.playButton.play` /
+  `pause`) и переопределяется Input `ariaLabel`.
 - `aria-pressed` отражает, идёт ли воспроизведение.
 - SVG-иконки помечены `aria-hidden="true"` и `focusable="false"`, чтобы не
   попадать в дерево доступности.

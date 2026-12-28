@@ -1,28 +1,24 @@
-# ErrorDisplayComponent
+# ErrorDisplay
 
-A card with a player error message and a “Retry” button. It shows user-friendly
-text instead of technical details, but fixes nothing: the parent decides whether
-to retry.
+A card with a player error message and a retry button. It shows dictionary text
+instead of technical details, but fixes nothing: the parent decides whether to
+retry.
 
 Selector: `ngx-error-display`.
 
+## When to use
+
+- Show a message when the video fails to load or play.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - renders the card only when `error` is non-empty;
-- shows `error.message`, substituting a neutral fallback for empty text;
-- displays the “Retry” button and reports a click through the `retry` output;
+- shows the error text from the dictionary by `error.code`;
+- displays a button with a dictionary label and reports a click through the `retry`
+  output;
 - supports `customClass` and the `--ngx-error-*` CSS variables.
-
-**Does not:**
-
-- call `play()`, `seek()`, or other media element methods;
-- know about `VideoService` or store player state;
-- reload the source or fix the error;
-- show `cause` or other technical details;
-- control the container's layout — the parent must set `position: relative` on
-  it.
 
 ## Import
 
@@ -83,9 +79,9 @@ signal or the application's own signal — the component only cares about the
 
 ## Outputs
 
-| Output  | Type   | Description                                                |
-| ------- | ------ | ---------------------------------------------------------- |
-| `retry` | `void` | Click on the “Retry” button. The parent performs the retry |
+| Output  | Type   | Description                                              |
+| ------- | ------ | -------------------------------------------------------- |
+| `retry` | `void` | Click on the retry button. The parent performs the retry |
 
 ## Behavior
 
@@ -94,14 +90,22 @@ signal or the application's own signal — the component only cares about the
   `<ngx-error-display>` host element stays in the markup — it is created by the
   parent — but the empty host does not block clicks on the video: `:host` has
   `pointer-events: none`, and the card has `auto`.
-- The text comes from `error.message`. If the string is empty or consists of
-  whitespace, the fallback “Could not play the video” is shown.
-- The `cause` field and technical details are not shown: the message is already
-  normalized in core.
-- The button has `type="button"` and the text “Retry”. A click only emits
-  `retry`.
-- The component does not use `error.code` — it is a machine contract for the
-  consumer's logic.
+- The text comes from the `NGX_VIDEO_I18N` dictionary by `error.code`. If the code
+  is missing from the dictionary, `errors.unknown` is shown.
+- The `cause` field and technical details are not shown.
+- The button has `type="button"` and a label from the dictionary
+  (`extras.errorDisplay.retry`). A click only emits `retry`.
+
+## Localization
+
+The error text and button label come from the shared `NGX_VIDEO_I18N` dictionary:
+`errors[error.code]` and `extras.errorDisplay.retry`. English is used by default;
+the ready Russian dictionary is `NGX_VIDEO_I18N_RU`. For setup and custom languages,
+see the [package README](../../../../README.md#localization).
+
+`VideoError` carries no text: it contains only `code` and `cause`. The component maps
+the code to a dictionary string itself. If the code is missing from the dictionary,
+`errors.unknown` is used.
 
 ## CSS variables
 
@@ -156,18 +160,6 @@ Via `customClass` — the class is applied to the **host element**
 `customClass` does not affect classes set on the element manually:
 `<ngx-error-display class="layout-wide" customClass="my-error">` keeps both
 classes. The card itself and its internal classes remain private.
-
-## i18n
-
-There is no separate i18n layer — this is a deliberate Sprint 4 decision:
-
-- `VideoError.message` already contains ready-made Russian text from core;
-- the consumer can pass its own `VideoError` with a localized `message`; `code`
-  stays a machine contract;
-- the retry button text is still hardcoded Russian, without a separate token.
-
-The component does not translate the message or replace it based on `code`: it
-shows exactly what arrives in the `error` input.
 
 ## Accessibility
 

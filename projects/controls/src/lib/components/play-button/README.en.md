@@ -1,24 +1,21 @@
-# PlayButtonComponent
+# PlayButton
 
 Play/Pause button for the player. It shows an icon for the given state and
 reports clicks to the outside.
 
 Selector: `ngx-play-button`.
 
+## When to use
+
+- Add the main play/pause button.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - picks the icon, label, and `aria-pressed` from the `state` input;
 - handles clicks and emits the `toggle` output;
 - supports `customClass` and a custom icon via `iconTemplate`.
-
-**Does not:**
-
-- does not call `<video>` methods and knows nothing about `VideoService`;
-- does not store player state;
-- does not decide whether to start playback or pause — that is the parent's job,
-  which subscribes to `toggle`.
 
 ## Import
 
@@ -55,12 +52,12 @@ export class PlayerComponent {
 
 ## Inputs
 
-| Input          | Type                                         | Default      | Description                                                 |
-| -------------- | -------------------------------------------- | ------------ | ----------------------------------------------------------- |
-| `state`        | `VideoState`                                 | — (required) | Current player state; the icon and label are chosen from it |
-| `customClass`  | `string`                                     | `''`         | Extra CSS class for the `<ngx-play-button>` host element    |
-| `ariaLabel`    | `string \| null`                             | `null`       | Overrides `aria-label`; defaults to “Play” / “Pause”        |
-| `iconTemplate` | `TemplateRef<PlayButtonIconContext> \| null` | `null`       | Custom icon instead of the default one                      |
+| Input          | Type                                         | Default      | Description                                                                               |
+| -------------- | -------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| `state`        | `VideoState`                                 | — (required) | Current player state; the icon and label are chosen from it                               |
+| `customClass`  | `string`                                     | `''`         | Extra CSS class for the `<ngx-play-button>` host element                                  |
+| `ariaLabel`    | `string \| null`                             | `null`       | Overrides `aria-label`; defaults to the dictionary (`controls.playButton.play` / `pause`) |
+| `iconTemplate` | `TemplateRef<PlayButtonIconContext> \| null` | `null`       | Custom icon instead of the default one                                                    |
 
 ## Outputs
 
@@ -73,15 +70,15 @@ export class PlayerComponent {
 `playing = state === 'playing' || state === 'buffering'` — during buffering the
 button shows pause, because playback has already started.
 
-| `state`     | Icon    | `aria-pressed` | Default `aria-label` |
-| ----------- | ------- | -------------- | -------------------- |
-| `idle`      | ▶ play  | `false`        | Play                 |
-| `playing`   | ⏸ pause | `true`         | Pause                |
-| `buffering` | ⏸ pause | `true`         | Pause                |
-| `paused`    | ▶ play  | `false`        | Play                 |
-| `seeking`   | ▶ play  | `false`        | Play                 |
-| `ended`     | ▶ play  | `false`        | Play                 |
-| `error`     | ▶ play  | `false`        | Play                 |
+| `state`     | Icon    | `aria-pressed` | `aria-label` from the dictionary |
+| ----------- | ------- | -------------- | -------------------------------- |
+| `idle`      | ▶ play  | `false`        | `controls.playButton.play`       |
+| `playing`   | ⏸ pause | `true`         | `controls.playButton.pause`      |
+| `buffering` | ⏸ pause | `true`         | `controls.playButton.pause`      |
+| `paused`    | ▶ play  | `false`        | `controls.playButton.play`       |
+| `seeking`   | ▶ play  | `false`        | `controls.playButton.play`       |
+| `ended`     | ▶ play  | `false`        | `controls.playButton.play`       |
+| `error`     | ▶ play  | `false`        | `controls.playButton.play`       |
 
 ## CSS variables
 
@@ -159,8 +156,8 @@ icon; container size and colors are still set by CSS variables.
 
 - A native `<button type="button">` is rendered — Enter/Space, focus, and button
   semantics work without extra code.
-- `aria-label` is computed from the state (`Play`/`Pause`) and overridden by the
-  `ariaLabel` input.
+- `aria-label` is computed from the state through the dictionary
+  (`controls.playButton.play` / `pause`) and overridden by the `ariaLabel` input.
 - `aria-pressed` reflects whether playback is in progress.
 - SVG icons are marked `aria-hidden="true"` and `focusable="false"` so they do
   not enter the accessibility tree.

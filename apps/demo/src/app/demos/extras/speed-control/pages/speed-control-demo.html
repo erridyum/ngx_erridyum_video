@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="SpeedControlComponent"
+  title="SpeedControl"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-speed-control"
-  description="Селектор скорости: показывает текущее значение и сообщает о выборе нового. Скорость к видео применяет родитель через VideoService."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-hint">
     Скорость меняется через <code>VideoService</code>: компонент только эмитит
@@ -67,19 +66,18 @@
   </div>
 
   <p class="demo-note">
-    Компонент не хранит выбранное значение: после эмита селект остаётся под
-    управлением <code>video.playbackRate()</code>. Если текущей скорости нет в
-    <code>rates</code>, она добавляется в конец списка — селект не показывает
-    пустое значение.
+    Компонент не хранит выбранное значение: после эмита выпадающий список
+    остаётся под управлением <code>video.playbackRate()</code>. Если текущей
+    скорости нет в <code>rates</code>, она добавляется в конец списка —
+    выпадающий список не показывает пустое значение.
   </p>
 
   <div class="examples">
     <section class="example">
       <h3 class="example__title">Базовая разметка</h3>
       <p class="example__text">
-        Селектор принимает текущую скорость и список доступных. Компонент
-        presentational: он не знает о <code>VideoService</code> и не применяет
-        скорость сам.
+        Селектор принимает текущую скорость и список доступных. Компонент ничего
+        не знает о <code>VideoService</code> и не применяет скорость сам.
       </p>
       <app-code-snippet [code]="code.basic" />
     </section>

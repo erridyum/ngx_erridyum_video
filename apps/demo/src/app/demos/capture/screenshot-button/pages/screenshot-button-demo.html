@@ -1,10 +1,8 @@
 <app-demo-shell
-  title="ScreenshotButtonComponent"
+  title="ScreenshotButton"
   pkg="@erridyum/ngx-video-capture"
   selector="ngx-screenshot-button"
-  [pro]="true"
-  description="Кнопка скриншота: вызывает CaptureService.captureFrame() для уже играющего видео, отдаёт Blob через capture и по умолчанию скачивает файл. Захват остаётся в сервисе, плеером кнопка не управляет."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="demo-note">
     Захват выполняет <code>CaptureService</code>: кнопка передаёт ему нативный
@@ -111,7 +109,7 @@
 
   @if (error(); as error) {
   <p class="demo-error" role="alert">
-    <strong>{{ error.message }}</strong>
+    <strong>{{ videoI18n().capture.errors[error.code] }}</strong>
     <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
   </p>
   }
@@ -172,7 +170,7 @@
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что делает кнопка</h3>
+    <h3 class="brick__title">Что умеет кнопка</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
@@ -184,7 +182,7 @@
         </thead>
         <tbody>
           <tr>
-            <td>Входы</td>
+            <td>Inputs</td>
             <td>
               <code>video</code>, <code>type</code>, <code>quality</code>,
               <code>maxWidth</code>, <code>maxHeight</code>,
@@ -201,7 +199,7 @@
             </td>
           </tr>
           <tr>
-            <td>Выход <code>capture</code></td>
+            <td>Output <code>capture</code></td>
             <td>
               Готовый <code>Blob</code>; скачивание при
               <code>download = true</code> уже запущено
@@ -225,9 +223,10 @@
           <tr>
             <td>Ошибки</td>
             <td>
-              Выход <code>captureError</code> с <code>CaptureError</code>; чужое
-              исключение → <code>canvas-failed</code> с <code>cause</code>;
-              кнопка снова активна, исключение не пробрасывается
+              Output <code>captureError</code> с <code>CaptureError</code>;
+              чужое исключение → <code>canvas-failed</code> с
+              <code>cause</code>; кнопка снова активна, исключение не
+              пробрасывается
             </td>
           </tr>
           <tr>

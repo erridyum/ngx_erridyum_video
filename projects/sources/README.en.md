@@ -1,35 +1,35 @@
 # @erridyum/ngx-video-sources
 
-Streaming video sources for the `ngx-video` player: an HLS manifest in `<video>`
+Streaming video sources for the `ngx-erridyum-video` player: an HLS manifest in `<video>`
 through `hls.js` or native HLS, and a DASH manifest through `dash.js`. The
 directives do not manage the interface and do not replace `VideoService`: they
 deliver the stream and report quality levels and errors, while the player state
 stays with the service.
 
-## Building blocks
+## When to use
 
-Detailed documentation for each finished building block lives next to its
-sources. On the site it opens in the `/docs` section.
+- Connect an HLS or DASH stream.
+- Get quality levels and errors and let users choose the quality.
 
-| Building block             | Selector               | Status   | What it solves                          | Documentation                                           |
-| -------------------------- | ---------------------- | -------- | --------------------------------------- | ------------------------------------------------------- |
-| `HlsSourceDirective`       | `ngxHlsSource`         | ✅ ready | HLS stream through hls.js or native HLS | [README](src/lib/directives/hls-source/README.md)       |
-| `DashSourceDirective`      | `ngxDashSource`        | ✅ ready | DASH stream through dash.js (MSE only)  | [README](src/lib/directives/dash-source/README.md)      |
-| `QualitySwitcherComponent` | `ngx-quality-switcher` | ✅ ready | Video quality selection                 | [README](src/lib/components/quality-switcher/README.md) |
+## What's inside
 
-The `sources` package is complete: the directives deliver the stream and report
-levels, the component selects the quality, and applying the choice stays with the
-parent.
+Each item has its own README; on the site it opens in the `/docs` section.
+
+| Item                       | Selector               | What it can do                          | Documentation                                           |
+| -------------------------- | ---------------------- | --------------------------------------- | ------------------------------------------------------- |
+| `HlsSourceDirective`       | `ngxHlsSource`         | HLS stream through hls.js or native HLS | [README](src/lib/directives/hls-source/README.md)       |
+| `DashSourceDirective`      | `ngxDashSource`        | DASH stream through dash.js (MSE only)  | [README](src/lib/directives/dash-source/README.md)      |
+| `QualitySwitcherComponent` | `ngx-quality-switcher` | Video quality selection                 | [README](src/lib/components/quality-switcher/README.md) |
 
 ## Requirements
 
 - Angular 22+
 - `@erridyum/ngx-video-core` (peer dependency)
-- `hls.js` 1.x (peer dependency; needed only for `HlsSourceDirective`)
-- `dashjs` 5.x (peer dependency; needed only for `DashSourceDirective`)
+- `hls.js` (peer dependency; needed only for `HlsSourceDirective`)
+- `dashjs` (peer dependency; needed only for `DashSourceDirective`)
 
-The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
-monorepo it is wired up through `paths` in `tsconfig.base.json`.
+The compatible ranges of `hls.js` and `dashjs` are declared in the package's
+`peerDependencies`.
 
 ## Installation
 
@@ -56,7 +56,7 @@ export class PlayerComponent {
   readonly level = signal<string | null>(null);
 
   protected onLevelsChange(levels: readonly QualityInterface[]): void {
-    // Render the quality select: value is level.id, "Auto" is an empty value.
+    // Render the quality select: value is level.id; automatic selection uses an empty value.
   }
 
   protected onError(error: VideoError | Event): void {
@@ -65,7 +65,7 @@ export class PlayerComponent {
       return;
     }
 
-    // error.code is the machine contract, error.message is ready-made text.
+    // error.code is the machine contract; UI text comes from the NGX_VIDEO_I18N dictionary.
   }
 }
 ```
@@ -85,10 +85,10 @@ and errors work the same way as with HLS:
 
 ## Quality selection
 
-`QualitySwitcherComponent` is a presentational select on a native `<select>`: it
-shows "Auto" and the levels from `levels`, and on selection it emits the level
-`id` or `null` for Auto. It does not parse manifests, does not keep state and
-does not apply the quality.
+`QualitySwitcherComponent` is built on a native `<select>`: it shows an
+automatic-selection option with a dictionary label and the levels from `levels`, and
+on selection it emits the level `id` or `null` for automatic selection. It does not
+parse manifests, keeps no state and does not apply quality.
 
 ```html
 <video ngxVideo [ngxHlsSource]="src" [level]="level()" (levelsChange)="onLevelsChange($event)" (levelChange)="onLevelChange($event)" playsinline></video>
@@ -117,14 +117,20 @@ protected onLevelChange(level: QualityInterface | null): void {
 ```
 
 Full documentation is in the
-[building block README](src/lib/components/quality-switcher/README.md).
+[component README](src/lib/components/quality-switcher/README.md).
+
+## Localization
+
+Quality-switcher labels, fallback level names, and `VideoError` messages come from
+the shared `NGX_VIDEO_I18N` dictionary in the `core` package. English is used by
+default; a ready Russian dictionary is available as `NGX_VIDEO_I18N_RU`. For setup,
+custom languages, and partial overrides, see the
+[localization page](../core/src/lib/i18n/README.md).
 
 ## Compatibility
 
 Selectors, inputs, outputs and the `QualityInterface` format are the public
-contract. While the version is `0.x`, the API may change in minor releases;
-breaking changes only in a major version. The package does not change the public
-API of `core`.
+contract. The package does not change the public API of `core`.
 
 ## License
 

@@ -1,4 +1,4 @@
-# GestureDirective
+# Gesture
 
 Player swipes: left and right seek, up and down adjust volume or brightness.
 The directive maps a gesture to a single output and contains no playback
@@ -6,9 +6,13 @@ logic — the parent applies the deltas, usually through `VideoService`.
 
 Selector: `[ngxGesture]`.
 
+## When to use
+
+- Add swipe gestures on touch screens: left/right seeks, up/down changes volume or brightness.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - listens for Pointer Events on the host element: `pointerdown`, `pointermove`,
   `pointerup`, `pointercancel`, `lostpointercapture`;
@@ -19,18 +23,6 @@ Selector: `[ngxGesture]`.
   `brightnessChange`;
 - clamps the offset to the step and rounds it to hundredths;
 - ignores gestures on interactive elements and when `enabled` is off.
-
-**Does not:**
-
-- store player state or remember position, volume or brightness;
-- call `play()`, `pause()`, `seek()`, `setVolume()`, `setPlaybackRate()` and
-  other media element methods;
-- know about `VideoService`;
-- render DOM, or contain styles or CSS variables;
-- manage focus, add `tabindex`, `role` or ARIA attributes;
-- set `touch-action`: the consumer does that;
-- emit outputs during `pointermove` or support a live mode (continuous seek or
-  volume).
 
 ## Import
 
@@ -98,9 +90,9 @@ range itself, so the handler only needs to add the current value and the delta.
 | `brightnessStep` | `number`  | `0.5`   | Brightness per full height of the left half of the host  |
 | `threshold`      | `number`  | `12`    | Minimum swipe length in pixels before the axis is locked |
 
-Invalid `seekStep`, `volumeStep` and `brightnessStep` values (non-finite or
-`<= 0`) are replaced with the defaults. A negative or non-numeric `threshold` is
-replaced with zero.
+`seekStep`, `volumeStep` and `brightnessStep` accept positive finite numbers;
+other values fall back to the defaults. `threshold` accepts a non-negative
+number; other values fall back to `0`.
 
 ## Outputs
 
@@ -133,10 +125,11 @@ yields half the step.
   gesture is already being tracked. Otherwise the directive stores `pointerId`,
   the start coordinates, the host size and the start side, then calls
   `setPointerCapture()`.
-- **Threshold and axis.** Until the Euclidean length of the offset exceeds
-  `threshold`, the axis is not locked. Then the axis with the larger absolute
-  offset is chosen; on a tie, the horizontal one. `preventDefault()` is called
-  at the moment of locking.
+- **Threshold and axis.** Until the distance from the touch point to the finger
+  exceeds `threshold`, the gesture is not recognized. Then the direction is chosen:
+  horizontal if the horizontal offset is greater than or equal to the vertical one,
+  otherwise vertical. The direction stays fixed until the gesture ends. At that
+  moment `preventDefault()` is called so the browser does not scroll the page.
 - **`pointermove`.** After locking, the last offset is stored. A foreign
   `pointerId` is ignored. If `enabled` is turned off mid-gesture, the state is
   reset without an output.
@@ -150,7 +143,7 @@ yields half the step.
   the call fails, the gesture continues without capture: `pointermove` and
   `pointerup` still reach the host while the pointer is over it.
 - **One gesture, one output.** No outputs are emitted during `pointermove`.
-  Live mode (continuous seek or volume) is not part of this building block.
+  Live mode (continuous seek or volume) is not part of this directive.
 - **No state is stored.** The directive does not read the current time, volume
   or brightness: it only reports the offset, and the parent decides how to
   apply it and how to handle boundaries.
@@ -159,7 +152,7 @@ yields half the step.
 - **Interactive targets.** A gesture started on a button, link, input or
   `contenteditable` is not intercepted: native controls keep working as usual.
 
-## `touch-action` and styling
+## Styling
 
 The directive does not render DOM and does not own styles: it has no CSS
 variables, `customClass` or `ng-template`. For touch, the consumer must set

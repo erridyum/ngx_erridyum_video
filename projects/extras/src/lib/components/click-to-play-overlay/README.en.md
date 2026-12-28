@@ -1,4 +1,4 @@
-# ClickToPlayOverlayComponent
+# ClickToPlayOverlay
 
 A transparent layer over the video with a large Play button. It covers the
 typical "click to play" scenario: the browser allows playback after a user
@@ -6,23 +6,20 @@ gesture, and the component reports the click outward.
 
 Selector: `ngx-click-to-play-overlay`.
 
+## When to use
+
+- Start playback from an explicit user click.
+- Work around autoplay restrictions on mobile devices.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - shows the overlay only in the `idle` and `paused` states;
 - covers the entire area of the parent container and receives the click;
 - draws a round button with a Play icon;
 - supports `customClass` and a custom icon via `iconTemplate`;
 - reports the click through the `play` output.
-
-**Does not:**
-
-- does not call `play()`, `pause()`, or other media element methods;
-- does not know about `VideoService` and does not store player state;
-- does not decide whether to start playback or pause it;
-- does not control the container layout — the parent must set
-  `position: relative` on it.
 
 ## Import
 
@@ -70,12 +67,12 @@ from the DOM.
 
 ## Inputs
 
-| Input          | Type                                                 | Default      | Description                                         |
-| -------------- | ---------------------------------------------------- | ------------ | --------------------------------------------------- |
-| `state`        | `VideoState`                                         | — (required) | Current player state; visibility is derived from it |
-| `customClass`  | `string`                                             | `''`         | Extra CSS class for the host element                |
-| `ariaLabel`    | `string \| null`                                     | `null`       | Overrides `aria-label`; defaults to "Play video"    |
-| `iconTemplate` | `TemplateRef<ClickToPlayOverlayIconContext> \| null` | `null`       | Custom icon instead of the default SVG              |
+| Input          | Type                                                 | Default      | Description                                                                            |
+| -------------- | ---------------------------------------------------- | ------------ | -------------------------------------------------------------------------------------- |
+| `state`        | `VideoState`                                         | — (required) | Current player state; visibility is derived from it                                    |
+| `customClass`  | `string`                                             | `''`         | Extra CSS class for the host element                                                   |
+| `ariaLabel`    | `string \| null`                                     | `null`       | Overrides `aria-label`; defaults to the dictionary (`extras.clickToPlayOverlay.label`) |
+| `iconTemplate` | `TemplateRef<ClickToPlayOverlayIconContext> \| null` | `null`       | Custom icon instead of the default SVG                                                 |
 
 ## Outputs
 
@@ -185,8 +182,8 @@ that a screen reader should announce.
 
 - A native `<button type="button">` is rendered — Enter/Space, focus, and button
   semantics work without extra code.
-- `aria-label` defaults to "Play video" and is overridden by the `ariaLabel`
-  input.
+- `aria-label` defaults to the dictionary (`extras.clickToPlayOverlay.label`) and
+  is overridden by the `ariaLabel` input.
 - The icons are marked `aria-hidden="true"`; the default SVG also has
   `focusable="false"`.
 - A visible `:focus-visible` outline on the circle.

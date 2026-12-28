@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="TimelinePreviewComponent"
+  title="TimelinePreview"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-timeline-preview"
-  description="Превью кадра под курсором: отдельное скрытое видео и canvas, поэтому наведение на таймлайн не сбивает воспроизведение. Превью можно полностью отключить."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
     Наведите курсор на таймлайн — над полосой появится кадр из выбранного
@@ -12,7 +11,7 @@
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Живой плеер с превью</h3>
+      <h3 class="example__title">Пример плеера с превью</h3>
 
       <div class="player">
         <video

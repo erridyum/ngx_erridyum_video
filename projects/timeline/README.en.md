@@ -1,28 +1,29 @@
 # @erridyum/ngx-video-timeline
 
-A timeline for the `ngx-video` player: a seek bar, a frame preview, and chapter
-markers. Each component is a self-contained building block that does not control
-the media and knows nothing about `VideoService`: state comes in through inputs,
-actions go out through outputs.
+A timeline for the `ngx-erridyum-video` player: a seek bar, a frame preview, and chapter
+markers. Each component is self-contained: it does not control the media and knows
+nothing about `VideoService`; state comes in through inputs, actions go out
+through outputs.
 
-## Building blocks
+## When to use
 
-Detailed documentation for each building block lives next to its component. On
-the site it opens in the `/docs` section.
+- Add a seek bar with progress and buffering.
+- Show a frame preview and chapter markers.
 
-| Component                  | Selector               | What it solves                                       | Documentation                                           |
+## What's inside
+
+Each component has its own README; on the site it opens in the `/docs` section.
+
+| Component                  | Selector               | What it can do                                       | Documentation                                           |
 | -------------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------- |
-| `TimelineComponent`        | `ngx-timeline`         | Progress, buffer, click/drag/keyboard, `seek`        | [README](src/lib/components/timeline/README.md)         |
+| `TimelineComponent`        | `ngx-timeline`         | Progress, buffer, click/drag/keyboard                | [README](src/lib/components/timeline/README.md)         |
 | `TimelinePreviewComponent` | `ngx-timeline-preview` | Frame under the cursor via a hidden video and canvas | [README](src/lib/components/timeline-preview/README.md) |
-| `ChapterMarkersComponent`  | `ngx-chapter-markers`  | Chapter markers, active chapter, `chapterSelect`     | [README](src/lib/components/chapter-markers/README.md)  |
+| `ChapterMarkersComponent`  | `ngx-chapter-markers`  | Chapter markers, active chapter                      | [README](src/lib/components/chapter-markers/README.md)  |
 
 ## Requirements
 
 - Angular 22+
 - `@erridyum/ngx-video-core` (peer dependency)
-
-The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
-monorepo it is wired up through `paths` in `tsconfig.base.json`.
 
 ## Installation
 
@@ -113,32 +114,24 @@ export class PlayerComponent {
 }
 ```
 
-A live example is the `/timeline/timeline`, `/timeline/timeline-preview`, and
-`/timeline/chapter-markers` pages in the demo app.
-
 ## Timeline behavior
 
-The base version uses option A:
-
-- during a drag, only the local `dragTime` moves;
-- `seek` is emitted once — on release;
-- `scrubStart` and `scrubEnd` mark the gesture boundaries and let the parent
-  pause and resume playback.
-
-Live-scrub (continuous `seek` during drag) will arrive later as a separate step.
+While the thumb is being dragged, only the local `dragTime` moves; `seek` is
+emitted once, on release. `scrubStart` and `scrubEnd` mark the start and end of
+the gesture, so the parent can pause the video and resume playback afterwards.
 
 ## Frame preview
 
 `TimelinePreviewComponent` creates a separate hidden `<video>`, seeks only that
 element, and draws the frame into a canvas. The main player is not affected.
 
-- `enabled = false` disables the preview entirely: no hidden video is created;
-- `previewSrc` lets you pass a lightweight source for the preview;
+- `enabled = false` turns the preview off: no hidden video is created;
+- `previewSrc` sets a separate lightweight source for the preview;
 - the canvas is used only for display, so CORS is needed only for reading pixels
   and caching data URLs;
-- on error, a placeholder with the time remains.
+- if the frame cannot be captured, the placeholder with the time remains.
 
-Sprint 3 limitations: progressive MP4/WebM; HLS/DASH require the `sources`
+The preview works with progressive video (MP4/WebM); HLS/DASH need the `sources`
 package.
 
 ## Chapters
@@ -156,8 +149,8 @@ must be `position: relative` and match the timeline in height.
 ## Styling
 
 All components have CSS variables with defaults in `:host` and a `customClass`
-input that is applied to the host element. Detailed tables are in the building
-blocks' READMEs.
+input that is applied to the host element. Detailed tables are in each
+component's README.
 
 ```scss
 ngx-timeline {
@@ -176,11 +169,17 @@ ngx-timeline-preview {
 }
 ```
 
+## Localization
+
+Timeline labels, chapter labels, and their ARIA text come from the shared
+`NGX_VIDEO_I18N` dictionary in the `core` package. English is used by default; a
+ready Russian dictionary is available as `NGX_VIDEO_I18N_RU`. For setup, custom
+languages, and partial overrides, see the
+[localization page](../core/src/lib/i18n/README.md).
+
 ## Compatibility
 
-Selectors, inputs, outputs, and CSS variables are the public contract. While the
-version is `0.x`, the API may change in minor releases; breaking changes only in
-a major version.
+Selectors, inputs, outputs, and CSS variables are the public contract.
 
 ## License
 

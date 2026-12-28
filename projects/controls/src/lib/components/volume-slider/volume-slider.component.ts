@@ -9,6 +9,8 @@ import {
   output,
 } from '@angular/core';
 
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+
 import { clamp } from './utils';
 
 /**
@@ -35,6 +37,7 @@ import { clamp } from './utils';
 })
 export class VolumeSliderComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -44,7 +47,7 @@ export class VolumeSliderComponent {
   /**
    * Текущий уровень громкости от `0` до `1`.
    *
-   * Значения вне диапазона зажимаются при отображении: компонент не меняет
+   * Значения вне диапазона ограничиваются при отображении: компонент не меняет
    * переданное значение, а только показывает его в допустимых границах.
    */
   readonly volume = input.required<number>();
@@ -58,7 +61,7 @@ export class VolumeSliderComponent {
    */
   readonly customClass = input('');
 
-  /** Переопределение `aria-label`; по умолчанию «Громкость». */
+  /** Переопределение `aria-label`; по умолчанию берётся из словаря. */
   readonly ariaLabel = input<string | null>(null);
 
   /**
@@ -69,7 +72,7 @@ export class VolumeSliderComponent {
    */
   readonly volumeChange = output<number>();
 
-  /** Уровень, зажатый в диапазон `0…1`, — основа для отображения. */
+  /** Уровень, ограниченный диапазоном `0…1`, — основа для отображения. */
   protected readonly normalizedVolume = computed(() =>
     clamp(this.volume(), 0, 1),
   );
@@ -79,7 +82,9 @@ export class VolumeSliderComponent {
     Math.round(this.normalizedVolume() * 100),
   );
 
-  protected readonly label = computed(() => this.ariaLabel() ?? 'Громкость');
+  protected readonly label = computed(
+    () => this.ariaLabel() ?? this.i18n().controls.volumeSlider.label,
+  );
 
   protected onInput(event: Event): void {
     const value = Number((event.target as HTMLInputElement).value);
@@ -94,7 +99,7 @@ export class VolumeSliderComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

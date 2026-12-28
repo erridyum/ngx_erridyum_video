@@ -18,4 +18,4 @@ export const SITE_URL = 'https://erridyum.github.io/ngx_erridyum_video';
 export const SITE_BASE = '/ngx_erridyum_video';
 
 /** Имя сайта в метаданных и структурированной разметке. */
-export const SITE_NAME = 'ngx-video';
+export const SITE_NAME = 'ngx-erridyum-video';

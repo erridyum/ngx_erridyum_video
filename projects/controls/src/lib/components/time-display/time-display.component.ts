@@ -7,7 +7,7 @@ import {
   inject,
   input,
 } from '@angular/core';
-import { formatTime } from '@erridyum/ngx-video-core';
+import { NGX_VIDEO_I18N, formatTime } from '@erridyum/ngx-video-core';
 
 /**
  * Текущее время и длительность в виде «текущее / общее».
@@ -16,7 +16,7 @@ import { formatTime } from '@erridyum/ngx-video-core';
  * `мм:сс`, начиная с часа — `ч:мм:сс`, некорректные числа — `00:00`.
  *
  * Компонент ничего не запрашивает у `VideoService` и не следит за `<video>`:
- * значения приходят через входы, обновляет их родитель.
+ * значения приходят через Inputs, обновляет их родитель.
  *
  * @example
  * ```html
@@ -34,6 +34,7 @@ import { formatTime } from '@erridyum/ngx-video-core';
 })
 export class TimeDisplayComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -63,11 +64,16 @@ export class TimeDisplayComponent {
   /** Длительность в формате `мм:сс` или `ч:мм:сс`. */
   protected readonly durationText = computed(() => formatTime(this.duration()));
 
+  /** Текст-разделитель для скринридера. */
+  protected readonly ofText = computed(
+    () => this.i18n().controls.timeDisplay.of,
+  );
+
   /**
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

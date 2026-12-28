@@ -15,7 +15,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для GestureDirective.
  *
- * Живой плеер и три блока «Код примера»: базовая разметка с `touch-action`,
+ * Плеер и три блока «Код примера»: базовая разметка с `touch-action`,
  * обработчики через `VideoService` и настройка шагов/`enabled`. Контейнер
  * принимает и мышь, и touch: директива работает на Pointer Events.
  */
@@ -61,10 +61,8 @@ export class GestureDemo {
       : 'Play',
   );
 
-  protected readonly responsibilities = [
-    'Селектор [ngxGesture]; Pointer Events покрывают touch, pen и мышь.',
-    'Один жест — один выход: seek, volumeChange или brightnessChange.',
-    'Состояние не хранится: VideoService вызывается только в обработчиках демо.',
+  protected readonly useCases = [
+    'Добавить свайпы на сенсорных экранах: влево/вправо — перемотка, вверх/вниз — громкость или яркость.',
   ];
 
   /** Рецепты для блоков «Код примера». */

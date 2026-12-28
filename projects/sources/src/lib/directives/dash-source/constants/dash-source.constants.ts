@@ -1,5 +1,3 @@
-import type { VideoErrorCode } from '@erridyum/ngx-video-core';
-
 /** Событие dash.js: поток инициализирован, уровни доступны. */
 export const DASH_EVENT_STREAM_INITIALIZED = 'streamInitialized';
 
@@ -38,7 +36,7 @@ export const DASH_NETWORK_ERROR_CODES: ReadonlySet<number> = new Set([
 /**
  * Коды ошибок dash.js, которые означают неподдерживаемый источник.
  *
- * 10 — разбор манифеста, 23 — нет MediaSource, 24 — нет MediaKeys,
+ * 10 — парсинг манифеста, 23 — нет MediaSource, 24 — нет MediaKeys,
  * 31–32 — логика и отсутствие потоков в манифесте, 34 — muxed-поток,
  * 35 — неподдерживаемый тип SourceBuffer.
  */
@@ -54,23 +52,7 @@ export const DASH_DECODE_ERROR_CODES: ReadonlySet<number> = new Set([
 /**
  * Коды ошибок dash.js, которые не должны попадать в интерфейс.
  *
- * 33 — не удалось разобрать субтитры (TTML/VTT): видео при этом продолжает
+ * 33 — не удалось распарсить субтитры (TTML/VTT): видео при этом продолжает
  * воспроизводиться, поэтому ошибка источника не эмитится.
  */
 export const DASH_IGNORED_ERROR_CODES: ReadonlySet<number> = new Set([33]);
-
-/**
- * Тексты сообщений об ошибках источника.
- *
- * `code` — контракт, текст можно менять. Ядро не экспортирует свои тексты,
- * поэтому пакет держит собственные.
- */
-export const DASH_ERROR_MESSAGES: Readonly<Record<VideoErrorCode, string>> = {
-  aborted: 'Загрузка видео была прервана.',
-  network: 'Не удалось загрузить DASH-поток из-за ошибки сети.',
-  decode: 'Не удалось декодировать DASH-поток.',
-  'source-not-supported': 'Этот DASH-поток не поддерживается браузером.',
-  'playback-blocked':
-    'Браузер заблокировал автовоспроизведение. Нужен клик пользователя.',
-  unknown: 'Не удалось воспроизвести видео.',
-};

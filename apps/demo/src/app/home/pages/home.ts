@@ -9,13 +9,12 @@ import { RouterLink } from '@angular/router';
 
 import { DEMO_GROUPS } from '../../constants/demo-groups.constants';
 import { SITE_NAME } from '../../constants/site.constants';
-import type { DemoEntry } from '../../interfaces/demo-entry.interface';
-import type { DemoGroup } from '../../interfaces/demo-group.interface';
 import type { DemoGroupId } from '../../types/demo-group-id.type';
 import { LocaleService } from '../../i18n/services/locale.service';
 import { CodeSnippetComponent } from '../../components/code-snippet/code-snippet';
 import { SeoService } from '../../services/seo.service';
 import { LANDING_CONTENT } from '../constants/landing-content.constants';
+import type { LandingContent } from '../interfaces/landing-content.interface';
 
 /**
  * Главная-витрина сайта: что это за библиотеки, из каких пакетов состоят
@@ -33,7 +32,7 @@ export class Home {
   protected readonly i18n = inject(LocaleService);
   private readonly seo = inject(SeoService);
 
-  protected readonly content = computed(
+  protected readonly content = computed<LandingContent>(
     () => LANDING_CONTENT[this.i18n.locale()],
   );
 
@@ -41,9 +40,13 @@ export class Home {
     effect(() => {
       const content = this.content();
 
+      const title = content.heroTitle
+        .map((line) => line.parts.map((part) => part.text).join(''))
+        .join(' ');
+
       this.seo.apply({
-        title: `${content.heroTitle} — ${SITE_NAME}`,
-        description: content.heroSubtitle,
+        title: `${title} — ${SITE_NAME}`,
+        description: content.heroSubtitle.join(' '),
         type: 'website',
       });
     });
@@ -75,15 +78,7 @@ export class Home {
     return `/${this.i18n.locale()}/${path}`;
   }
 
-  protected demoTitle(demo: DemoEntry): string {
-    return demo.titleKey ? this.i18n.t(demo.titleKey) : demo.title;
-  }
-
   protected packageDescription(id: DemoGroupId): string {
     return this.content().packageDescriptions[id];
-  }
-
-  protected firstDemoPath(group: DemoGroup): string {
-    return group.demos[0]?.path ?? group.docsPath;
   }
 }

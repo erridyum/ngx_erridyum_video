@@ -30,7 +30,7 @@ import type { GestureSession } from './interfaces';
  * Директива слушает Pointer Events на хост-элементе: горизонтальный свайп
  * эмитит `seek`, вертикальный — `volumeChange` (старт в правой половине) или
  * `brightnessChange` (старт в левой). Жест считается один раз, на `pointerup`;
- * во время движения выходы не эмитятся.
+ * во время движения Outputs не эмитятся.
  *
  * Состояние плеера не хранится, `VideoService` и медиа-API не вызываются:
  * смещения применяет родитель. Директива не рендерит DOM, не владеет стилями,
@@ -163,7 +163,7 @@ export class GestureDirective {
     session.dy = dy;
   }
 
-  /** Считает один итоговый delta и эмитит соответствующий выход. */
+  /** Считает один итоговый delta и эмитит соответствующий Output. */
   protected onPointerUp(event: PointerEvent): void {
     const session = this.session;
     if (!session || event.pointerId !== session.pointerId) {
@@ -207,7 +207,7 @@ export class GestureDirective {
     }
   }
 
-  /** Отмена указателя: состояние сбрасывается без выхода. */
+  /** Отмена указателя: состояние сбрасывается без эмита Output. */
   protected onPointerCancel(event: PointerEvent): void {
     if (this.session?.pointerId !== event.pointerId) {
       return;
@@ -216,7 +216,7 @@ export class GestureDirective {
     this.resetGesture();
   }
 
-  /** Потеря pointer capture: состояние сбрасывается без выхода. */
+  /** Потеря pointer capture: состояние сбрасывается без эмита Output. */
   protected onLostPointerCapture(event: PointerEvent): void {
     if (this.session?.pointerId === event.pointerId) {
       this.session = null;

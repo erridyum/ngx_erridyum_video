@@ -10,6 +10,7 @@ import {
   input,
   output,
 } from '@angular/core';
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
 import type { VideoState } from '@erridyum/ngx-video-core';
 
 import type { PlayButtonIconContext } from './interfaces';
@@ -38,6 +39,7 @@ import type { PlayButtonIconContext } from './interfaces';
 })
 export class PlayButtonComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private appliedClasses: readonly string[] = [];
 
   constructor() {
@@ -56,7 +58,7 @@ export class PlayButtonComponent {
    */
   readonly customClass = input('');
 
-  /** Переопределение `aria-label`; по умолчанию «Воспроизвести» или «Пауза». */
+  /** Переопределение `aria-label`; по умолчанию берётся из словаря. */
   readonly ariaLabel = input<string | null>(null);
 
   /** Пользовательская иконка вместо стандартной. */
@@ -80,7 +82,11 @@ export class PlayButtonComponent {
   );
 
   protected readonly label = computed(
-    () => this.ariaLabel() ?? (this.playing() ? 'Пауза' : 'Воспроизвести'),
+    () =>
+      this.ariaLabel() ??
+      (this.playing()
+        ? this.i18n().controls.playButton.pause
+        : this.i18n().controls.playButton.play),
   );
 
   protected readonly iconContext = computed<PlayButtonIconContext>(() => ({
@@ -96,7 +102,7 @@ export class PlayButtonComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

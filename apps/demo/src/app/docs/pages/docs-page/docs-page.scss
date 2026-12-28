@@ -29,21 +29,39 @@
 
 .docs-toc__list {
   margin: 0;
-  padding-left: 1.1rem;
+  padding: 0;
   columns: 2;
-  column-gap: 1.5rem;
+  column-gap: 2rem;
   color: #9ca3af;
   font-size: 0.8125rem;
   line-height: 1.6;
+  list-style: none;
 }
 
-.docs-toc__item--nested {
-  margin-left: 0.75rem;
+.docs-toc__group {
+  break-inside: avoid;
+  margin: 0 0 0.5rem;
+}
+
+.docs-toc__group:last-child {
+  margin-bottom: 0;
+}
+
+.docs-toc__sublist {
+  margin: 0.15rem 0 0;
+  padding: 0 0 0 0.7rem;
+  border-left: 1px solid #1f2937;
+  list-style: none;
 }
 
 .docs-toc a {
   color: #9ca3af;
   text-decoration: none;
+}
+
+.docs-toc .docs-toc__link {
+  color: #d1d5db;
+  font-weight: 500;
 }
 
 .docs-toc a:hover {
@@ -52,6 +70,14 @@
 
 /* Сгенерированный HTML (innerHTML) скоупингом не покрывается, поэтому
    типографика `.docs-content` живёт в глобальном файле стилей. */
+
+/* Группы H2 + H3 не делятся между двумя колонками поровну: длинная группа
+   вроде API перекашивает раскладку, поэтому на широком экране колонок три. */
+@media (min-width: 1100px) {
+  .docs-toc__list {
+    columns: 3;
+  }
+}
 
 @media (max-width: 900px) {
   .docs-toc__list {

@@ -1,33 +1,34 @@
 # @erridyum/ngx-video-controls
 
-Ready-made controls for the `ngx-video` player. Each component is a self-contained
-building block: state comes in through inputs, actions go out through outputs, and
-appearance is customized with CSS variables, `customClass`, and `ng-template`.
+Ready-made controls for the `ngx-erridyum-video` player. Each component is self-contained:
+state comes in through inputs, actions go out through outputs, and appearance is
+customized with CSS variables, `customClass`, and `ng-template`.
 
 The package **does not control** the media element and **knows nothing** about
 `VideoService`: the parent component does the wiring. That is why the same control
 works both with `core` and with any custom state.
 
-## Building blocks
+## When to use
 
-Detailed documentation for each building block lives next to its component. On
-the site it opens in the `/docs` section.
+- Add ready-made play/pause, volume, time, buffering, and fullscreen controls to the player.
+- Style them to match your project.
 
-| Component                     | Selector                  | What it solves                                                | Documentation                                              |
+## What's inside
+
+Each component has its own README; on the site it opens in the `/docs` section.
+
+| Component                     | Selector                  | What it can do                                                | Documentation                                              |
 | ----------------------------- | ------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------- |
-| `PlayButtonComponent`         | `ngx-play-button`         | Play/Pause button, state icon, `toggle` output                | [README](src/lib/components/play-button/README.md)         |
-| `VolumeSliderComponent`       | `ngx-volume-slider`       | Volume slider `0…1`, `volumeChange` output                    | [README](src/lib/components/volume-slider/README.md)       |
+| `PlayButtonComponent`         | `ngx-play-button`         | Play/Pause button, state icon                                 | [README](src/lib/components/play-button/README.md)         |
+| `VolumeSliderComponent`       | `ngx-volume-slider`       | Volume slider `0…1`                                           | [README](src/lib/components/volume-slider/README.md)       |
 | `TimeDisplayComponent`        | `ngx-time-display`        | Current time and duration via `formatTime`                    | [README](src/lib/components/time-display/README.md)        |
-| `FullscreenButtonComponent`   | `ngx-fullscreen-button`   | Fullscreen enter/exit button, `toggle` output                 | [README](src/lib/components/fullscreen-button/README.md)   |
+| `FullscreenButtonComponent`   | `ngx-fullscreen-button`   | Fullscreen enter/exit button                                  | [README](src/lib/components/fullscreen-button/README.md)   |
 | `BufferingIndicatorComponent` | `ngx-buffering-indicator` | Spinner for the `buffering` state, delay, and custom template | [README](src/lib/components/buffering-indicator/README.md) |
 
 ## Requirements
 
 - Angular 22+
 - `@erridyum/ngx-video-core` (peer dependency)
-
-The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
-monorepo it is wired up through `paths` in `tsconfig.base.json`.
 
 ## Installation
 
@@ -59,30 +60,13 @@ export class PlayerComponent {
 The button only displays state and reports a click. What exactly to do is up to the
 parent: in the example above it calls `video.toggle()`.
 
-## Styling: how it works
+## Building a player from controls
 
-Components have two customization points, and they complement each other:
+You can assemble a complete player from the ready-made controls. Each player
+needs its own `VideoService`: add `providers: [VideoService]` to the player
+component.
 
-- **CSS variables on the element** — a shared theme for all instances:
-  `ngx-play-button { --ngx-play-size: 64px; }`.
-- **`customClass`** — targeted styling of a specific instance and its host
-  element: layout, border, padding, specificity boost.
-
-If the same variable is set in both places, the more specific selector wins:
-`.my-button` overrides `ngx-play-button`, while the other variables from the
-element keep applying. This is normal CSS cascade, there is no conflict.
-`border`/`padding` from `customClass` apply to the host, not to the component's
-internal markup.
-
-Detailed tables of variables and examples are in each building block's README.
-
-## Full player
-
-You can assemble a player from ready-made controls. A live example is the
-`/controls/player` page in the demo app.
-
-Each player needs its own `VideoService` instance — add
-`providers: [VideoService]` to the player component.
+Example of such a player: markup, a component, and the main styles.
 
 ```html
 <div #player class="player" [class.player--show-controls]="!video.isPlaying()">
@@ -232,34 +216,32 @@ export class PlayerComponent {
 }
 ```
 
-Full styles, including the responsive bar and control sizes, are in the demo
-player sources.
+### Fullscreen the whole player, not just the video
 
-### Fullscreen on the container, not the video
+`VideoService.toggleFullscreen()` puts `<video>` itself into fullscreen. The
+control bar stays outside it and is not visible in fullscreen mode. If the
+controls need to stay on screen, request fullscreen on the whole `.player` block
+rather than just the video:
 
-`VideoService.toggleFullscreen()` requests fullscreen on the `<video>` itself.
-In this mode the control bar sitting next to the video is not part of the
-fullscreen element. To keep the controls available, request fullscreen on the
-`.player` container:
+- keep the fullscreen state in a local signal of the player;
+- update it in the `fullscreenchange` handler: check whether
+  `document.fullscreenElement` equals your `.player` block;
+- pass this signal to the button instead of `video.fullscreen()`.
 
-- keep the state in a local signal of the demo player;
-- sync it on `fullscreenchange` by comparing `document.fullscreenElement` with
-  the container;
-- pass the local signal to the button rather than `video.fullscreen()`.
-
-The public `core` API does not change.
+You do not need to change `core` for this: everything is handled in the player
+component.
 
 ## Multiple players on a page
 
-`VideoService` is `providedIn: 'root'` by default — that is enough for one
-player. If there are several players, add `providers: [VideoService]` to each
-player's component: the directive inside its template gets a local instance, and
-the states do not mix.
+By default, `VideoService` is a single instance for the whole app
+(`providedIn: 'root'`). That is enough for one player. If there are several
+players, add `providers: [VideoService]` to each component: the directive in its
+template gets its own instance, so the players do not share state.
 
 ## Utilities
 
-The package exports pure functions that are used by the components and are
-available to consumers.
+Besides the components, the package exports one utility, `clamp`. It is used by
+`VolumeSliderComponent` and is available in your code.
 
 ### `clamp`
 
@@ -267,14 +249,37 @@ available to consumers.
 clamp(value: number, min: number, max: number): number;
 ```
 
-Clamps a number to the `min…max` range. Invalid values (`NaN`, `Infinity`) become
-`min`, so that `NaN` never appears in styles, attributes, or calculations.
+`clamp` keeps a number within `min…max`. For `NaN`, `Infinity`, or `-Infinity`,
+it returns `min`, so `NaN` never reaches styles, attributes, or calculations.
+
+## Styling
+
+Components have two customization points, and they complement each other:
+
+- **CSS variables on the element** — a shared theme for all instances:
+  `ngx-play-button { --ngx-play-size: 64px; }`.
+- **`customClass`** — targeted styling of a specific instance and its host
+  element: layout, border, padding, specificity boost.
+
+If the same variable is set in both places, the more specific selector wins:
+`.my-button` overrides `ngx-play-button`, while the other variables from the
+element keep applying. This is normal CSS cascade, there is no conflict.
+`border`/`padding` from `customClass` apply to the host, not to the component's
+internal markup.
+
+Detailed tables of variables and examples are in each component's README.
+
+## Localization
+
+Control labels and ARIA text come from the shared `NGX_VIDEO_I18N` dictionary in
+the `core` package. English is used by default; a ready Russian dictionary is
+available as `NGX_VIDEO_I18N_RU`. For setup, custom languages, and partial
+overrides, see the [localization page](../core/src/lib/i18n/README.md).
 
 ## Compatibility
 
-Input names, output names, selectors, and CSS variables are part of the public
-contract; breaking changes only in a major version. While the version is `0.x`,
-the API may change in minor releases.
+Input and Output names, selectors, and CSS variables are part of the package's
+public API.
 
 ## License
 
@@ -282,4 +287,5 @@ MIT
 
 ---
 
-Core documentation: [@erridyum/ngx-video-core](../core/README.md).
+The service and directive for working with `<video>` live in
+[@erridyum/ngx-video-core](../core/README.md).

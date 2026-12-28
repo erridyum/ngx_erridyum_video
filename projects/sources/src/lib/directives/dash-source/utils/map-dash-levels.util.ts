@@ -1,3 +1,5 @@
+import { formatVideoI18n } from '@erridyum/ngx-video-core';
+
 import type {
   DashLevelViewInterface,
   DashRepresentationInterface,
@@ -8,17 +10,18 @@ import type {
  * индекс каждого уровня в списке `getRepresentationsByType('video')`.
  *
  * - `label` — высота кадра (`720p`), иначе `id` представления, иначе
- *   `Уровень N`;
+ *   шаблон `fallbackLabel` из словаря;
  * - `id` — `id` представления, иначе `<height>p`, иначе `level-<index>`.
  *   Если такой `id` уже занят, к нему добавляется `-<index>`: идентификатор
- *   остаётся уникальным для `<select>` и входа `level`;
+ *   остаётся уникальным для `<select>` и Input `level`;
  * - `bitrate` — `bandwidth` в битах в секунду, иначе `bitrateInKbit * 1000`.
  *
- * Уровня «auto» в списке нет: автоматический выбор — это `null` во входе
- * `level` и выходе `levelChange`.
+ * Уровня «auto» в списке нет: автоматический выбор — это `null` в Input
+ * `level` и Output `levelChange`.
  */
 export function mapDashLevels(
   representations: readonly DashRepresentationInterface[],
+  fallbackLabel: string,
 ): readonly DashLevelViewInterface[] {
   const usedIds = new Set<string>();
 
@@ -40,7 +43,7 @@ export function mapDashLevels(
     return {
       quality: {
         id,
-        label: toLabel(height, representationId, index),
+        label: toLabel(height, representationId, index, fallbackLabel),
         width: width ?? undefined,
         height: height ?? undefined,
         bitrate: bitrate ?? undefined,
@@ -51,7 +54,7 @@ export function mapDashLevels(
   });
 }
 
-/** Находит уровень по публичному `id` из входа `level`. */
+/** Находит уровень по публичному `id` из Input `level`. */
 export function findDashLevelById(
   levels: readonly DashLevelViewInterface[],
   id: string,
@@ -109,6 +112,7 @@ function toLabel(
   height: number | null,
   representationId: string,
   index: number,
+  fallbackLabel: string,
 ): string {
   if (height !== null) {
     return `${height}p`;
@@ -116,5 +120,5 @@ function toLabel(
 
   return representationId.length > 0
     ? representationId
-    : `Уровень ${index + 1}`;
+    : formatVideoI18n(fallbackLabel, { index: index + 1 });
 }

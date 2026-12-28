@@ -9,7 +9,7 @@
   >
 
   @if (index(); as data) { @for (pkg of data.packages; track pkg.id) {
-  <div class="docs-nav__group">
+  <div class="docs-nav__group" routerLinkActive="is-current-section">
     <a
       class="docs-nav__package"
       [routerLink]="link(pkg.route)"

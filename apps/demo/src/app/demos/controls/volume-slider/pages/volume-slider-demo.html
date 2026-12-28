@@ -1,9 +1,8 @@
 <app-demo-shell
-  title="VolumeSliderComponent"
+  title="VolumeSlider"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-volume-slider"
-  description="Ползунок громкости: показывает переданный уровень и сообщает новое значение. Состояние не хранит, методы видео не вызывает и mute не управляет — это задачи родителя и отдельной кнопки."
-  [responsibilities]="responsibilities"
+  [useCases]="useCases"
 >
   <p class="examples__hint">
     Все слайдеры привязаны к одному <code>VideoService</code>: изменение в одном
@@ -89,7 +88,7 @@
       </span>
 
       <p class="example__note">
-        Ориентация — это раскладка потребителя, а не вход компонента: слайдер
+        Ориентация — это раскладка потребителя, а не Input компонента: слайдер
         повёрнут на <code>-90deg</code>, поэтому заливка растёт снизу вверх.
       </p>
 

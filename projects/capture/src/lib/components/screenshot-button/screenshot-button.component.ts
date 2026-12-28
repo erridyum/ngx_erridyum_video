@@ -12,18 +12,17 @@ import {
   signal,
 } from '@angular/core';
 
+import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
+
 import {
   CAPTURE_DEFAULT_FRAME_TYPE,
   CAPTURE_DEFAULT_QUALITY,
 } from '../../constants';
 import type { CaptureError } from '../../interfaces';
-import { CaptureService } from '../../services';
+import { CaptureService } from '../../services/capture-service';
 import type { CaptureFrameType } from '../../types';
 import { createCaptureError } from '../../utils';
-import {
-  SCREENSHOT_BUTTON_DEFAULT_FILE_NAME,
-  SCREENSHOT_BUTTON_LABELS,
-} from './constants';
+import { SCREENSHOT_BUTTON_DEFAULT_FILE_NAME } from './constants';
 import type { ScreenshotButtonIconContext } from './interfaces';
 import { buildFileName, isCaptureError } from './utils';
 
@@ -60,6 +59,7 @@ import { buildFileName, isCaptureError } from './utils';
 })
 export class ScreenshotButtonComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly i18n = inject(NGX_VIDEO_I18N);
   private readonly captureService = inject(CaptureService);
   private appliedClasses: readonly string[] = [];
 
@@ -101,8 +101,8 @@ export class ScreenshotButtonComponent {
   readonly customClass = input('');
 
   /**
-   * Переопределение `aria-label`; по умолчанию «Сделать скриншот» или
-   * «Сохранение кадра…».
+   * Переопределение `aria-label`; по умолчанию берётся из словаря —
+   * «Сделать скриншот» или «Сохранение кадра…».
    */
   readonly ariaLabel = input<string | null>(null);
 
@@ -129,8 +129,8 @@ export class ScreenshotButtonComponent {
     () =>
       this.ariaLabel() ??
       (this.capturing()
-        ? SCREENSHOT_BUTTON_LABELS.capturing
-        : SCREENSHOT_BUTTON_LABELS.capture),
+        ? this.i18n().capture.screenshotButton.capturing
+        : this.i18n().capture.screenshotButton.capture),
   );
 
   protected readonly iconContext = computed<ScreenshotButtonIconContext>(
@@ -139,7 +139,7 @@ export class ScreenshotButtonComponent {
     }),
   );
 
-  /** Кнопка отключена без видео, по входу `disabled` и во время захвата. */
+  /** Кнопка отключена без видео, по Input `disabled` и во время захвата. */
   protected readonly isDisabled = computed(
     () => this.disabled() || !this.video() || this.capturing(),
   );
@@ -209,7 +209,7 @@ export class ScreenshotButtonComponent {
    * Синхронизирует классы хоста с `customClass`.
    *
    * Классы, которые пользователь задал на элементе вручную (`class="..."`),
-   * не затрагиваются: удаляются только те, что были добавлены этим входом.
+   * не затрагиваются: удаляются только те, что были добавлены этим Input.
    */
   private syncCustomClass(value: string): void {
     const next = value.split(/\s+/).filter(Boolean);

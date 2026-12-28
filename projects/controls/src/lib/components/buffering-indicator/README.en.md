@@ -1,4 +1,4 @@
-# BufferingIndicatorComponent
+# BufferingIndicator
 
 A loading indicator (spinner). It is shown when the passed state equals
 `buffering`. The moment buffering starts is determined by `VideoService`, not by
@@ -6,20 +6,19 @@ the component: it only reflects the state.
 
 Selector: `ngx-buffering-indicator`.
 
+## When to use
+
+- Show that the video is buffering and will resume shortly.
+- Avoid flicker during brief stalls.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - shows the indicator only when `state === 'buffering'`;
 - can delay its appearance via `delay` so short gaps do not flicker;
-- provides `role="status"` and the hidden text "Loading…" for screen readers;
-- allows replacing the visual spinner via `indicatorTemplate`.
-
-**Does not:**
-
-- decide when to turn buffering on and off;
-- store player state;
-- control playback.
+- provides `role="status"` and hidden text from the dictionary for screen readers;
+- replaces the visual spinner via `indicatorTemplate`.
 
 ## Import
 
@@ -68,10 +67,11 @@ No outputs: the component only displays the passed state.
 - The indicator renders only when `state === 'buffering'`; in other states
   nothing is in the DOM.
 - `delay` postpones appearance: if buffering ends earlier, the spinner does not
-  flash. Negative and invalid values are treated as zero.
+  flash. Non-negative values are accepted; other values are treated as zero.
 - `indicatorTemplate` replaces only the visual part. The wrapper with
-  `role="status"` and the hidden text "Loading…" stays with the component; the
-  contents of the custom template are marked `aria-hidden="true"`.
+  `role="status"` and the hidden text from the dictionary
+  (`controls.bufferingIndicator.loading`) stays with the component; the contents of
+  the custom template are marked `aria-hidden="true"`.
 - No context is passed into `indicatorTemplate`: the template renders only in
   the `buffering` state.
 
@@ -184,7 +184,7 @@ can fill it entirely (`width/height: 100%`).
 - The wrapper renders with `role="status"`: the indicator's appearance is
   announced by screen readers.
 - The visible spinner (or custom template) is marked `aria-hidden="true"`, and
-  the visually hidden text "Loading…" sits next to it.
+  the visually hidden text from the dictionary sits next to it.
 - With `prefers-reduced-motion: reduce`, rotation of the default spinner is
   disabled — a static ring remains. The consumer is responsible for animating a
   custom template.

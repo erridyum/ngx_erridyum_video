@@ -7,7 +7,11 @@ import {
 } from '@angular/core';
 
 import type { QualityInterface, VideoError } from '@erridyum/ngx-video-core';
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import {
   HlsSourceDirective,
   QualitySwitcherComponent,
@@ -21,9 +25,9 @@ import type { QualityThemeId } from '../types/quality-theme-id.type';
 /**
  * Демо для QualitySwitcherComponent.
  *
- * Живой HLS-плеер: директива доставляет поток и отдаёт уровни, компонент
- * показывает селект и эмитит `id` выбора. Применяет качество директива через
- * вход `level`, а фактический уровень приходит из её `levelChange`.
+ * HLS-плеер: директива доставляет поток и отдаёт уровни, компонент
+ * показывает выпадающий список и эмитит `id` выбора. Применяет качество директива через
+ * Input `level`, а фактический уровень приходит из её `levelChange`.
  */
 @Component({
   selector: 'app-quality-switcher-demo',
@@ -41,6 +45,7 @@ import type { QualityThemeId } from '../types/quality-theme-id.type';
 })
 export class QualitySwitcherDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичный HLS-манифест с несколькими уровнями качества. */
   protected readonly src = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
@@ -48,7 +53,7 @@ export class QualitySwitcherDemo {
   /** Уровни, которые директива отдала после `MANIFEST_PARSED`. */
   protected readonly levels = signal<readonly QualityInterface[]>([]);
 
-  /** `id` для компонента и входа `level` директивы; `null` — Auto. */
+  /** `id` для компонента и Input `level` директивы; `null` — Auto. */
   protected readonly level = signal<string | null>(null);
 
   /** Фактический уровень из `levelChange` директивы — для подписи. */
@@ -90,7 +95,7 @@ export class QualitySwitcherDemo {
     },
   ] as const;
 
-  /** Классы для живого селекта и предпросмотра. */
+  /** Классы для выпадающего списка и предпросмотра. */
   protected readonly qualityClass = computed(
     () => this.themes.find((item) => item.id === this.theme())?.className ?? '',
   );
@@ -120,10 +125,8 @@ export class QualitySwitcherDemo {
     { name: '--ngx-quality-transition', defaultValue: '0.15s ease' },
   ] as const;
 
-  protected readonly responsibilities = [
-    'Компонент показывает Auto и levels в заданном порядке и эмитит id выбора или null.',
-    'Он не парсит манифесты, не хранит состояние и не применяет качество.',
-    'Качество применяет директива через [level], фактический уровень отдаёт её (levelChange).',
+  protected readonly useCases = [
+    'Дать пользователю выбрать качество HLS- или DASH-потока.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -160,7 +163,7 @@ import {
 export class PlayerComponent {
   readonly src = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
 
-  // id для компонента и входа level директивы; null — Auto.
+  // id для компонента и Input level директивы; null — Auto.
   readonly level = signal<string | null>(null);
 
   // Уровни приходят из levelsChange директивы.
@@ -242,7 +245,7 @@ export class DashPlayerComponent {
 
 // CSS-переменные — публичный контракт с дефолтами в :host.
 // customClass вешается на <ngx-quality-switcher>, не на внутренний <select>.
-// ariaLabel уходит в aria-label нативного селекта.`,
+// ariaLabel уходит в aria-label нативного выпадающего списка.`,
   } as const;
 
   protected selectTheme(id: QualityThemeId): void {
@@ -264,8 +267,8 @@ export class DashPlayerComponent {
   }
 
   protected onError(error: VideoError | Event): void {
-    // На `<video>` имя выхода `error` совпадает с нативным событием:
-    // Angular позовёт обработчик и для него. Отличаем по полям code/message.
+    // На `<video>` имя Output `error` совпадает с нативным событием:
+    // Angular позовёт обработчик и для него. Отличаем по полю code.
     if (!isVideoError(error)) {
       return;
     }

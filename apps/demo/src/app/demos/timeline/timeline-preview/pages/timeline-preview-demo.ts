@@ -43,11 +43,8 @@ export class TimelinePreviewDemo {
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly responsibilities = [
-    'Входы: time, src, enabled, previewSrc, customClass; выходов нет.',
-    'Кадр берётся из отдельного скрытого <video> и рисуется в canvas: основной плеер не перематывается.',
-    'enabled = false полностью отключает превью и освобождает скрытое видео.',
-    'CSS-переменные: --ngx-timeline-preview-*; компонент декоративный, aria-hidden.',
+  protected readonly useCases = [
+    'Показать кадр в точке таймлайна, на которую наведён курсор.',
   ];
 
   protected togglePreview(): void {

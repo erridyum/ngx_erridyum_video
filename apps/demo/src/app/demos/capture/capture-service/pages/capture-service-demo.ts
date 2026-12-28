@@ -10,10 +10,15 @@ import {
 } from '@angular/core';
 import type { WritableSignal } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { CaptureService } from '@erridyum/ngx-video-capture';
 import type {
   CaptureError,
+  CaptureErrorCode,
   CaptureFrameOptions,
   ClipRecording,
   ClipRecordingState,
@@ -27,7 +32,7 @@ import { isCaptureError } from '../utils/is-capture-error.util';
 /**
  * Демо для CaptureService.
  *
- * Живое видео с публичного CDN, три способа захвата и предпросмотры
+ * Видео с публичного CDN, три способа захвата и предпросмотры
  * результатов. Воспроизведением управляет `VideoService` — сервис захвата
  * только получает нативный элемент и возвращает `Blob` или объект записи.
  * Скачивание инициирует демо ссылками `download`.
@@ -48,6 +53,7 @@ export class CaptureServiceDemo {
   private readonly objectUrls = new Set<string>();
 
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичное видео с CORS-заголовками: иначе canvas станет «грязным». */
   protected readonly src =
@@ -77,11 +83,9 @@ export class CaptureServiceDemo {
       : 'Play',
   );
 
-  protected readonly responsibilities = [
-    'Сервис без селектора: получает HTMLVideoElement и возвращает Blob или запись.',
-    'Кадр и GIF — через Canvas, клип — через MediaRecorder и video.captureStream().',
-    'Не управляет плеером, не скачивает файлы и не хранит глобальное состояние.',
-    'Пакет PRO — распространяется платно.',
+  protected readonly useCases = [
+    'Снять кадр, записать клип или собрать GIF программно.',
+    'Получить готовый Blob и распорядиться им в своём коде.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -201,7 +205,7 @@ protected async captureGif(): Promise<void> {
 
       this.recording.set(recording);
     } catch (error) {
-      this.setError(error);
+      this.setError(error, 'recording-failed');
     }
   }
 
@@ -219,7 +223,7 @@ protected async captureGif(): Promise<void> {
       this.clipName.set(blob.type.includes('mp4') ? 'clip.mp4' : 'clip.webm');
       this.clipInfo.set(`${blob.type || 'video'} · ${formatBytes(blob.size)}`);
     } catch (error) {
-      this.setError(error);
+      this.setError(error, 'recording-failed');
     }
   }
 
@@ -236,7 +240,7 @@ protected async captureGif(): Promise<void> {
       this.replaceUrl(this.gifUrl, blob);
       this.gifInfo.set(`GIF · ${blob.type} · ${formatBytes(blob.size)}`);
     } catch (error) {
-      this.setError(error);
+      this.setError(error, 'gif-failed');
     } finally {
       this.busy.set(false);
     }
@@ -259,20 +263,14 @@ protected async captureGif(): Promise<void> {
       this.replaceUrl(this.frameUrl, blob);
       this.frameInfo.set(`${label} · ${blob.type} · ${formatBytes(blob.size)}`);
     } catch (error) {
-      this.setError(error);
+      this.setError(error, 'canvas-failed');
     }
   }
 
   /** Показывает ошибку сервиса; посторонние значения оборачивает сам. */
-  private setError(error: unknown): void {
+  private setError(error: unknown, fallbackCode: CaptureErrorCode): void {
     this.error.set(
-      isCaptureError(error)
-        ? error
-        : {
-            code: 'unsupported',
-            message: 'Не удалось выполнить захват.',
-            cause: error,
-          },
+      isCaptureError(error) ? error : { code: fallbackCode, cause: error },
     );
   }
 

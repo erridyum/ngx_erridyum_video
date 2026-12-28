@@ -1,23 +1,21 @@
-# TimeDisplayComponent
+# TimeDisplay
 
 Current position and duration as "current / total". Both values are formatted by
 the shared `formatTime` utility from `@erridyum/ngx-video-core`.
 
 Selector: `ngx-time-display`.
 
+## When to use
+
+- Show the current time and total duration next to the player.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - accepts `currentTime` and `duration` in seconds;
 - formats them through `formatTime` and renders them in the template;
-- ensures correct screen-reader output ("00:07 of 01:30").
-
-**Does not:**
-
-- subscribe to `VideoService` or watch `<video>`;
-- request time and duration on its own;
-- manage playback or seeking.
+- adds a screen-reader label: "00:07 of 01:30".
 
 ## Import
 
@@ -51,8 +49,8 @@ No outputs: the component only displays the values it receives.
 ## Behavior
 
 - Below an hour the format is `mm:ss`; from an hour on it is `h:mm:ss`.
-- Invalid values (`NaN`, `Infinity`, negative, `null`/`undefined`) become `00:00` —
-  this is `formatTime` behavior.
+- Finite non-negative numbers are displayed; other values become `00:00` — this is
+  `formatTime` behavior.
 - The fractional part of seconds is truncated: `formatTime` uses `Math.floor`.
 - No `ng-template` is provided: the internal markup is minimal, and the appearance
   is customized with CSS variables and `customClass`.
@@ -99,8 +97,9 @@ Via `customClass` — the class is applied to the **host element** `<ngx-time-di
 
 ## Accessibility
 
-- The text is read as "00:07 of 01:30": the visible `/` is hidden via
-  `aria-hidden="true"`, and a visually hidden "of" is added in its place.
+- The visible `/` is hidden via `aria-hidden="true"`; between the values is a
+  visually hidden label from the dictionary (`controls.timeDisplay.of`) — with the
+  English dictionary the text is read as "00:07 of 01:30".
 - `aria-live` is not used: time changes every second, and announcing every update
   would get in the way. The screen reader will read the value when focus moves to
   the element.

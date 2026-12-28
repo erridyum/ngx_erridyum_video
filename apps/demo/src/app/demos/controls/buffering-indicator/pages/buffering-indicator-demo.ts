@@ -18,7 +18,7 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 /**
  * Демо для BufferingIndicatorComponent.
  *
- * Четыре сценария: живой индикатор поверх видео, ручное переключение состояния
+ * Четыре сценария: индикатор поверх видео, ручное переключение состояния
  * (включая задержку появления), стилизация через `customClass` и собственный
  * индикатор через `indicatorTemplate` со своими `@keyframes`.
  *
@@ -48,11 +48,9 @@ export class BufferingIndicatorDemo {
   /** Для статичного примера стилизации индикатор всегда в состоянии buffering. */
   protected readonly bufferingState: VideoState = 'buffering';
 
-  protected readonly responsibilities = [
-    'Входы: state, delay (задержка появления, мс), indicatorTemplate, customClass; выходов нет.',
-    'Показывается только при state === "buffering"; момент включения определяет VideoService.',
-    'CSS-переменные: --ngx-buffering-size/-thickness/-color/-track-color и все параметры анимации — --ngx-buffering-speed, -easing, -delay, -iteration-count, -direction, -fill-mode, -play-state.',
-    'indicatorTemplate заменяет визуальный спиннер и позволяет задать свои @keyframes в стилях потребителя; role="status" и скрытый текст «Загрузка…» остаются за компонентом.',
+  protected readonly useCases = [
+    'Показать, что видео буферизуется и скоро продолжит воспроизведение.',
+    'Не дать индикатору мигать на коротких паузах.',
   ];
 
   /** Рецепты для блоков «Код примера». */

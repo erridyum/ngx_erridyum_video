@@ -49,11 +49,9 @@ export class ChapterMarkersDemo {
     { id: 'finale', time: 3.5, title: 'Финал' },
   ];
 
-  protected readonly responsibilities = [
-    'Входы: chapters, duration, currentTime, customClass, ariaLabel; выход chapterSelect.',
-    'Маркеры — нативные кнопки: Tab, Enter/Space и focus-visible работают из коробки.',
-    'Клик по маркеру не проваливается в таймлайн; родитель применяет video.seek($event.time).',
-    'Не парсит метаданные видео и не редактирует главы.',
+  protected readonly useCases = [
+    'Показать главы видео метками на таймлайне.',
+    'Переходить к нужной главе по клику на метку.',
   ];
 
   protected onChapterSelect(chapter: ChapterInterface): void {

@@ -1,4 +1,4 @@
-# HlsSourceDirective
+# HlsSource
 
 Attaching an HLS manifest to `<video>`: `hls.js` through a dynamic import, or
 native HLS in Safari. The directive delivers the stream into the media element
@@ -7,9 +7,15 @@ replace `VideoService`.
 
 Selector: `[ngxHlsSource]`.
 
+## When to use
+
+- Play an HLS stream, for example an .m3u8 file.
+- Get the available quality levels and errors.
+- Use native HLS where hls.js isn't needed.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - loads the HLS manifest from the URL in the `ngxHlsSource` input;
 - in a browser with MSE, dynamically imports `hls.js`, creates an instance,
@@ -26,19 +32,6 @@ Selector: `[ngxHlsSource]`.
   `enabled = false`;
 - releases resources when the directive is destroyed.
 
-**Does not:**
-
-- render an interface: the quality select, buttons and error messages are the
-  consumer's job;
-- call `VideoService.play()`, `pause()`, `seek()` or other commands; the video
-  state is kept by the service;
-- load the manifest through `fetch`/`HttpClient` — `hls.js` does that;
-- recover after fatal errors automatically (there is no `recover`);
-- support DASH (that is `DashSourceDirective`) or contain CSS variables,
-  `customClass` and `ng-template`;
-- manage native `controls`, focus and ARIA;
-- touch the DOM on the server.
-
 ## Import
 
 ```ts
@@ -53,9 +46,9 @@ import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 npm install hls.js
 ```
 
-The version is the current `1.x` (`^1.7.4`). The library is imported dynamically
-in the browser only, so it does not end up in the server bundle or in the demo's
-initial chunk.
+The compatible range is declared in the package's `peerDependencies`. The library
+is imported dynamically in the browser only, so it does not end up in the server
+bundle or in the demo's initial chunk.
 
 ## Usage
 
@@ -94,7 +87,7 @@ export class PlayerComponent {
       return;
     }
 
-    // error.code is the machine contract, error.message is ready-made text.
+    // error.code is the machine contract; UI text comes from the NGX_VIDEO_I18N dictionary.
   }
 }
 ```
@@ -118,7 +111,7 @@ the binding.
 | `level`        | `string \| null` | `null`  | Level `id` from `QualityInterface`; `null` means automatic selection |
 
 The URL is a string, not an object: the `hls.js` configuration is not part of
-this building block. Leading and trailing spaces are trimmed; a string of only
+this directive. Leading and trailing spaces are trimmed; a string of only
 spaces is treated as empty.
 
 ## Outputs
@@ -147,10 +140,10 @@ Player selection order:
 4. If neither works, an `error` is emitted with the code
    `source-not-supported`.
 
-The MSE path takes priority on purpose: browsers like Edge formally support HLS
-natively (`canPlayType` returns `maybe`), but without `hls.js` they do not report
-quality levels and recover from errors worse. That is why native mode is exactly
-a fallback, not the main path.
+The MSE path takes priority: browsers like Edge formally support HLS natively
+(`canPlayType` returns `maybe`), but without `hls.js` they do not report quality
+levels and recover from errors worse. That is why native mode is a fallback, not
+the main path.
 
 In native mode there are no quality levels: `hls.js` does not take part in
 parsing the manifest, so `levelsChange` is not emitted and `level` is ignored.
@@ -162,7 +155,7 @@ Levels are mapped from `hls.levels` after `MANIFEST_PARSED`:
 | Field     | Value                                                                                                             |
 | --------- | ----------------------------------------------------------------------------------------------------------------- |
 | `id`      | `name` from the manifest, otherwise `<height>p`, otherwise `level-<index>`; on a collision `-<index>` is appended |
-| `label`   | `<height>p`, otherwise `name`, otherwise `Level N`                                                                |
+| `label`   | `<height>p`, otherwise `name`, otherwise the dictionary template `sources.levelFallback`                          |
 | `width`   | Frame width, if known                                                                                             |
 | `height`  | Frame height, if known                                                                                            |
 | `bitrate` | Bitrate in bits per second, if known                                                                              |
@@ -185,7 +178,8 @@ Fatal hls.js errors (`fatal: true`) are mapped to `VideoError`:
 
 `cause` is the original hls.js data, unchanged. Non-fatal errors are ignored:
 they are regular level switches and segment reloads. No automatic `recover` is
-performed: the consumer decides whether to retry.
+performed: the consumer decides whether to retry. The human-readable text is not
+part of `VideoError`: the UI gets it by `code` from the `NGX_VIDEO_I18N` dictionary.
 
 Separately, without the involvement of hls.js, these are emitted:
 
@@ -199,7 +193,7 @@ Separately, without the involvement of hls.js, these are emitted:
 
 `<video>` has a DOM `error` event, and Angular subscribes `(error)` both to the
 directive output and to that event. So the handler receives either a `VideoError`
-(with `code` and `message`) or a native `Event` (no such fields). Native media
+(with `code` and `cause`) or a native `Event` (no such fields). Native media
 errors are already handled by `VideoService` through `VideoService.error`, so in
 the handler it is enough to filter out values without `code`:
 
@@ -230,6 +224,13 @@ absent, but in native mode and when the source is cleared they are possible.
 - Cleanup happens in `DestroyRef`: `hls.destroy()`, listeners removed, references
   cleared. Angular removes the `<video>` itself from the DOM.
 
+## Accessibility
+
+- The directive does not manage the interface, focus, or ARIA;
+- `<video>` and quality controls remain on the consumer's side;
+- The quality select must have a label (`label` or `aria-label`);
+- A dynamic error message must have `role="alert"`.
+
 ## SSR
 
 The directive does not use `window`, `document` or `hls.js` at module top level.
@@ -237,13 +238,6 @@ On the server the effects do not touch the DOM and do not start loading the
 manifest; the dynamic import of `hls.js` runs in the browser only, after the
 `isPlatformBrowser` check. Levels, errors and `autoplay` are not emitted on the
 server.
-
-## Accessibility
-
-The directive does not manage the interface, focus or ARIA: `<video>` and the
-quality control elements remain the consumer's responsibility. The quality select
-must have a label (`label` or `aria-label`), and an error message needs
-`role="alert"` if it appears dynamically.
 
 ---
 

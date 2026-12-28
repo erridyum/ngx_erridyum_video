@@ -1,31 +1,26 @@
-# SubtitleRendererComponent
+# SubtitleRenderer
 
 WebVTT subtitle layer on top of video: accepts already loaded track content and
-the current time, selects active cues and renders them as plain text. The
-component does not download VTT, does not manage tracks and knows nothing about
-`VideoService` — all of that stays on the parent side.
+the current time, selects active cues and renders them as plain text. A cue is one
+subtitle entry with a start time, an end time, and text. The component does not
+download VTT, does not manage tracks and knows nothing about `VideoService` — all
+of that stays on the parent side.
 
 Selector: `ngx-subtitle-renderer`.
 
+## When to use
+
+- Display WebVTT subtitles.
+
 ## Purpose and responsibilities
 
-**Does:**
+**What it can do:**
 
 - parses WebVTT content into cues when `vtt` changes;
 - selects active cues by the rule `start <= currentTime < end`;
 - renders all active cues in file order, one below another;
 - displays multiline text via `white-space: pre-line`, without `innerHTML`;
 - supports `enabled`, `customClass` and the `--ngx-subtitle-*` CSS variables.
-
-**Does not:**
-
-- load VTT by URL: `vtt` is content, not a link;
-- use `fetch`, `HttpClient` or `src`, and does not handle CORS and caching;
-- manage selecting, enabling and disabling tracks;
-- call media methods and knows nothing about `VideoService`;
-- parse WebVTT inline tags as markup: the tags are stripped, the text stays
-  plain text;
-- manage focus, add `tabindex`, `role` or `aria-live`.
 
 ## Import
 
@@ -84,29 +79,10 @@ the parent's responsibility: the component receives ready-made text.
 | `enabled`     | `boolean` | `true`       | Whether to show subtitles; `false` removes cues from the DOM |
 | `customClass` | `string`  | `''`         | Additional CSS class for the host element                    |
 
-There are no outputs. There is no `ng-template` either: subtitle text is plain,
-and customization is limited to CSS variables and `customClass`.
+## Outputs
 
-## CSS variables
-
-All values are defined in `:host`, so the component works out of the box and
-can be overridden without editing the sources.
-
-| Variable                       | Default                        | Description                                    |
-| ------------------------------ | ------------------------------ | ---------------------------------------------- |
-| `--ngx-subtitle-color`         | `#ffffff`                      | Text color                                     |
-| `--ngx-subtitle-bg`            | `rgba(0, 0, 0, 0.65)`          | Background of the cue plate                    |
-| `--ngx-subtitle-font-family`   | `inherit`                      | Font                                           |
-| `--ngx-subtitle-font-size`     | `1rem`                         | Font size                                      |
-| `--ngx-subtitle-font-weight`   | `500`                          | Font weight                                    |
-| `--ngx-subtitle-line-height`   | `1.35`                         | Line height                                    |
-| `--ngx-subtitle-padding`       | `0.25rem 0.5rem`               | Inner padding of the plate                     |
-| `--ngx-subtitle-border-radius` | `0.25rem`                      | Plate corner radius                            |
-| `--ngx-subtitle-gap`           | `0.25rem`                      | Spacing between simultaneous cues              |
-| `--ngx-subtitle-bottom`        | `1rem`                         | Layer offset from the bottom edge of the video |
-| `--ngx-subtitle-max-width`     | `90%`                          | Maximum plate width                            |
-| `--ngx-subtitle-text-shadow`   | `0 1px 2px rgba(0, 0, 0, 0.9)` | Text shadow                                    |
-| `--ngx-subtitle-z-index`       | `2`                            | Layer above the video                          |
+There are no outputs: the component only renders active cues, while the VTT
+content and current time arrive through inputs.
 
 ## Parsing rules
 
@@ -130,8 +106,8 @@ with `start >= end` or with empty text. The parser does not throw exceptions.
 
 ## Behavior
 
-- A cue is active when `start <= currentTime < end`. If `currentTime` is not a
-  finite number, there are no active cues.
+- Active cues are chosen for a finite `currentTime`: a cue is active when
+  `start <= currentTime < end`.
 - Several cues can be active at once: all are rendered, in file order, one
   below another with the `--ngx-subtitle-gap` spacing.
 - With `enabled = false` the layer contains no cues: the elements are removed
@@ -145,7 +121,31 @@ with `start >= end` or with empty text. The parser does not throw exceptions.
 - When `vtt` changes, parsing runs again; when `currentTime` changes, the
   already parsed array is used.
 
+## CSS variables
+
+All values are defined in `:host`, so the component works out of the box and
+can be overridden without editing the sources.
+
+| Variable                       | Default                        | Description                                    |
+| ------------------------------ | ------------------------------ | ---------------------------------------------- |
+| `--ngx-subtitle-color`         | `#ffffff`                      | Text color                                     |
+| `--ngx-subtitle-bg`            | `rgba(0, 0, 0, 0.65)`          | Background of the cue plate                    |
+| `--ngx-subtitle-font-family`   | `inherit`                      | Font                                           |
+| `--ngx-subtitle-font-size`     | `1rem`                         | Font size                                      |
+| `--ngx-subtitle-font-weight`   | `500`                          | Font weight                                    |
+| `--ngx-subtitle-line-height`   | `1.35`                         | Line height                                    |
+| `--ngx-subtitle-padding`       | `0.25rem 0.5rem`               | Inner padding of the plate                     |
+| `--ngx-subtitle-border-radius` | `0.25rem`                      | Plate corner radius                            |
+| `--ngx-subtitle-gap`           | `0.25rem`                      | Spacing between simultaneous cues              |
+| `--ngx-subtitle-bottom`        | `1rem`                         | Layer offset from the bottom edge of the video |
+| `--ngx-subtitle-max-width`     | `90%`                          | Maximum plate width                            |
+| `--ngx-subtitle-text-shadow`   | `0 1px 2px rgba(0, 0, 0, 0.9)` | Text shadow                                    |
+| `--ngx-subtitle-z-index`       | `2`                            | Layer above the video                          |
+
 ## Styling
+
+There is no `ng-template` either: subtitle text is plain, and customization is
+limited to CSS variables and `customClass`.
 
 Override on the component itself:
 

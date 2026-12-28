@@ -1,26 +1,29 @@
 # @erridyum/ngx-video-core
 
-The foundation of the `ngx-video` ecosystem: a headless service and a directive
-for working with `<video>`. The package contains no markup or styles — only state
-and control of the media element.
+The foundation of `ngx-erridyum-video`: a service and directive for working with
+`<video>` in Angular. The package brings no markup or styles — only video state
+and control over it.
+
+## When to use
+
+- Track the state of a plain `<video>` in Angular: playback, time, volume, buffer, and errors.
+- Control it from your own UI: play and pause, seek, change the volume and playback speed.
 
 ## What's inside
 
-| Entity                                       | Purpose                                                                                |
-| -------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `VideoService`                               | The single source of truth for `<video>` state: signals, Observables, control commands |
-| `VideoDirective` (`[ngxVideo]`)              | Binds a `<video>` element to the service: `connect()` / `disconnect()`                 |
-| `VideoState`, `VideoError`, `VideoErrorCode` | State and error types                                                                  |
-| `Quality`                                    | Shared quality-level type for the future `sources` package                             |
-| `formatTime`                                 | Formats seconds as `mm:ss` / `h:mm:ss`                                                 |
+| Entity                                       | Purpose                                                                                                       | Documentation                                      |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `VideoService`                               | Keeps the video state and controls it: time, volume, playback, errors. Available as signals and Observables.  | [README](src/lib/services/video-service/README.md) |
+| `VideoDirective` (`[ngxVideo]`)              | Connects a `<video>` element to the service. Usually, attaching the directive to the element is all you need. | —                                                  |
+| `VideoState`, `VideoError`, `VideoErrorCode` | State and error types.                                                                                        | —                                                  |
+| `QualityInterface`                           | Describes a quality level for HLS/DASH streams; used by the `sources` package and the quality selector.       | —                                                  |
+| `formatTime`                                 | Turns seconds into `mm:ss` or `h:mm:ss`.                                                                      | —                                                  |
+| `NGX_VIDEO_I18N`, `NgxVideoI18n`             | Shared dictionary of user-facing strings, its type, and the `provideNgxVideoI18n` provider.                   | [Localization](#localization)                      |
 
 ## Requirements
 
 - Angular 22+
 - RxJS 7.8+
-
-The package is not yet published to npm (version `1.0.0` is in preparation). Inside the
-monorepo it is wired up through `paths` in `tsconfig.base.json`.
 
 ## Installation
 
@@ -54,146 +57,22 @@ export class PlayerComponent {
 }
 ```
 
-The directive locates the `<video>`, calls `connect()` on initialization, and
-from that moment on the service listens to the element's native events. When the
-component is destroyed, it calls `disconnect()` and resets the state.
+The directive connects the service to `<video>` and listens to its events. When the component is destroyed, it disconnects the service and resets the state.
 
-## How it works
-
-**Signals are the source of truth.** Inside the service, state is kept in a
-`WritableSignal` and exposed through `asReadonly()`. Observable mirrors are
-created from signals via `toObservable()`, so both representations always stay
-consistent: `time()` and `time$` cannot diverge.
-
-**No DOM magic.** The service does not create elements, does not manage layout,
-and knows nothing about CSS. All it does is read and write `HTMLVideoElement`
-properties and listen to its events.
-
-**Errors are normalized.** Native `MediaError` codes and browser refusals are
-turned into a `VideoError` with a machine-readable code, so the UI does not
-depend on message text.
-
-### Multiple players on a page
-
-By default `VideoService` is a singleton (`providedIn: 'root'`), which is enough
-for a single player. If there are several players, add
-`providers: [VideoService]` to the player component — the directive inside its
-template will receive a local instance:
-
-```typescript
-@Component({
-  selector: 'app-player',
-  imports: [VideoDirective],
-  providers: [VideoService],
-  templateUrl: './player.html',
-})
-export class PlayerComponent {
-  readonly video = inject(VideoService);
-}
-```
-
-Without a local provider, two `<video ngxVideo>` in one application will share a
-single service instance, and state will "jump" between the elements.
+Detailed service documentation — signals, Observables, commands, states, errors,
+and SSR — is in the [VideoService README](src/lib/services/video-service/README.md).
 
 ## API
 
-### Lifecycle
-
-| Method                                     | Description                                                                                                       |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| `connect(element: HTMLVideoElement): void` | Binds the service to the element. Called by the directive; only needed manually when using the service without it |
-| `disconnect(): void`                       | Removes the listeners and resets state. The element is not removed from the DOM                                   |
-
-```typescript
-export class PlayerComponent implements AfterViewInit, OnDestroy {
-  readonly video = inject(VideoService);
-  private readonly videoEl = viewChild.required<ElementRef<HTMLVideoElement>>('videoEl');
-
-  ngAfterViewInit(): void {
-    this.video.connect(this.videoEl().nativeElement);
-  }
-
-  ngOnDestroy(): void {
-    this.video.disconnect();
-  }
-}
-```
-
-### State signals
-
-| Signal         | Type                         | Description                                                           |
-| -------------- | ---------------------------- | --------------------------------------------------------------------- |
-| `time`         | `Signal<number>`             | Current position in seconds                                           |
-| `duration`     | `Signal<number>`             | Duration in seconds (`0` until metadata is loaded)                    |
-| `state`        | `Signal<VideoState>`         | Player state                                                          |
-| `volume`       | `Signal<number>`             | Volume `0…1`                                                          |
-| `muted`        | `Signal<boolean>`            | Sound is off                                                          |
-| `playbackRate` | `Signal<number>`             | Playback rate                                                         |
-| `buffered`     | `Signal<number>`             | End of the buffered range containing the current position, in seconds |
-| `fullscreen`   | `Signal<boolean>`            | Fullscreen mode                                                       |
-| `error`        | `Signal<VideoError \| null>` | Last error                                                            |
-
-Derived values:
-
-| Signal      | Type              | Description                                       |
-| ----------- | ----------------- | ------------------------------------------------- |
-| `progress`  | `Signal<number>`  | Progress `0…1` (`time / duration`, capped at one) |
-| `isPlaying` | `Signal<boolean>` | `state === 'playing'` (buffering is not included) |
-| `hasError`  | `Signal<boolean>` | An error is active                                |
-
-### Observable mirrors
-
-Every signal has an RxJS representation:
-
-`time$`, `duration$`, `state$`, `volume$`, `muted$`, `playbackRate$`,
-`buffered$`, `fullscreen$`, `error$`.
-
-```typescript
-import { toSignal } from '@angular/core/rxjs-interop';
-
-readonly time = toSignal(inject(VideoService).time$, { initialValue: 0 });
-```
-
-Signals are more convenient in templates; Observables are better for operators
-(`debounceTime`, `switchMap`, `combineLatest`). Both representations are
-synchronous with each other.
-
-### Commands
-
-| Method                          | Returns         | Description                                                             |
-| ------------------------------- | --------------- | ----------------------------------------------------------------------- |
-| `play()`                        | `Promise<void>` | Starts playback. Does not throw: a browser refusal lands in `error`     |
-| `pause()`                       | `void`          | Pause                                                                   |
-| `toggle()`                      | `void`          | Toggles playback                                                        |
-| `seek(time: number)`            | `void`          | Seeks to an absolute position; the value is clamped to the video bounds |
-| `seekBy(delta: number)`         | `void`          | Seeks by an offset (may be negative)                                    |
-| `setVolume(volume: number)`     | `void`          | Volume `0…1`; the value is clamped                                      |
-| `setMuted(muted: boolean)`      | `void`          | Turns sound on/off                                                      |
-| `toggleMute()`                  | `void`          | Toggles sound                                                           |
-| `setPlaybackRate(rate: number)` | `void`          | Playback rate (values `<= 0` are ignored)                               |
-| `requestFullscreen()`           | `Promise<void>` | Requests fullscreen mode for the `<video>`                              |
-| `exitFullscreen()`              | `Promise<void>` | Exits fullscreen mode                                                   |
-| `toggleFullscreen()`            | `Promise<void>` | Toggles fullscreen mode                                                 |
-
-Details:
-
-- `play()` ignores `AbortError` (playback was interrupted by `pause`/`seek`) and
-  turns `NotAllowedError` (autoplay is blocked) into an error with the code
-  `playback-blocked`.
-- `seek()` does not fail if the element is not yet ready to seek: the command is
-  ignored, and the actual time will come from the element's events.
-- `requestFullscreen()`/`exitFullscreen()` do not throw: a browser refusal (for
-  example, an iframe without `allowfullscreen`) is simply ignored.
-
 ### Directive
 
-Selector: `video[ngxVideo]`, `exportAs: 'ngxVideo'`.
+Attach the directive to `<video>` (selector `video[ngxVideo]`, `exportAs: 'ngxVideo'`):
 
 ```html
 <video ngxVideo [src]="src"></video>
 ```
 
-Accessing the service through `exportAs`:
+You can also get the service from the directive itself:
 
 ```html
 <video ngxVideo #player="ngxVideo" [src]="src"></video> <button (click)="player.service.toggle()">Play</button>
@@ -208,7 +87,6 @@ type VideoErrorCode = 'aborted' | 'network' | 'decode' | 'source-not-supported' 
 
 interface VideoError {
   readonly code: VideoErrorCode;
-  readonly message: string;
   readonly cause?: unknown;
 }
 
@@ -221,8 +99,8 @@ interface QualityInterface {
 }
 ```
 
-`Quality` is declared in `core` as a shared type for the `sources` package
-(HLS/DASH and quality selection). `VideoService` itself does not use it.
+`QualityInterface` is a shared type for the `sources` package (HLS/DASH and
+quality selection). `VideoService` itself does not keep quality levels.
 
 ### `formatTime` utility
 
@@ -240,76 +118,166 @@ formatTime(-5); // '00:00'
 formatTime(null); // '00:00'
 ```
 
-Invalid values (`NaN`, `Infinity`, `null`, `undefined`, negative) become
-`'00:00'`, so the template never displays garbage.
+Finite non-negative numbers are supported; other values become `'00:00'`, so the
+template never displays garbage.
 
-## State machine
+## Localization
 
-`VideoState` changes in response to the element's native events:
+Every user-facing string in the library — labels, ARIA text, and error messages —
+lives in the typed `NgxVideoI18n` dictionary. Components receive it through the
+`NGX_VIDEO_I18N` token, so no text is hard-coded in their logic. The library has no
+list of languages and no binding to language codes: the application decides which
+dictionary to pass. The layer's demo and API are on the
+[localization page](src/lib/i18n/README.md).
 
-| Event             | Result                                                     |
-| ----------------- | ---------------------------------------------------------- |
-| `play`, `playing` | `playing`                                                  |
-| `pause`           | `paused` (unless playback has already ended)               |
-| `ended`           | `ended`                                                    |
-| `waiting`         | `buffering`                                                |
-| `canplay`         | `paused`/`playing`, if there was buffering before          |
-| `seeking`         | `seeking`                                                  |
-| `seeked`          | `ended`, `paused`, or `playing` — depending on the element |
-| `loadedmetadata`  | `paused`/`playing`, plus writing `duration` and `time`     |
-| `loadstart`       | error reset, `idle`                                        |
-| `emptied`         | `time = 0`, `duration = 0`, `buffered = 0`, `idle`         |
-| `error`           | `error` + a populated `VideoError`                         |
+### Dictionary and API
 
-Meaning of the values:
+- `NGX_VIDEO_I18N_EN` — English dictionary, used by default.
+- `NGX_VIDEO_I18N_RU` — ready Russian dictionary.
+- `provideNgxVideoI18n(base, overrides?)` — provides a base dictionary and optional
+  partial overrides. Both arguments can be signals.
+- `NgxVideoI18nOverrides` — partial dictionary type: override only the strings you
+  need.
+- `mergeVideoI18n(base, overrides)` — merges a partial dictionary over a base one and
+  returns a full dictionary.
+- `NGX_VIDEO_I18N` — token for reading the dictionary and switching languages at
+  runtime.
+- `formatVideoI18n(template, values)` — fills placeholders such as `{title}` and
+  `{time}`.
 
-- `idle` — the element exists, but metadata has not been loaded yet;
-- `playing` — playback is running;
-- `paused` — paused;
-- `buffering` — loading is in progress, playback is suspended;
-- `seeking` — a seek is in progress;
-- `ended` — playback has finished;
-- `error` — an error occurred.
+Keys are grouped by package:
 
-## Errors
+- `errors` — `VideoError` messages keyed by `VideoErrorCode`;
+- `controls` — `bufferingIndicator.loading`, `fullscreenButton.enter`/`exit`,
+  `playButton.play`/`pause`, `timeDisplay.of`, `volumeSlider.label`;
+- `timeline` — `timeline.label`/`valueText`,
+  `chapterMarkers.groupLabel`/`markerLabel`;
+- `extras` — `clickToPlayOverlay.label`, `errorDisplay.retry`,
+  `speedControl.label`;
+- `sources` — `levelFallback`, `qualitySwitcher.auto`/`label`;
+- `capture` — `errors` keyed by `CaptureErrorCode`,
+  `clipRecorder.groupLabel`/`start`/`stop`/`startAria`/`stopAria`,
+  `screenshotButton.capture`/`capturing`.
 
-| Code                   | Source                                                      |
-| ---------------------- | ----------------------------------------------------------- |
-| `aborted`              | `MediaError` 1: loading was aborted                         |
-| `network`              | `MediaError` 2: network error                               |
-| `decode`               | `MediaError` 3: failed to decode the stream                 |
-| `source-not-supported` | `MediaError` 4: format is not supported                     |
-| `playback-blocked`     | `NotAllowedError` on `play()`: the browser blocked autoplay |
-| `unknown`              | everything else                                             |
+`timeline.timeline.valueText`, `timeline.chapterMarkers.markerLabel`, and
+`sources.levelFallback` are templates with placeholders; `formatVideoI18n` fills
+them. Component inputs such as `ariaLabel` override the label of a specific instance
+on top of the dictionary.
 
-`message` is ready-to-show user text (Russian by default), `cause` is the
-original error (`MediaError`, `DOMException`, or an untyped object). For logic
-and localization use `code`, not `message`.
+### Error text
 
-## SSR
+`VideoError` and `CaptureError` contain only `code` and `cause`: there is no
+ready-made text in the error. The UI gets the message from the dictionary by code:
 
-The service is SSR-safe: outside the browser, `connect()` does not attach
-listeners and does not touch the DOM, and state remains `idle`. This allows
-rendering pages with a player on the server without crashing on a missing
-`HTMLVideoElement`.
+```ts
+readonly i18n = inject(NGX_VIDEO_I18N);
 
-## Scope
+@if (video.error(); as error) {
+  <p role="alert">{{ i18n().errors[error.code] }}</p>
+}
+```
 
-`VideoService` does **not**:
+`ErrorDisplayComponent` from the `extras` package does this itself. In your own screen,
+use the `errors` entry for `VideoError` and the `capture.errors` entry for
+`CaptureError`.
 
-- manage the player's DOM structure or create buttons;
-- render subtitles and frame previews;
-- know about CSS, layout, or themes;
-- keep the list of quality levels — that is the job of the `sources` package.
+### Ready-made language
 
-UI components live in `@erridyum/ngx-video-controls` and the following packages
-of the ecosystem.
+The English dictionary works without configuration. Russian is enabled in one line:
+
+```ts
+import { NGX_VIDEO_I18N_RU, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [provideNgxVideoI18n(NGX_VIDEO_I18N_RU)],
+});
+```
+
+### Your own language
+
+A complete dictionary of any language is an `NgxVideoI18n` object; it can be passed
+as the first argument of `provideNgxVideoI18n`. For an incremental translation, it is
+easier to start from a ready base and override only the translated keys:
+
+```ts
+import { NGX_VIDEO_I18N_EN, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideNgxVideoI18n(NGX_VIDEO_I18N_EN, {
+      errors: {
+        network: 'Das Video konnte nicht geladen werden.',
+      },
+      controls: {
+        playButton: {
+          play: 'Abspielen',
+          pause: 'Pause',
+        },
+      },
+    }),
+  ],
+});
+```
+
+Untranslated keys remain English. If you need a standalone complete dictionary for
+reuse, build it with `mergeVideoI18n(NGX_VIDEO_I18N_EN, overrides)`.
+
+### Partial overrides
+
+The second argument of `provideNgxVideoI18n` is a deep partial: you can change one
+string without listing the other keys and even the other messages in the same group.
+
+```ts
+import { NGX_VIDEO_I18N_EN, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideNgxVideoI18n(NGX_VIDEO_I18N_EN, {
+      errors: {
+        network: 'The video server is unavailable.',
+      },
+    }),
+  ],
+});
+```
+
+This works for every dictionary key: error messages, labels, ARIA text, and templates.
+If an override depends on the locale, pass signals for both the base dictionary and
+the overrides — components update when they change.
+
+### Runtime language switching
+
+The application chooses the language: the library only receives a dictionary. If the
+locale lives in a signal, build a `computed` from the locale table and pass it to
+`provideNgxVideoI18n`. When the signal changes, components update without a reload.
+
+```ts
+import { computed, signal } from '@angular/core';
+import { NGX_VIDEO_I18N_EN, NGX_VIDEO_I18N_RU, provideNgxVideoI18n, type NgxVideoI18n } from '@erridyum/ngx-video-core';
+
+// Application locales mapped to library dictionaries.
+const LIBRARY_I18N: Record<'en' | 'ru', NgxVideoI18n> = {
+  en: NGX_VIDEO_I18N_EN,
+  ru: NGX_VIDEO_I18N_RU,
+};
+
+// locale is the application's current-locale signal.
+const locale = signal<'en' | 'ru'>('en');
+const i18n = computed(() => LIBRARY_I18N[locale()]);
+
+bootstrapApplication(AppComponent, {
+  providers: [provideNgxVideoI18n(i18n)],
+});
+```
+
+If the locale comes from a DI service, the same `computed` can be returned from a
+factory for the `NGX_VIDEO_I18N` provider — that is how the demo site selects its
+dictionary. Adding a language to an application is a dictionary plus an entry in the
+locale table; the library does not limit their number.
 
 ## Compatibility
 
-The public contract (signal names, Observables, methods, type fields) is fixed
-under semver. Breaking changes only in a major version. While the version is
-`0.x`, the API may change in minor releases, but we try to avoid that.
+Signal names, Observables, methods, and type fields are a public contract.
 
 ## License
 

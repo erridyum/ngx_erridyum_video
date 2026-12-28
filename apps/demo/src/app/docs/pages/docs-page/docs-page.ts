@@ -13,17 +13,19 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 
-import { LocaleService } from '../../../i18n/services/locale.service';
 import { SITE_BASE, SITE_NAME } from '../../../constants/site.constants';
+import { LocaleService } from '../../../i18n/services/locale.service';
 import { SeoService } from '../../../services/seo.service';
 import { splitOnce } from '../../../utils/split-once.util';
 import { DocsLayoutComponent } from '../../components/docs-layout/docs-layout';
 import { DocsTabsComponent } from '../../components/docs-tabs/docs-tabs';
 import type { DocsPageData } from '../../interfaces/docs-page-data.interface';
+import type { DocsTocGroup } from '../../interfaces/docs-toc-group.interface';
 import { decodeFragment } from '../../utils/decode-fragment.util';
 
 /**
- * Страница API-справки `/docs/<пакет>` и `/docs/<пакет>/<кирпич>`.
+ * Страница документации: обзор пакета `/docs/<пакет>` и API-справка кирпича
+ * `/docs/<пакет>/<кирпич>/api`. Вкладки «Пример» и «API» есть только у кирпича.
  *
  * HTML приходит из resolver'а: на сборке — из сгенерированного серверного
  * модуля, в браузере — из `TransferState` после пререндера или из JSON-ассета
@@ -31,8 +33,8 @@ import { decodeFragment } from '../../utils/decode-fragment.util';
  * не находит расхождений.
  *
  * `bypassSecurityTrustHtml` используется осознанно: генератор экранирует сырой
- * HTML из README и сам собирает разметку, а стандартный санитайзер Angular
- * вырезал бы `id` заголовков — без них не работают якоря.
+ * HTML из README и сам собирает разметку, а стандартная очистка Angular
+ * вырезала бы `id` заголовков — без них не работают якоря.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -54,11 +56,26 @@ export class DocsPage {
   private readonly router = inject(Router);
   private readonly document = inject(DOCUMENT);
 
-  protected readonly toc = computed(() =>
-    (this.docsPage()?.headings ?? []).filter(
-      (heading) => heading.level === 2 || heading.level === 3,
-    ),
-  );
+  /** Оглавление: H2 собираем в группы вместе с вложенными H3. */
+  protected readonly tocGroups = computed<readonly DocsTocGroup[]>(() => {
+    const groups: DocsTocGroup[] = [];
+    let current: DocsTocGroup | null = null;
+
+    for (const heading of this.docsPage()?.headings ?? []) {
+      if (heading.level === 2) {
+        current = { heading, children: [] };
+        groups.push(current);
+        continue;
+      }
+
+      if (heading.level === 3 && current) {
+        current.children.push(heading);
+      }
+    }
+
+    return groups;
+  });
+
   protected readonly safeHtml = computed<SafeHtml | string>(() => {
     const page = this.docsPage();
 
@@ -149,7 +166,7 @@ export class DocsPage {
    *
    * Ссылки собраны с подпутём GitHub Pages (`/ngx_erridyum_video/en/docs/core/`),
    * а `routerLink` добавляет базу сам, поэтому префикс отрезаем. Завершающий
-   * слэш тоже убираем: `navigateByUrl` разбирает строку без нормализации
+   * слэш тоже убираем: `navigateByUrl` парсит строку без нормализации
    * `Location` (она срезает слэш только при переходах по адресу), и пустой
    * последний сегмент `/en/docs/core/` не находит маршрут. На своём домене
    * без подпути `SITE_BASE` пустой — слэш всё равно нормализуется.

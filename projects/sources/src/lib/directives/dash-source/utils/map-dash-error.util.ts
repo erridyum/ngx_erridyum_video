@@ -2,7 +2,6 @@ import type { VideoError, VideoErrorCode } from '@erridyum/ngx-video-core';
 
 import {
   DASH_DECODE_ERROR_CODES,
-  DASH_ERROR_MESSAGES,
   DASH_IGNORED_ERROR_CODES,
   DASH_NETWORK_ERROR_CODES,
   DASH_SOURCE_ERROR_CODES,
@@ -15,7 +14,7 @@ import type {
 /**
  * Переводит ошибку dash.js в публичный `VideoError`.
  *
- * `ERROR` в dash.js терминален, но ошибки разбора субтитров не должны попадать
+ * `ERROR` в dash.js терминален, но ошибки парсинга субтитров не должны попадать
  * в интерфейс — возвращается `null`. `cause` — исходные данные dash.js без
  * изменений.
  */
@@ -38,7 +37,6 @@ export function mapDashError(event: unknown): VideoError | null {
 
     return {
       code,
-      message: DASH_ERROR_MESSAGES[code],
       cause: event,
     };
   }
@@ -54,7 +52,6 @@ export function mapDashError(event: unknown): VideoError | null {
 
     return {
       code,
-      message: DASH_ERROR_MESSAGES[code],
       cause: event,
     };
   }

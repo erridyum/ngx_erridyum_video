@@ -6,9 +6,7 @@ export function isVideoError(value: unknown): value is VideoError {
     return false;
   }
 
-  const candidate = value as { code?: unknown; message?: unknown };
+  const candidate = value as { code?: unknown };
 
-  return (
-    typeof candidate.code === 'string' && typeof candidate.message === 'string'
-  );
+  return typeof candidate.code === 'string';
 }

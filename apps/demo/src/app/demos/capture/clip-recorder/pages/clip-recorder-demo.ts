@@ -9,7 +9,11 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
 import type { CaptureError } from '@erridyum/ngx-video-capture';
 
@@ -23,7 +27,7 @@ import { formatDuration } from '../utils/format-duration.util';
 /**
  * Демо для ClipRecorderComponent.
  *
- * Живое видео с публичного CDN: запись выполняет `CaptureService.recordClip()`,
+ * Видео с публичного CDN: запись выполняет `CaptureService.recordClip()`,
  * компонент владеет `ClipRecording` и отдаёт готовый `Blob`, а воспроизведением
  * управляет `VideoService`. Предпросмотр и скачивание — задача демо, не
  * компонента. Object URL освобождаются в `DestroyRef`.
@@ -48,6 +52,7 @@ export class ClipRecorderDemo {
   private readonly objectUrls = new Set<string>();
 
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   /** Публичное видео с CORS-заголовками: иначе запись может быть недоступна. */
   protected readonly src =
@@ -104,13 +109,9 @@ export class ClipRecorderDemo {
     () => this.clip()?.fileName ?? '—',
   );
 
-  protected readonly responsibilities = [
-    'Вызывает CaptureService.recordClip() и владеет полученным ClipRecording; кодирование остаётся в сервисе.',
-    'Пока идёт запись, старт заблокирован, а «Остановить» доступна даже при disabled = true: запись нужно завершить.',
-    'Таймер с нуля, обновление каждые 250 мс, авто-стоп по maxDuration; лимит фиксируется на момент старта.',
-    'Ошибки старта, stop() и состояние error отдаёт в recordError как CaptureError; чужое исключение — recording-failed с cause.',
-    'Плеером не управляет и файлы не скачивает: Blob уходит в recordStop, ссылку и скачивание готовит демо.',
-    'SSR без DOM на верхнем уровне; пакет PRO — распространяется платно.',
+  protected readonly useCases = [
+    'Дать пользователю записать фрагмент видео.',
+    'Ограничить длину клипа и показать таймер.',
   ];
 
   /** Рецепты для блоков «Код примера». */
@@ -152,7 +153,7 @@ export class PlayerComponent {
   }
 
   protected onError(error: CaptureError): void {
-    console.warn(error.code, error.message);
+    console.warn(error.code, error.cause);
   }
 }`,
 
@@ -163,7 +164,7 @@ export class PlayerComponent {
 // По достижении лимита компонент сам вызывает stop():
 // recordStop придёт один раз, таймер зафиксируется.
 //
-// Лимит фиксируется на момент старта: изменение входа
+// Лимит фиксируется на момент старта: изменение Input
 // во время записи не меняет текущий лимит.
 //
 // Некорректное значение заменяется на 30,
@@ -175,7 +176,7 @@ import type { CaptureError } from '@erridyum/ngx-video-capture';
 protected onError(error: CaptureError): void {
   // code: unsupported | recording-failed | aborted.
   // Чужое исключение компонент оборачивает в recording-failed с cause.
-  console.warn(error.code, error.message, error.cause);
+  console.warn(error.code, error.cause);
 }
 
 // Если ClipRecording.state() перешла в error во время записи,
