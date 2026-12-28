@@ -141,3 +141,5 @@
 - **2026-12-28** — `npm audit` снова 0: `css-what` и `domutils` обновлены `npm audit fix` (через `@angular/build` → `beasties`), `minimatch@11.0.28` и `semver@7.8.6` закреплены через `overrides` в корневом `package.json`; `package-lock.json` обновлён. Пункт шага 5 закрыт.
 
 - **2026-12-28** — GitHub About заполнен: английское описание, ссылка на сайт и 15 topics. Баннеры, скриншоты и бейджи решили не добавлять — документация и демо уже показывают продукт. В roadmap оформление GitHub сокращено до About и topics, ссылки на npm/Releases и SEO пакетов перенесены в шаг 3 после публикации.
+
+- **2026-12-28** — Nx обновлён с `24.1.0-beta.2` до stable `24.2.1` (все `@nx/*` синхронно): патч `patches/nx+*.patch`, `patch-package` и `postinstall` удалены, `npx nx build demo` без патча зелёный. `overrides` для `semver` убран, для `minimatch` остался из-за пина `11.0.8` в Nx. `npm sbom` на stable проходит. Версия документации и корневой `package.json` переведены на `1.0.0`.
