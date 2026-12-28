@@ -16,8 +16,8 @@
 библиотеки — общий словарь `NGX_VIDEO_I18N`: английский по умолчанию, готовый
 русский, частичные переопределения; `VideoError` и `CaptureError` хранят только
 `code`/`cause`, строки пакетов и демо берутся из словаря. Стек обновлён:
-Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15. Последние пайплайны в GitHub
-и GitLab зелёные; новые уязвимости `npm audit` (12 записей) — в шаге 5.
+Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15, `npm audit` — 0 уязвимостей.
+Последние пайплайны в GitHub и GitLab зелёные.
 
 **Решения по сайту приняты:** доставка README — вариант А (Markdown → HTML на сборке,
 `marked` в devDependencies, в браузер парсер не едет); хостинг — **GitHub Pages**
@@ -305,14 +305,12 @@ Angular 22.3.0, Nx 24.1.0-beta.2, ESLint 10.15. Последние пайпла�
 
 Ждёт апстрима или берётся отдельными чатами, когда появится время.
 
-- [ ] **Новые уязвимости `npm audit` (2026-12-28):** 12 записей — 1 high, 5 moderate,
-      6 low. `domutils` и `css-what` приходят через `@angular/build` → `beasties`,
-      `minimatch` и `semver` — через Nx и ESLint. `css-what`/`domutils` закрываются
-      `npm audit fix`; `minimatch`/`semver` — обновлением Nx. До этого джоба `audit`
-      в CI красная.
+- [x] **Уязвимости `npm audit` (2026-12-28):** `css-what` и `domutils` обновлены
+      `npm audit fix`; `minimatch@11.0.28` и `semver@7.8.6` закреплены через
+      `overrides` в корневом `package.json` — `npm audit` снова 0.
 - [ ] **Перейти на stable Nx 24.1.x**, когда выйдет (на beta пришлось уйти из-за
-      `minimatch@10.2.5` с уязвимостями в `24.0.6`; после обновления проверить
-      текущие advisory в `minimatch`/`semver`).
+      `minimatch@10.2.5` с уязвимостями в `24.0.6`; после обновления проверить,
+      нужны ли ещё `overrides` `minimatch`/`semver`).
 - [ ] **Убрать патч Nx**, когда Nx исправит импорт и выйдет релиз с исправлением:
       удалить `patches/nx+*.patch`, `patch-package` и `postinstall`, проверить
       `npx nx build demo` без патча. Порядок — `patches/README.md`.
