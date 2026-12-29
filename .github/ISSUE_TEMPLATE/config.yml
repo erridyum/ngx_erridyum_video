@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://erridyum.github.io/ngx_erridyum_video/en/docs/
+    about: Guides, examples, and API reference for all packages.
+  - name: Questions and ideas
+    url: https://github.com/erridyum/ngx_erridyum_video/discussions
+    about: Ask usage questions or discuss ideas with the community.

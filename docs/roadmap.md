@@ -83,10 +83,10 @@ Angular 22.3.0, Nx 24.2.1, ESLint 10.15, `npm audit` — 0 уязвимосте�
       демо уже показывают продукт. Бейджи в README (CI, лицензия, версии пакетов) —
       одной задачей после публикации (шаг 4); ссылки на npm — после публикации
       (шаг 3).
-- [ ] **Шаблоны и политики GitHub**: issue-шаблоны bug/feature, PR-шаблон с чек-листом
-      (`nx affected -t lint,build`, `nx format:check --all`, README и якоря при правке
-      документации), `SECURITY.md` (куда сообщать об уязвимостях), решение по
-      Discussions (включить или осознанно не включать). Нужно до публичного анонса.
+- [x] **Шаблоны и политики GitHub**: issue-формы bug/feature и `config.yml`
+      (ссылки на документацию и Discussions), PR-шаблон с чек-листом, `SECURITY.md`;
+      GitHub Discussions и private vulnerability reporting включены. Нужно до
+      публичного анонса.
 - [x] **`LICENSE` в тарбол**: копия лицензии лежит в каждой папке пакета
       (`projects/<пакет>/LICENSE`), `ng-packagr` сам копирует её в
       `dist/projects/<пакет>/LICENSE`; в тарболе есть `LICENSE` и `README.md`.

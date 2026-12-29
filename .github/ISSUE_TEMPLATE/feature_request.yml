@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest a new capability or an improvement for the ngx-erridyum packages.
+title: '[Feature]: '
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your suggestion. For usage questions and open-ended ideas, consider [GitHub Discussions](https://github.com/erridyum/ngx_erridyum_video/discussions).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package(s)
+      multiple: true
+      options:
+        - '@erridyum/ngx-video-core'
+        - '@erridyum/ngx-video-controls'
+        - '@erridyum/ngx-video-timeline'
+        - '@erridyum/ngx-video-extras'
+        - '@erridyum/ngx-video-sources'
+        - '@erridyum/ngx-video-capture'
+        - Demo site / documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do? What is missing or inconvenient today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the API, behavior, or documentation change you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or other approaches you have tried.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the documentation and existing issues and discussions.
+          required: true
+        - label: This request is about the ngx-erridyum packages, not a third-party player.
+          required: true

@@ -1,0 +1,96 @@
+name: Bug report
+description: Report a reproducible bug in one of the ngx-erridyum packages.
+title: '[Bug]: '
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please fill in as much detail as you can — it helps us reproduce and fix the problem faster.
+
+        Security vulnerabilities must be reported privately — see [SECURITY.md](https://github.com/erridyum/ngx_erridyum_video/blob/master/SECURITY.md).
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package(s)
+      multiple: true
+      options:
+        - '@erridyum/ngx-video-core'
+        - '@erridyum/ngx-video-controls'
+        - '@erridyum/ngx-video-timeline'
+        - '@erridyum/ngx-video-extras'
+        - '@erridyum/ngx-video-sources'
+        - '@erridyum/ngx-video-capture'
+        - Demo site / documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: The version of the affected package(s).
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: angular-version
+    attributes:
+      label: Angular version
+      placeholder: 22.3.x
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, operating system, and Node.js version.
+      placeholder: Chrome 142 on Windows 11, Node 24
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Steps, a minimal repository, StackBlitz, or a code sample. Public media URLs are welcome.
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console output, errors, or screenshots
+      render: shell
+    validations:
+      required: false
+  - type: textarea
+    id: media
+    attributes:
+      label: Media details
+      description: For playback or capture issues, include the source type (progressive, HLS, DASH), CORS or DRM specifics, and codec when relevant.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked the documentation and existing issues.
+          required: true
+        - label: I can reproduce the problem with the latest published version.
+          required: true
