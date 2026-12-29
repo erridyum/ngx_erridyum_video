@@ -34,9 +34,9 @@ Angular 22.3.4, Nx 24.2.1, ESLint 10.17, `npm audit` — 0 уязвимосте�
 **Сайт на GitHub Pages:** `https://erridyum.github.io/ngx_erridyum_video/` — шаг 2
 закрыт: базовый путь и ссылки, `404.html`/`.nojekyll`, sitemap/robots, локальный
 `serve-pages`, деплой из GitHub Actions. Все шесть пакетов опубликованы в npm
-(`1.0.0`), их страницы проверены; в корневом README добавлены npm-ссылки и бейджи.
-**Дальше:** SEO после публикации, `CHANGELOG.md` и GitHub Releases; затем шаг 4 —
-OIDC и релизная автоматизация.
+(`1.0.0`), их страницы проверены; выпущен [GitHub Release v1.0.0](https://github.com/erridyum/ngx_erridyum_video/releases/tag/v1.0.0),
+в корневом README добавлены npm-ссылки, бейджи и ссылки на Releases/CHANGELOG.
+**Дальше:** SEO после публикации; затем шаг 4 — OIDC и релизная автоматизация.
 
 ## Шаг 1. Разблокировать остальное
 
@@ -257,30 +257,30 @@ OIDC и релизная автоматизация.
 - [x] **Опубликовать** в порядке `core` → `controls` → `timeline` → `extras` → `sources` → `capture`.
 - [x] **Проверить страницы на npm:** описание, README, таблица кирпичей, ссылки, лицензия.
 - [x] **Ссылки на npm в корневом README** — названия пакетов и npm-бейджи версий в таблице пакетов.
-- [ ] **Ссылка на GitHub Releases в корневом README** — после первого релиза.
+- [x] **Ссылка на GitHub Releases в корневом README** — добавлена после релиза `v1.0.0`.
 - [ ] **SEO после публикации**: страницы npm поисковики индексируют сами — их
       `description`, `keywords` и README уже заполнены, но мета-тегами npm мы не
       управляем. На своём сайте добавить страницам пакетов JSON-LD
       `SoftwareSourceCode` (имя, описание, версия, лицензия, репозиторий, ссылка на
-      npm), ссылки на npm с сайта, отправить `sitemap.xml` в Google Search Console,
-      Bing Webmaster Tools и Яндекс.Вебмастер (верификация — вручную владельцем) и
-      проверить индексацию по названиям пакетов.
+      npm), ссылки на npm, GitHub Releases и CHANGELOG с сайта, отправить `sitemap.xml`
+      в Google Search Console, Bing Webmaster Tools и Яндекс.Вебмастер (верификация —
+      вручную владельцем) и проверить индексацию по названиям пакетов.
 
 **Релизы в GitHub (после первой публикации):**
 
 Страница релизов — https://github.com/erridyum/ngx_erridyum_video/releases: один релиз
 на тег, оттуда ссылки из README, npm и сайта.
 
-- [ ] **Правила релиза**: один annotated-тег `vX.Y.Z` на согласованный набор из шести
+- [x] **Правила релиза**: один annotated-тег `vX.Y.Z` на согласованный набор из шести
       пакетов (версии и peer-диапазоны обновляются одним коммитом), релизы по мере
       готовности, а не по календарю; semver — по [conventions.md](conventions.md). Тег ставится на
       merge-коммит в `master` после зелёного CI и работающего сайта; теги не двигаем
       и не удаляем.
-- [ ] **`CHANGELOG.md`**: формат Keep a Changelog, секции Added/Changed/Fixed/Removed и
+- [x] **`CHANGELOG.md`**: формат Keep a Changelog, секции Added/Changed/Fixed/Removed и
       отдельный блок Breaking changes; записи на русском со ссылками на PR и страницы
       сайта; обновляется до тега и входит в релизный коммит. Текст релиза собирается
       из changelog, ссылка на него — из README и сайта.
-- [ ] **Публикация в GitHub Releases**: из тега — черновик релиза с заголовком `vX.Y.Z`
+- [x] **Публикация в GitHub Releases**: из тега — черновик релиза с заголовком `vX.Y.Z`
       и текстом из `CHANGELOG.md` (ссылки на npm-пакеты, `/docs`, полный changelog);
       после появления версий в npm — снять Draft и отметить Latest, для предварительных
       версий — Pre-release. Вложения — только source-архивы GitHub, npm-тарболы не

@@ -11,6 +11,8 @@ Headless-библиотеки для видео-плеера в Angular. Не м
 [русская версия](https://erridyum.github.io/ngx_erridyum_video/ru/docs/) ·
 [English](https://erridyum.github.io/ngx_erridyum_video/en/docs/).
 
+**Релизы:** [GitHub Releases](https://github.com/erridyum/ngx_erridyum_video/releases) · [CHANGELOG](CHANGELOG.md).
+
 Философия проекта:
 
 - **Один пакет — одна задача.**
