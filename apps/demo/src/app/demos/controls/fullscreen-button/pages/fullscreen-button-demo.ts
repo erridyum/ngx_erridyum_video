@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 
 import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import { FullscreenButtonComponent } from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { FULLSCREEN_BUTTON_DEMO_COPY } from '../constants/fullscreen-button-demo-copy.constants';
 
 /**
  * Демо для FullscreenButtonComponent.
@@ -26,52 +33,13 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
   styleUrl: './fullscreen-button-demo.scss',
 })
 export class FullscreenButtonDemo {
+  private readonly localeService = inject(LocaleService);
   protected readonly video = inject(VideoService);
+
+  protected readonly text = computed(
+    () => FULLSCREEN_BUTTON_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
-  protected readonly useCases = [
-    'Добавить в плеер кнопку полноэкранного режима.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<video ngxVideo [src]="src" playsinline></video>
-
-<ngx-fullscreen-button
-  [fullscreen]="video.fullscreen()"
-  (toggle)="video.toggleFullscreen()"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-fullscreen-button
-  customClass="my-fullscreen"
-  [fullscreen]="video.fullscreen()"
-  (toggle)="video.toggleFullscreen()"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-fullscreen {
-  --ngx-fullscreen-size: 40px;
-  --ngx-fullscreen-bg: transparent;
-  --ngx-fullscreen-hover-bg: rgba(255, 255, 255, 0.15);
-  --ngx-fullscreen-border-radius: 8px;
-}`,
-
-    icon: `<!-- player.component.html -->
-<ngx-fullscreen-button
-  [fullscreen]="video.fullscreen()"
-  [iconTemplate]="myIcon"
-  (toggle)="video.toggleFullscreen()"
-/>
-
-<ng-template #myIcon let-fullscreen="fullscreen">
-  <span class="my-icon">{{ fullscreen ? '⤡' : '⤢' }}</span>
-</ng-template>`,
-  } as const;
 }

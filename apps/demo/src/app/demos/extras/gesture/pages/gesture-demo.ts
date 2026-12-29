@@ -6,11 +6,17 @@ import {
   signal,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { GestureDirective } from '@erridyum/ngx-video-extras';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { GESTURE_DEMO_COPY } from '../constants/gesture-demo-copy.constants';
 
 /**
  * Демо для GestureDirective.
@@ -34,6 +40,12 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class GestureDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => GESTURE_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
 
@@ -57,69 +69,9 @@ export class GestureDemo {
 
   protected readonly playLabel = computed(() =>
     this.video.state() === 'playing' || this.video.state() === 'buffering'
-      ? 'Пауза'
-      : 'Play',
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
   );
-
-  protected readonly useCases = [
-    'Добавить свайпы на сенсорных экранах: влево/вправо — перемотка, вверх/вниз — громкость или яркость.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `<!-- player.component.html -->
-<div
-  class="player"
-  ngxGesture
-  [enabled]="gesturesEnabled()"
-  (seek)="onSeek($event)"
-  (volumeChange)="onVolumeChange($event)"
-  (brightnessChange)="onBrightnessChange($event)"
->
-  <video ngxVideo [src]="src" playsinline></video>
-</div>
-
-/* player.component.scss */
-.player {
-  /* Для touch: иначе браузер заберёт жест под скролл. */
-  touch-action: none;
-}`,
-
-    handlers: `// player.component.ts
-readonly video = inject(VideoService);
-readonly brightness = signal(1);
-
-protected onSeek(delta: number): void {
-  this.video.seekBy(delta);
-}
-
-protected onVolumeChange(delta: number): void {
-  this.video.setVolume(this.video.volume() + delta);
-}
-
-protected onBrightnessChange(delta: number): void {
-  const next = Math.min(1, Math.max(0.2, this.brightness() + delta));
-  this.brightness.set(next);
-}`,
-
-    settings: `// player.component.ts
-readonly gesturesEnabled = signal(true);
-
-<!-- player.component.html -->
-<div
-  ngxGesture
-  [enabled]="gesturesEnabled()"
-  [seekStep]="30"
-  [volumeStep]="0.5"
-  [brightnessStep]="0.5"
-  [threshold]="12"
-  (seek)="onSeek($event)"
-  (volumeChange)="onVolumeChange($event)"
-  (brightnessChange)="onBrightnessChange($event)"
->
-  <video ngxVideo [src]="src" playsinline></video>
-</div>`,
-  } as const;
 
   protected onSeek(delta: number): void {
     this.video.seekBy(delta);

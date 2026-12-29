@@ -2,14 +2,9 @@
   title="ClickToPlayOverlay"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-click-to-play-overlay"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Оверлей существует только в состояниях <code>idle</code> и
-    <code>paused</code>. Нажмите на него, чтобы запустить видео, и на видео —
-    чтобы поставить паузу. Переключатели ниже включают свою иконку и
-    <code>customClass</code> на том же плеере.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -37,7 +32,7 @@
       [attr.aria-pressed]="useCustomIcon()"
       (click)="toggleCustomIcon()"
     >
-      Своя иконка
+      {{ text().customIconToggle }}
     </button>
 
     <button
@@ -47,46 +42,31 @@
       [attr.aria-pressed]="useCustomClass()"
       (click)="toggleCustomClass()"
     >
-      customClass + CSS-переменные
+      {{ text().customClassToggle }}
     </button>
 
     <span class="demo-state">state: <code>{{ video.state() }}</code></span>
   </div>
 
-  <p class="demo-note">
-    Чтобы увидеть изменения, поставьте видео на паузу — при
-    <code>playing</code>, <code>buffering</code>, <code>seeking</code>,
-    <code>ended</code> и <code>error</code> кнопки оверлея нет в DOM.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Контейнер плеера — <code>position: relative</code>, оверлей растянут по
-        нему через <code>position: absolute; inset: 0</code>. Клик по оверлею
-        только эмитит <code>play</code>; запуск выполняет родитель.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Своя иконка через iconTemplate</h3>
-      <p class="example__text">
-        Шаблон заменяет только иконку и получает контекст
-        <code>&#123; state &#125;</code>. Размер контейнера задаёт переменная
-        <code>--ngx-overlay-icon-size</code>.
-      </p>
-      <app-code-snippet [code]="code.icon" />
+      <h3 class="example__title">{{ text().examples.icon.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.icon.text"></p>
+      <app-code-snippet [code]="text().code.icon" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">customClass и CSS-переменные</h3>
-      <p class="example__text">
-        Класс вешается на хост-элемент, поэтому переменные переопределяются
-        обычными scoped-стилями — без <code>::ng-deep</code>.
-      </p>
-      <app-code-snippet [code]="code.custom" />
+      <h3 class="example__title">{{ text().examples.custom.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.custom.text"></p>
+      <app-code-snippet [code]="text().code.custom" />
     </section>
   </div>
 

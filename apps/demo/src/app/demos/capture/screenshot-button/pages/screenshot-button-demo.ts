@@ -22,7 +22,12 @@ import type {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
 import { formatBytes } from '../../../../utils/format-bytes.util';
+import {
+  SCREENSHOT_BUTTON_DEMO_COPY,
+  type ScreenshotButtonDemoCopy,
+} from '../constants/screenshot-button-demo-copy.constants';
 import type { CapturedFrameInfo } from '../interfaces/captured-frame-info.interface';
 import type { ShotTheme } from '../interfaces/shot-theme.interface';
 import type { ShotThemeId } from '../types/shot-theme-id.type';
@@ -57,6 +62,11 @@ export class ScreenshotButtonDemo {
 
   protected readonly video = inject(VideoService);
   protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  protected readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed<ScreenshotButtonDemoCopy>(
+    () => SCREENSHOT_BUTTON_DEMO_COPY[this.localeService.locale()],
+  );
 
   /** Публичное видео с CORS-заголовками: иначе canvas станет «грязным». */
   protected readonly src =
@@ -73,15 +83,29 @@ export class ScreenshotButtonDemo {
   protected readonly shotTheme = signal<ShotThemeId>('default');
 
   /** Пресеты оформления: класс вешается на хост через `customClass`. */
-  protected readonly shotThemes: readonly ShotTheme[] = [
-    { id: 'default', label: 'По умолчанию', className: '' },
-    { id: 'emerald', label: 'Изумрудная', className: 'player__shot--emerald' },
-    { id: 'compact', label: 'Компактная', className: 'player__shot--compact' },
-  ];
+  protected readonly shotThemes = computed<readonly ShotTheme[]>(() => {
+    const labels = this.text().themes;
+
+    return [
+      { id: 'default', label: labels.default, className: '' },
+      {
+        id: 'emerald',
+        label: labels.emerald,
+        className: 'player__shot--emerald',
+      },
+      {
+        id: 'compact',
+        label: labels.compact,
+        className: 'player__shot--compact',
+      },
+    ];
+  });
 
   /** Базовый класс позиции и класс выбранного пресета — оба на хосте. */
   protected readonly shotCustomClass = computed(() => {
-    const theme = this.shotThemes.find((item) => item.id === this.shotTheme());
+    const theme = this.shotThemes().find(
+      (item) => item.id === this.shotTheme(),
+    );
 
     return ['player__shot', theme?.className].filter(Boolean).join(' ');
   });
@@ -92,16 +116,18 @@ export class ScreenshotButtonDemo {
 
   protected readonly playLabel = computed(() =>
     this.video.state() === 'playing' || this.video.state() === 'buffering'
-      ? 'Пауза'
-      : 'Play',
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
   );
 
   protected readonly stateLabel = computed(() => {
     if (this.error()) {
-      return 'ошибка';
+      return this.text().states.error;
     }
 
-    return this.frameInfo() ? 'кадр получен' : 'ожидание';
+    return this.frameInfo()
+      ? this.text().states.captured
+      : this.text().states.waiting;
   });
 
   protected readonly mimeLabel = computed(
@@ -111,109 +137,12 @@ export class ScreenshotButtonDemo {
   protected readonly sizeLabel = computed(() => {
     const info = this.frameInfo();
 
-    return info ? formatBytes(info.size) : '—';
+    return info ? formatBytes(info.size, this.localeService.locale()) : '—';
   });
 
   protected readonly fileNameLabel = computed(
     () => this.frameInfo()?.fileName ?? '—',
   );
-
-  protected readonly useCases = [
-    'Дать пользователю кнопку, которая делает снимок текущего кадра.',
-    'Скачать готовый снимок файлом.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective } from '@erridyum/ngx-video-core';
-import { ScreenshotButtonComponent } from '@erridyum/ngx-video-capture';
-
-@Component({
-  selector: 'app-player',
-  imports: [VideoDirective, ScreenshotButtonComponent],
-  template: \`
-    <video #video ngxVideo [src]="src" crossorigin="anonymous" playsinline></video>
-    <ngx-screenshot-button [video]="videoElement()" (capture)="onCapture($event)" />
-  \`,
-})
-export class PlayerComponent {
-  private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('video');
-
-  // Пока нативного элемента нет, компонент получает null и отключён.
-  protected readonly videoElement = computed(
-    () => this.videoRef()?.nativeElement ?? null,
-  );
-
-  protected onCapture(blob: Blob): void {
-    // Blob уже готов, скачивание по умолчанию уже запущено.
-    console.log(blob.type, blob.size);
-  }
-}`,
-
-    options: `<!-- player.component.html -->
-<ngx-screenshot-button
-  [video]="videoElement()"
-  type="image/jpeg"
-  [quality]="0.9"
-  [maxWidth]="1280"
-  [maxHeight]="720"
-  fileName="frame"
-  [download]="false"
-  (capture)="openPreview($event)"
-  (captureError)="onError($event)"
-/>
-
-// player.component.ts
-protected openPreview(blob: Blob): void {
-  // download = false: компонент ничего не скачивает.
-  // Ссылку <a download> и object URL готовит потребитель.
-  this.previewUrl.set(URL.createObjectURL(blob));
-}
-
-// fileName="frame" + type="image/jpeg" → frame.jpg
-// Существующее расширение (.png/.jpg/.jpeg/.webp) срезается и заменяется.`,
-
-    errors: `// player.component.ts
-import type { CaptureError } from '@erridyum/ngx-video-capture';
-
-protected onError(error: CaptureError): void {
-  // code — контракт: unsupported | no-video | canvas-failed.
-  // Чужое исключение компонент сам оборачивает в canvas-failed с cause.
-  console.warn(error.code, error.cause);
-}
-
-// SSR: на верхнем уровне модуля нет window, document и MediaRecorder.
-// document используется только в обработчике клика — при создании
-// временной ссылки <a download>, поэтому серверный рендер безопасен.`,
-
-    styling: `<!-- player.component.html -->
-<ngx-screenshot-button
-  customClass="shot shot--emerald"
-  [video]="videoElement()"
-/>
-
-/* player.component.scss — scoped-стили без ::ng-deep */
-.shot {
-  --ngx-screenshot-size: 48px;
-  --ngx-screenshot-focus-color: #fbbf24;
-  /* Хост повторяет скругление кнопки — иначе box-shadow рисует квадрат. */
-  border-radius: var(--ngx-screenshot-border-radius);
-}
-
-.shot--emerald {
-  --ngx-screenshot-bg: #065f46;
-  --ngx-screenshot-hover-bg: #047857;
-  --ngx-screenshot-color: #ecfdf5;
-  --ngx-screenshot-border-radius: 12px;
-  box-shadow: 0 6px 16px rgba(4, 120, 87, 0.4);
-}
-
-// customClass вешает классы на хост <ngx-screenshot-button>,
-// CSS-переменные наследуются внутренней кнопке.
-// Классы из class="..." customClass не затирает.`,
-  } as const;
 
   constructor() {
     this.destroyRef.onDestroy(() => {

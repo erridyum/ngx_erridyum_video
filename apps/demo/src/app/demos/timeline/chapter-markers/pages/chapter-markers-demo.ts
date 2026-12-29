@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -14,6 +15,8 @@ import {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { CHAPTER_MARKERS_DEMO_COPY } from '../constants/chapter-markers-demo-copy.constants';
 
 /**
  * Демо для ChapterMarkersComponent.
@@ -37,88 +40,26 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class ChapterMarkersDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
 
-  protected readonly selectedChapter = signal<string | null>(null);
+  protected readonly text = computed(
+    () => CHAPTER_MARKERS_DEMO_COPY[this.localeService.locale()],
+  );
+
+  protected readonly selectedChapterId = signal<string | null>(null);
+
+  protected readonly selectedChapterTitle = computed(() => {
+    const chapter = this.text().chapters.find(
+      (item) => item.id === this.selectedChapterId(),
+    );
+    return chapter?.title ?? null;
+  });
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly chapters: readonly ChapterInterface[] = [
-    { id: 'intro', time: 0, title: 'Вступление' },
-    { id: 'middle', time: 1.5, title: 'Середина' },
-    { id: 'finale', time: 3.5, title: 'Финал' },
-  ];
-
-  protected readonly useCases = [
-    'Показать главы видео метками на таймлайне.',
-    'Переходить к нужной главе по клику на метку.',
-  ];
-
   protected onChapterSelect(chapter: ChapterInterface): void {
-    this.selectedChapter.set(chapter.title);
+    this.selectedChapterId.set(chapter.id ?? null);
     this.video.seek(chapter.time);
   }
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly chapters: ChapterInterface[] = [
-  { id: 'intro', time: 0, title: 'Вступление' },
-  { id: 'middle', time: 120, title: 'Середина' },
-  { id: 'finale', time: 300, title: 'Финал' },
-];
-
-<!-- player.component.html -->
-<div class="timeline-track">
-  <ngx-timeline
-    [currentTime]="video.time()"
-    [duration]="video.duration()"
-    (seek)="video.seek($event)"
-  />
-
-  <ngx-chapter-markers
-    [chapters]="chapters"
-    [duration]="video.duration()"
-    [currentTime]="video.time()"
-    (chapterSelect)="video.seek($event.time)"
-  />
-</div>
-
-/* player.component.scss */
-.timeline-track {
-  position: relative;
-}`,
-
-    select: `// player.component.ts
-onChapterSelect(chapter: ChapterInterface): void {
-  this.selectedChapter.set(chapter.title);
-  this.video.seek(chapter.time);
-}
-
-<!-- player.component.html -->
-<ngx-chapter-markers
-  [chapters]="chapters"
-  [duration]="video.duration()"
-  [currentTime]="video.time()"
-  (chapterSelect)="onChapterSelect($event)"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-chapter-markers
-  customClass="my-chapters"
-  [chapters]="chapters"
-  [duration]="video.duration()"
-  [currentTime]="video.time()"
-  (chapterSelect)="video.seek($event.time)"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-chapters {
-  --ngx-timeline-chapter-color: #34d399;
-  --ngx-timeline-chapter-active-color: #6ee7b7;
-  --ngx-timeline-chapter-size: 10px;
-  --ngx-timeline-chapter-height: 18px;
-  --ngx-timeline-chapter-hit-size: 28px;
-}`,
-  } as const;
 }

@@ -12,6 +12,8 @@ import { ErrorDisplayComponent } from '@erridyum/ngx-video-extras';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { ERROR_DISPLAY_DEMO_COPY } from '../constants/error-display-demo-copy.constants';
 
 /**
  * Демо для ErrorDisplayComponent.
@@ -35,6 +37,11 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class ErrorDisplayDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => ERROR_DISPLAY_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -47,65 +54,6 @@ export class ErrorDisplayDemo {
   protected readonly errorClass = computed(() =>
     this.useCustomClass() ? 'demo-error' : '',
   );
-
-  protected readonly useCases = [
-    'Показать сообщение, если видео не загрузилось или не запустилось.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<div class="player">
-  <video ngxVideo [src]="src" playsinline></video>
-
-  <ngx-error-display
-    [error]="video.error()"
-    (retry)="onRetry()"
-  />
-</div>
-
-/* player.component.scss */
-.player {
-  position: relative;
-  background: #000;
-}`,
-
-    retry: `// player.component.ts
-readonly video = inject(VideoService);
-readonly demoError = signal<VideoError | null>(null);
-
-protected onRetry(): void {
-  this.demoError.set(null);
-  void this.video.play();
-}
-
-<!-- player.component.html -->
-<ngx-error-display
-  [error]="demoError()"
-  (retry)="onRetry()"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-error-display
-  customClass="my-error"
-  [error]="demoError()"
-  (retry)="onRetry()"
-/>
-
-/* player.component.scss — обычные scoped-стили, без ::ng-deep */
-.my-error {
-  --ngx-error-bg: #7f1d1d;
-  --ngx-error-color: #fef2f2;
-  --ngx-error-border-radius: 16px;
-  --ngx-error-button-bg: #fecaca;
-  --ngx-error-button-hover-bg: #fca5a5;
-  --ngx-error-button-color: #7f1d1d;
-  --ngx-error-focus-color: #fca5a5;
-}`,
-  } as const;
 
   protected showError(): void {
     this.demoError.set({ code: 'network' });

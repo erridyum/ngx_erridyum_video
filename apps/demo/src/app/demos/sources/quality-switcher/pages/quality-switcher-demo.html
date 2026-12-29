@@ -2,14 +2,9 @@
   title="QualitySwitcher"
   pkg="@erridyum/ngx-video-sources"
   selector="ngx-quality-switcher"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Компонент только выбирает <code>id</code>: применение качества делает
-    директива через <code>[level]</code>, а фактический уровень приходит из её
-    <code>(levelChange)</code>. Пока идёт переключение, подпись может отставать
-    от выпадающего списка — это поведение источника, а не компонента.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -32,7 +27,7 @@
     </button>
 
     <div class="demo-field">
-      <span class="demo-field__label">Качество</span>
+      <span class="demo-field__label">{{ text().qualityLabel }}</span>
 
       <ngx-quality-switcher
         [customClass]="qualityClass()"
@@ -49,7 +44,8 @@
       [attr.aria-pressed]="enabled()"
       (click)="toggleEnabled()"
     >
-      Поток: {{ enabled() ? 'вкл' : 'выкл' }}
+      {{ text().streamLabel }}: {{ enabled() ? text().streamOn :
+      text().streamOff }}
     </button>
 
     <button
@@ -59,37 +55,40 @@
       [attr.aria-pressed]="autoplay()"
       (click)="toggleAutoplay()"
     >
-      autoplay: {{ autoplay() ? 'вкл' : 'выкл' }}
+      {{ text().autoplayLabel }}: {{ autoplay() ? text().autoplayOn :
+      text().autoplayOff }}
     </button>
   </div>
 
   <dl class="demo-status">
     <div class="demo-status__item">
-      <dt class="demo-status__label">state</dt>
+      <dt class="demo-status__label">{{ text().status.state }}</dt>
       <dd class="demo-status__value">
         <code>{{ video.state() }}</code>
       </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">currentTime</dt>
-      <dd class="demo-status__value">{{ video.time().toFixed(1) }} с</dd>
+      <dt class="demo-status__label">{{ text().status.currentTime }}</dt>
+      <dd class="demo-status__value">
+        {{ video.time().toFixed(1) }} {{ text().timeUnit }}
+      </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">levels</dt>
+      <dt class="demo-status__label">{{ text().status.levels }}</dt>
       <dd class="demo-status__value">{{ levels().length }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">currentLevel</dt>
+      <dt class="demo-status__label">{{ text().status.currentLevel }}</dt>
       <dd class="demo-status__value">{{ currentLevelLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">selected id</dt>
+      <dt class="demo-status__label">{{ text().status.selectedId }}</dt>
       <dd class="demo-status__value">
-        <code>{{ level() ?? 'auto' }}</code>
+        <code>{{ level() ?? videoI18n().sources.qualitySwitcher.auto }}</code>
       </dd>
     </div>
   </dl>
@@ -97,97 +96,74 @@
   @if (error(); as error) {
   <p class="demo-error" role="alert">
     <strong>{{ videoI18n().errors[error.code] }}</strong>
-    <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
+    <span class="demo-error__code"
+      >{{ text().errorCodeLabel }} <code>{{ error.code }}</code></span
+    >
   </p>
   }
 
-  <p class="demo-note">
-    <code>levelsChange</code> приносит уровни без «auto»,
-    <code>[level]</code> применяет выбранный <code>id</code>, а
-    <code>levelChange</code> директивы сообщает фактический уровень. Если
-    выбранный <code>id</code> исчез из нового списка, демо сбрасывает
-    <code>level</code> в <code>null</code>. Пустой <code>levels</code> оставляет
-    в выпадающем списке один пункт Auto. Компонент не грузит манифесты и не
-    вызывает медиа-API: <code>autoplay</code>, <code>enabled</code> и ошибки —
-    это Inputs и Outputs директивы.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section class="brick">
-    <h3 class="brick__title">Что умеет компонент</h3>
+    <h3 class="brick__title">{{ text().capabilitiesTitle }}</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
         <thead>
           <tr>
-            <th scope="col">Что</th>
-            <th scope="col">Значение в демо</th>
-            <th scope="col">Поведение</th>
+            <th scope="col">{{ text().table.what }}</th>
+            <th scope="col">{{ text().table.value }}</th>
+            <th scope="col">{{ text().table.behavior }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>[levels]</code></td>
-            <td>{{ levels().length }} уровней из директивы</td>
             <td>
-              порядок сохраняется; нет сортировки, дедупликации, фильтрации и
-              добавления отсутствующего уровня
+              {{ levels().length }} {{ text().table.rows.levels.valueSuffix }}
             </td>
+            <td [innerHTML]="text().table.rows.levels.behavior"></td>
           </tr>
           <tr>
             <td><code>[level]</code></td>
-            <td><code>{{ level() ?? 'auto' }}</code></td>
             <td>
-              <code>id</code> выбранного уровня; <code>null</code> — Auto;
-              неизвестный <code>id</code> показывает Auto и ничего не эмитит
+              <code
+                >{{ level() ?? videoI18n().sources.qualitySwitcher.auto }}</code
+              >
             </td>
+            <td [innerHTML]="text().table.rows.level.behavior"></td>
           </tr>
           <tr>
             <td><code>(levelChange)</code></td>
-            <td>эмитит <code>string | null</code></td>
-            <td>
-              <code>''</code> → <code>null</code>, иначе
-              <code>id</code> строкой; только на нативное <code>change</code>
-            </td>
+            <td [innerHTML]="text().table.rows.levelChange.value"></td>
+            <td [innerHTML]="text().table.rows.levelChange.behavior"></td>
           </tr>
           <tr>
             <td><code>customClass</code></td>
-            <td><code>{{ qualityClass() || '—' }}</code></td>
             <td>
-              класс на хосте через <code>classList</code> +
-              <code>effect()</code>, ручные классы не затираются; темы ниже
-              меняют CSS-переменные
+              <code>{{ qualityClass() || '—' }}</code>
             </td>
+            <td [innerHTML]="text().table.rows.customClass.behavior"></td>
           </tr>
           <tr>
             <td><code>ariaLabel</code></td>
-            <td>по умолчанию «Качество видео»</td>
-            <td>
-              уходит в <code>aria-label</code> нативного выпадающего списка
-            </td>
+            <td>{{ text().table.rows.ariaLabel.value }}</td>
+            <td [innerHTML]="text().table.rows.ariaLabel.behavior"></td>
           </tr>
           <tr>
-            <td>CSS-переменные</td>
-            <td>8 токенов <code>--ngx-quality-*</code></td>
-            <td>
-              дефолты в <code>:host</code>; переопределяются на элементе или
-              через <code>customClass</code>
-            </td>
+            <td>{{ text().table.rows.cssVariables.label }}</td>
+            <td [innerHTML]="text().table.rows.cssVariables.value"></td>
+            <td [innerHTML]="text().table.rows.cssVariables.behavior"></td>
           </tr>
           <tr>
-            <td>Auto</td>
-            <td>первый пункт, значение <code>''</code></td>
-            <td>
-              <code>null</code> в Input и Output; в списке уровней «auto» нет
-            </td>
+            <td>{{ videoI18n().sources.qualitySwitcher.auto }}</td>
+            <td [innerHTML]="text().table.rows.auto.value"></td>
+            <td [innerHTML]="text().table.rows.auto.behavior"></td>
           </tr>
           <tr>
-            <td>Состояние и манифесты</td>
-            <td>нет</td>
-            <td>
-              компонент не хранит выбранное значение, не парсит манифесты, не
-              использует <code>fetch</code>/<code>HttpClient</code>,
-              <code>VideoService</code> и медиа-API
-            </td>
+            <td>{{ text().table.rows.state.label }}</td>
+            <td>{{ text().table.rows.state.value }}</td>
+            <td [innerHTML]="text().table.rows.state.behavior"></td>
           </tr>
         </tbody>
       </table>
@@ -195,21 +171,14 @@
   </section>
 
   <section class="example style-lab">
-    <h3 class="brick__title">Кастомизация стилей</h3>
+    <h3 class="brick__title">{{ text().style.title }}</h3>
 
-    <p class="example__text">
-      CSS-переменные — публичный контракт с дефолтами в <code>:host</code>.
-      Переключатель меняет класс в <code>customClass</code> и у выпадающего
-      списка, и у предпросмотра: класс вешается на хост
-      <code>&lt;ngx-quality-switcher&gt;</code>, а внутри остаётся тот же
-      нативный <code>&lt;select&gt;</code>. Классы, заданные вручную, не
-      затираются.
-    </p>
+    <p class="example__text" [innerHTML]="text().style.text"></p>
 
     <div
       class="style-lab__controls"
       role="group"
-      aria-label="Тема оформления выпадающего списка качества"
+      [attr.aria-label]="text().style.themeGroupLabel"
     >
       @for (item of themes; track item.id) {
       <button
@@ -219,14 +188,14 @@
         [attr.aria-pressed]="item.id === theme()"
         (click)="selectTheme(item.id)"
       >
-        {{ item.label }}
+        {{ text().style.themes[item.id] }}
       </button>
       }
     </div>
 
     <div class="examples style-lab__body">
       <div class="example style-lab__preview">
-        <span class="style-lab__label">Предпросмотр</span>
+        <span class="style-lab__label">{{ text().style.previewLabel }}</span>
 
         <ngx-quality-switcher
           [customClass]="qualityClass()"
@@ -236,19 +205,22 @@
         />
 
         <code class="style-lab__class"
-          >{{ qualityClass() || 'customClass не задан' }}</code
+          >{{ qualityClass() || text().style.noCustomClass }}</code
         >
       </div>
 
       <div class="example style-lab__vars">
-        <span class="style-lab__label">Дефолты в <code>:host</code></span>
+        <span
+          class="style-lab__label"
+          [innerHTML]="text().style.defaultsLabel"
+        ></span>
 
         <div class="brick__table-wrap">
           <table class="brick__table">
             <thead>
               <tr>
-                <th scope="col">Переменная</th>
-                <th scope="col">По умолчанию</th>
+                <th scope="col">{{ text().style.variables.variable }}</th>
+                <th scope="col">{{ text().style.variables.defaultValue }}</th>
               </tr>
             </thead>
             <tbody>
@@ -267,36 +239,21 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка с HLS</h3>
-      <p class="example__text">
-        Уровни приходят из <code>levelsChange</code> директивы, выбор уходит в
-        <code>[level]</code>, а <code>levelChange</code> компонента отдаёт
-        <code>id</code> или <code>null</code>. «Auto» — это <code>null</code>.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Интеграция с DASH</h3>
-      <p class="example__text">
-        Контракт компонента не зависит от источника: с
-        <code>DashSourceDirective</code> меняется только директива. Помните о
-        разных типах: у компонента <code>levelChange</code> —
-        <code>string | null</code>, у директивы —
-        <code>QualityInterface | null</code>.
-      </p>
-      <app-code-snippet [code]="code.dash" />
+      <h3 class="example__title">{{ text().examples.dash.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.dash.text"></p>
+      <app-code-snippet [code]="text().code.dash" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Стилизация и доступность</h3>
-      <p class="example__text">
-        Вся кастомизация — CSS-переменные <code>--ngx-quality-*</code> и
-        <code>customClass</code> на хосте; <code>ng-template</code> не нужен,
-        внутренность — нативный <code>&lt;select&gt;</code>.
-        <code>ariaLabel</code> задаёт доступное имя.
-      </p>
-      <app-code-snippet [code]="code.styling" />
+      <h3 class="example__title">{{ text().examples.styling.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.styling.text"></p>
+      <app-code-snippet [code]="text().code.styling" />
     </section>
   </div>
 </app-demo-shell>

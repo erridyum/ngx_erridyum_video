@@ -2,13 +2,9 @@
   title="KeyboardShortcuts"
   pkg="@erridyum/ngx-video-extras"
   selector="[ngxKeyboardShortcuts]"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Кликните по плееру или нажмите <kbd>Tab</kbd>, затем используйте клавиши.
-    Space переключает воспроизведение, стрелки — перемотку и громкость,
-    <kbd>F</kbd> — полноэкранный режим, <kbd>M</kbd> — звук.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div
     class="player"
@@ -49,7 +45,8 @@
       [attr.aria-pressed]="shortcutsEnabled()"
       (click)="toggleShortcuts()"
     >
-      Клавиши: {{ shortcutsEnabled() ? 'вкл' : 'выкл' }}
+      {{ text().shortcutsToggle }}: {{ shortcutsEnabled() ? text().on :
+      text().off }}
     </button>
 
     <button
@@ -59,7 +56,8 @@
       [attr.aria-pressed]="largeSteps()"
       (click)="toggleLargeSteps()"
     >
-      Шаг: {{ largeSteps() ? 'большой' : 'обычный' }} ({{ seekStep() }} с / {{
+      {{ text().stepLabel }}: {{ largeSteps() ? text().stepLarge :
+      text().stepNormal }} ({{ seekStep() }} {{ text().secondsShort }} / {{
       volumeStep() }})
     </button>
   </div>
@@ -74,7 +72,9 @@
 
     <div class="demo-status__item">
       <dt class="demo-status__label">currentTime</dt>
-      <dd class="demo-status__value">{{ video.time().toFixed(1) }} с</dd>
+      <dd class="demo-status__value">
+        {{ video.time().toFixed(1) }} {{ text().secondsShort }}
+      </dd>
     </div>
 
     <div class="demo-status__item">
@@ -84,70 +84,73 @@
 
     <div class="demo-status__item">
       <dt class="demo-status__label">muted</dt>
-      <dd class="demo-status__value">{{ mutedLabel() }}</dd>
+      <dd class="demo-status__value">
+        {{ video.muted() ? text().yes : text().no }}
+      </dd>
     </div>
 
     <div class="demo-status__item">
       <dt class="demo-status__label">fullscreen</dt>
-      <dd class="demo-status__value">{{ fullscreenLabel() }}</dd>
+      <dd class="demo-status__value">
+        {{ video.fullscreen() ? text().yes : text().no }}
+      </dd>
     </div>
   </dl>
 
-  <p class="demo-note">
-    Фокус в <code>&lt;select&gt;</code> скорости не перехватывается: стрелки
-    меняют скорость, а не громкость. Так же игнорируются <code>input</code>,
-    <code>textarea</code>, <code>button</code>, <code>a</code> и
-    <code>contenteditable</code>. В полноэкранном режиме демо возвращает фокус
-    на видео — иначе F не закрыла бы режим; это забота потребителя, а не
-    директивы.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section class="shortcuts">
-    <h3 class="shortcuts__title">Горячие клавиши</h3>
+    <h3 class="shortcuts__title">{{ text().shortcutsTable.title }}</h3>
 
     <div class="shortcuts__table-wrap">
       <table class="shortcuts__table">
         <thead>
           <tr>
-            <th scope="col">Клавиша</th>
-            <th scope="col">Действие</th>
-            <th scope="col">Output</th>
+            <th scope="col">{{ text().shortcutsTable.keyColumn }}</th>
+            <th scope="col">{{ text().shortcutsTable.actionColumn }}</th>
+            <th scope="col">{{ text().shortcutsTable.outputColumn }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><kbd>Space</kbd></td>
-            <td>Воспроизведение / пауза</td>
+            <td>{{ text().shortcutsTable.playPause }}</td>
             <td><code>togglePlay</code></td>
           </tr>
           <tr>
             <td><kbd>→</kbd></td>
-            <td>Вперёд на {{ seekStep() }} с</td>
+            <td>
+              {{ text().shortcutsTable.forwardBy }} {{ seekStep() }} {{
+              text().secondsShort }}
+            </td>
             <td><code>seekBy(+{{ seekStep() }})</code></td>
           </tr>
           <tr>
             <td><kbd>←</kbd></td>
-            <td>Назад на {{ seekStep() }} с</td>
+            <td>
+              {{ text().shortcutsTable.backBy }} {{ seekStep() }} {{
+              text().secondsShort }}
+            </td>
             <td><code>seekBy(-{{ seekStep() }})</code></td>
           </tr>
           <tr>
             <td><kbd>↑</kbd></td>
-            <td>Громче на {{ volumeStep() }}</td>
+            <td>{{ text().shortcutsTable.louderBy }} {{ volumeStep() }}</td>
             <td><code>volumeChange(+{{ volumeStep() }})</code></td>
           </tr>
           <tr>
             <td><kbd>↓</kbd></td>
-            <td>Тише на {{ volumeStep() }}</td>
+            <td>{{ text().shortcutsTable.quieterBy }} {{ volumeStep() }}</td>
             <td><code>volumeChange(-{{ volumeStep() }})</code></td>
           </tr>
           <tr>
             <td><kbd>F</kbd> / <kbd>f</kbd></td>
-            <td>Полноэкранный режим</td>
+            <td>{{ text().shortcutsTable.fullscreen }}</td>
             <td><code>toggleFullscreen</code></td>
           </tr>
           <tr>
             <td><kbd>M</kbd> / <kbd>m</kbd></td>
-            <td>Беззвучный режим</td>
+            <td>{{ text().shortcutsTable.mute }}</td>
             <td><code>toggleMute</code></td>
           </tr>
         </tbody>
@@ -157,33 +160,21 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Директива ставится на контейнер плеера. <code>tabindex="0"</code> делает
-        его фокусируемым, а <code>preventDefault()</code> для распознанных
-        клавиш не даёт Space и стрелкам прокручивать страницу.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Обработчики через VideoService</h3>
-      <p class="example__text">
-        Директива только эмитит Outputs. Перемотку и громкость применяет
-        родитель: смещения передаются в <code>seekBy()</code> и
-        <code>setVolume()</code>.
-      </p>
-      <app-code-snippet [code]="code.handlers" />
+      <h3 class="example__title">{{ text().examples.handlers.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.handlers.text"></p>
+      <app-code-snippet [code]="text().code.handlers" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Шаги и enabled</h3>
-      <p class="example__text">
-        <code>seekStep</code> и <code>volumeStep</code> задают величину шага, а
-        <code>enabled</code> полностью выключает обработку клавиш и снимает
-        <code>aria-keyshortcuts</code> с контейнера.
-      </p>
-      <app-code-snippet [code]="code.settings" />
+      <h3 class="example__title">{{ text().examples.settings.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.settings.text"></p>
+      <app-code-snippet [code]="text().code.settings" />
     </section>
   </div>
 </app-demo-shell>

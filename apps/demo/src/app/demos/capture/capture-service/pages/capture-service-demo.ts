@@ -26,7 +26,12 @@ import type {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
 import { formatBytes } from '../../../../utils/format-bytes.util';
+import {
+  CAPTURE_SERVICE_DEMO_COPY,
+  type CaptureServiceDemoCopy,
+} from '../constants/capture-service-demo-copy.constants';
 import { isCaptureError } from '../utils/is-capture-error.util';
 
 /**
@@ -54,6 +59,11 @@ export class CaptureServiceDemo {
 
   protected readonly video = inject(VideoService);
   protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  protected readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed<CaptureServiceDemoCopy>(
+    () => CAPTURE_SERVICE_DEMO_COPY[this.localeService.locale()],
+  );
 
   /** Публичное видео с CORS-заголовками: иначе canvas станет «грязным». */
   protected readonly src =
@@ -61,14 +71,58 @@ export class CaptureServiceDemo {
 
   protected readonly frameUrl = signal<string | null>(null);
   protected readonly frameName = signal('frame.png');
-  protected readonly frameInfo = signal<string | null>(null);
   protected readonly gifUrl = signal<string | null>(null);
-  protected readonly gifInfo = signal<string | null>(null);
   protected readonly clipUrl = signal<string | null>(null);
   protected readonly clipName = signal('clip.webm');
-  protected readonly clipInfo = signal<string | null>(null);
   protected readonly recording = signal<ClipRecording | null>(null);
   protected readonly error = signal<CaptureError | null>(null);
+
+  private readonly frameResult = signal<{
+    readonly label: string;
+    readonly mimeType: string;
+    readonly size: number;
+  } | null>(null);
+  private readonly gifResult = signal<{
+    readonly mimeType: string;
+    readonly size: number;
+  } | null>(null);
+  private readonly clipResult = signal<{
+    readonly mimeType: string;
+    readonly size: number;
+  } | null>(null);
+
+  protected readonly frameInfo = computed<string | null>(() => {
+    const result = this.frameResult();
+
+    return result
+      ? `${result.label} · ${result.mimeType} · ${formatBytes(
+          result.size,
+          this.localeService.locale(),
+        )}`
+      : null;
+  });
+
+  protected readonly gifInfo = computed<string | null>(() => {
+    const result = this.gifResult();
+
+    return result
+      ? `GIF · ${result.mimeType} · ${formatBytes(
+          result.size,
+          this.localeService.locale(),
+        )}`
+      : null;
+  });
+
+  protected readonly clipInfo = computed<string | null>(() => {
+    const result = this.clipResult();
+
+    return result
+      ? `${result.mimeType || 'video'} · ${formatBytes(
+          result.size,
+          this.localeService.locale(),
+        )}`
+      : null;
+  });
 
   /** Идёт запись GIF: кнопка блокируется на время снятия кадров. */
   protected readonly busy = signal(false);
@@ -79,94 +133,9 @@ export class CaptureServiceDemo {
 
   protected readonly playLabel = computed(() =>
     this.video.state() === 'playing' || this.video.state() === 'buffering'
-      ? 'Пауза'
-      : 'Play',
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
   );
-
-  protected readonly useCases = [
-    'Снять кадр, записать клип или собрать GIF программно.',
-    'Получить готовый Blob и распорядиться им в своём коде.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    frame: `// capture-demo.component.ts
-import { Component, ElementRef, inject, viewChild } from '@angular/core';
-import { CaptureService } from '@erridyum/ngx-video-capture';
-
-@Component({
-  selector: 'app-capture-demo',
-  template: \`
-    <video #video [src]="src" crossorigin="anonymous" playsinline></video>
-    <button type="button" (click)="captureFrame()">Кадр JPEG</button>
-  \`,
-})
-export class CaptureDemoComponent {
-  private readonly capture = inject(CaptureService);
-  private readonly videoRef =
-    viewChild.required<ElementRef<HTMLVideoElement>>('video');
-
-  protected async captureFrame(): Promise<void> {
-    // Сервис не вызывает play(), pause() и seek(): кадр — с текущего состояния.
-    const blob = await this.capture.captureFrame(
-      this.videoRef().nativeElement,
-      { type: 'image/jpeg', quality: 0.9, maxWidth: 1280 },
-    );
-
-    // Скачивание — задача потребителя, сервис его не запускает.
-    const url = URL.createObjectURL(blob);
-    console.log(blob.type, blob.size, url);
-  }
-}`,
-
-    record: `// capture-demo.component.ts
-import { signal } from '@angular/core';
-import type { ClipRecording } from '@erridyum/ngx-video-capture';
-
-protected readonly recording = signal<ClipRecording | null>(null);
-
-protected startRecording(): void {
-  // API проверяется синхронно: без MediaRecorder или captureStream()
-  // прилетит CaptureError с кодом unsupported.
-  this.recording.set(
-    this.capture.recordClip(this.videoRef().nativeElement, {
-      videoBitsPerSecond: 2_500_000,
-      timeslice: 1000,
-    }),
-  );
-}
-
-protected async stopRecording(): Promise<void> {
-  const recording = this.recording();
-  if (!recording) {
-    return;
-  }
-
-  // recording.state(): recording | stopped | cancelled | error
-  const blob = await recording.stop();
-
-  // blob.type — фактический MIME, например video/webm;codecs=vp9,opus.
-  const url = URL.createObjectURL(blob);
-}
-
-// Отмена выбрасывает данные и останавливает треки:
-// ожидающий stop() отклонится с кодом aborted.
-// this.recording()?.cancel();`,
-
-    gif: `// capture-demo.component.ts
-protected async captureGif(): Promise<void> {
-  // Кадры снимаются 2 секунды с частотой 10 к/с и кодируются
-  // собственным GIF89a-энкодером — без внешних зависимостей.
-  const blob = await this.capture.captureGif(
-    this.videoRef().nativeElement,
-    { fps: 10, duration: 2000, width: 320, loop: true },
-  );
-
-  // Настоящий image/gif: глобальная палитра 3-3-2, без прозрачности.
-  const url = URL.createObjectURL(blob);
-  console.log(blob.type, blob.size, url);
-}`,
-  } as const;
 
   constructor() {
     this.destroyRef.onDestroy(() => {
@@ -221,7 +190,7 @@ protected async captureGif(): Promise<void> {
 
       this.replaceUrl(this.clipUrl, blob);
       this.clipName.set(blob.type.includes('mp4') ? 'clip.mp4' : 'clip.webm');
-      this.clipInfo.set(`${blob.type || 'video'} · ${formatBytes(blob.size)}`);
+      this.clipResult.set({ mimeType: blob.type, size: blob.size });
     } catch (error) {
       this.setError(error, 'recording-failed');
     }
@@ -238,7 +207,7 @@ protected async captureGif(): Promise<void> {
       );
 
       this.replaceUrl(this.gifUrl, blob);
-      this.gifInfo.set(`GIF · ${blob.type} · ${formatBytes(blob.size)}`);
+      this.gifResult.set({ mimeType: blob.type, size: blob.size });
     } catch (error) {
       this.setError(error, 'gif-failed');
     } finally {
@@ -261,7 +230,7 @@ protected async captureGif(): Promise<void> {
 
       this.frameName.set(fileName);
       this.replaceUrl(this.frameUrl, blob);
-      this.frameInfo.set(`${label} · ${blob.type} · ${formatBytes(blob.size)}`);
+      this.frameResult.set({ label, mimeType: blob.type, size: blob.size });
     } catch (error) {
       this.setError(error, 'canvas-failed');
     }

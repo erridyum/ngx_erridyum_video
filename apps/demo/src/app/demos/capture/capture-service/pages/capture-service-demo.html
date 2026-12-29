@@ -1,16 +1,9 @@
 <app-demo-shell
   title="CaptureService"
   pkg="@erridyum/ngx-video-capture"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Сервис получает нативный <code>HTMLVideoElement</code> и возвращает
-    <code>Blob</code> или объект записи. Воспроизведением управляет
-    <code>VideoService</code>: кнопка Play/Pause вызывает <code>toggle()</code>,
-    а <code>CaptureService</code> только снимает кадры с текущего состояния.
-    Файлы не скачиваются автоматически — ссылки «Скачать» появляются после
-    захвата, и скачивание инициирует демо.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -23,11 +16,7 @@
     ></video>
   </div>
 
-  <p class="demo-note">
-    Кнопки ниже — интерфейс демо, а не часть <code>CaptureService</code>.
-    Готовый компонент с кнопками, таймером и лимитом —
-    <code>ClipRecorder</code>.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <div class="demo-toolbar">
     <button type="button" class="demo-toggle" (click)="togglePlay()">
@@ -35,11 +24,11 @@
     </button>
 
     <button type="button" class="demo-toggle" (click)="capturePng()">
-      Кадр PNG
+      {{ text().controls.capturePng }}
     </button>
 
     <button type="button" class="demo-toggle" (click)="captureJpeg()">
-      Кадр JPEG
+      {{ text().controls.captureJpeg }}
     </button>
 
     <button
@@ -48,7 +37,7 @@
       [disabled]="recordingState() === 'recording'"
       (click)="startRecording()"
     >
-      Начать запись
+      {{ text().controls.startRecording }}
     </button>
 
     <button
@@ -57,7 +46,7 @@
       [disabled]="recordingState() !== 'recording'"
       (click)="stopRecording()"
     >
-      Остановить
+      {{ text().controls.stopRecording }}
     </button>
 
     <button
@@ -66,30 +55,30 @@
       [disabled]="busy()"
       (click)="captureGif()"
     >
-      {{ busy() ? 'GIF…' : 'GIF 2 с' }}
+      {{ busy() ? text().controls.gifBusy : text().controls.gif }}
     </button>
   </div>
 
   <dl class="demo-status">
     <div class="demo-status__item">
-      <dt class="demo-status__label">запись</dt>
+      <dt class="demo-status__label">{{ text().status.recording }}</dt>
       <dd class="demo-status__value">
         <code>{{ recordingState() ?? '—' }}</code>
       </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">кадр</dt>
+      <dt class="demo-status__label">{{ text().status.frame }}</dt>
       <dd class="demo-status__value">{{ frameInfo() ?? '—' }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">GIF</dt>
+      <dt class="demo-status__label">{{ text().status.gif }}</dt>
       <dd class="demo-status__value">{{ gifInfo() ?? '—' }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">клип</dt>
+      <dt class="demo-status__label">{{ text().status.clip }}</dt>
       <dd class="demo-status__value">{{ clipInfo() ?? '—' }}</dd>
     </div>
   </dl>
@@ -101,137 +90,83 @@
   </p>
   }
 
-  <p class="demo-note">
-    Кадр и GIF снимаются через Canvas: без CORS-заголовков у видео canvas
-    становится «грязным» и отдаёт ошибку <code>canvas-failed</code>, поэтому у
-    элемента стоит <code>crossorigin="anonymous"</code>. Запись идёт через
-    <code>MediaRecorder</code> из <code>video.captureStream()</code>; если видео
-    на паузе, кадры в клипе могут повторяться — это ответственность родителя.
-    GIF — настоящий <code>image/gif</code> с палитрой 3-3-2 и задержкой
-    <code>max(2, round(100 / fps))</code> сотых секунды: 2 секунды при 10 к/с.
-    На сервере методы отклоняются с кодом <code>unsupported</code>.
-  </p>
+  <p class="demo-note" [innerHTML]="text().canvasNote"></p>
 
   <section class="previews">
     <figure class="preview">
-      <figcaption class="preview__title">Кадр</figcaption>
+      <figcaption class="preview__title">
+        {{ text().previews.frame.title }}
+      </figcaption>
 
       @if (frameUrl(); as url) {
-      <img class="preview__image" [src]="url" [alt]="frameInfo() ?? 'Кадр'" />
+      <img
+        class="preview__image"
+        [src]="url"
+        [alt]="frameInfo() ?? text().previews.frame.alt"
+      />
       <a class="preview__link" [href]="url" [download]="frameName()">
-        Скачать {{ frameName() }}
+        {{ text().previews.download }} {{ frameName() }}
       </a>
       } @else {
-      <p class="preview__empty">Нажмите «Кадр PNG» или «Кадр JPEG».</p>
+      <p class="preview__empty">{{ text().previews.frame.empty }}</p>
       }
     </figure>
 
     <figure class="preview">
-      <figcaption class="preview__title">GIF</figcaption>
+      <figcaption class="preview__title">
+        {{ text().previews.gif.title }}
+      </figcaption>
 
       @if (gifUrl(); as url) {
-      <img class="preview__image" [src]="url" [alt]="gifInfo() ?? 'GIF'" />
+      <img
+        class="preview__image"
+        [src]="url"
+        [alt]="gifInfo() ?? text().previews.gif.alt"
+      />
       <a class="preview__link" [href]="url" download="capture.gif">
-        Скачать capture.gif
+        {{ text().previews.download }} capture.gif
       </a>
       } @else {
-      <p class="preview__empty">
-        Нажмите «GIF 2 с» — запись займёт ~2 секунды.
-      </p>
+      <p class="preview__empty">{{ text().previews.gif.empty }}</p>
       }
     </figure>
 
     <figure class="preview">
-      <figcaption class="preview__title">Клип</figcaption>
+      <figcaption class="preview__title">
+        {{ text().previews.clip.title }}
+      </figcaption>
 
       @if (clipUrl(); as url) {
       <video class="preview__video" [src]="url" controls playsinline></video>
       <a class="preview__link" [href]="url" [download]="clipName()">
-        Скачать {{ clipName() }}
+        {{ text().previews.download }} {{ clipName() }}
       </a>
       } @else {
-      <p class="preview__empty">
-        «Начать запись», затем «Остановить» — клип появится здесь.
-      </p>
+      <p class="preview__empty">{{ text().previews.clip.empty }}</p>
       }
     </figure>
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что умеет сервис</h3>
+    <h3 class="brick__title">{{ text().table.title }}</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
         <thead>
           <tr>
-            <th scope="col">Метод</th>
-            <th scope="col">Опции</th>
-            <th scope="col">Поведение</th>
+            <th scope="col">{{ text().table.columns.method }}</th>
+            <th scope="col">{{ text().table.columns.options }}</th>
+            <th scope="col">{{ text().table.columns.behavior }}</th>
           </tr>
         </thead>
         <tbody>
+          @for (row of text().table.rows; track $index) {
           <tr>
-            <td><code>captureFrame(video, options)</code></td>
-            <td>
-              <code>type</code> (PNG), <code>quality</code> (0.92),
-              <code>maxWidth</code>, <code>maxHeight</code>
-            </td>
-            <td>
-              Canvas → <code>Blob</code>; пропорции сохраняются, кадр не
-              увеличивается; без кадра — <code>no-video</code>; элемент не
-              меняется
-            </td>
+            <td [innerHTML]="row.method"></td>
+            <td [innerHTML]="row.options"></td>
+            <td [innerHTML]="row.behavior"></td>
           </tr>
-          <tr>
-            <td><code>recordClip(video, options)</code></td>
-            <td>
-              <code>mimeType</code>, <code>videoBitsPerSecond</code>,
-              <code>audioBitsPerSecond</code>, <code>timeslice</code>
-            </td>
-            <td>
-              <code>MediaRecorder</code> из <code>captureStream()</code>;
-              возвращает <code>ClipRecording</code> со <code>state</code>,
-              <code>stop()</code> и <code>cancel()</code>; API проверяется
-              синхронно
-            </td>
-          </tr>
-          <tr>
-            <td><code>captureGif(video, options)</code></td>
-            <td>
-              <code>fps</code> (10), <code>duration</code> (3000),
-              <code>width</code> (320), <code>loop</code> (true)
-            </td>
-            <td>
-              Собственный GIF89a: палитра 3-3-2, LZW и Netscape loop; кадры
-              снимаются 2–15 секунд
-            </td>
-          </tr>
-          <tr>
-            <td>Ошибки</td>
-            <td><code>code</code>, <code>cause</code></td>
-            <td>
-              Обычный объект <code>CaptureError</code>, как
-              <code>VideoError</code> в <code>core</code>; <code>code</code> —
-              контракт, текст — из словаря <code>NGX_VIDEO_I18N</code>
-            </td>
-          </tr>
-          <tr>
-            <td>SSR и CORS</td>
-            <td>—</td>
-            <td>
-              На сервере — <code>unsupported</code>; без CORS-заголовков canvas
-              «грязный» и отдаёт <code>canvas-failed</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Границы</td>
-            <td>—</td>
-            <td>
-              Сам сервис — только программный API; кнопки на странице написаны в
-              демо-приложении, а не входят в пакет. Без
-              <code>VideoService</code>, auto-download и хранения результатов.
-            </td>
-          </tr>
+          }
         </tbody>
       </table>
     </div>
@@ -239,36 +174,21 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Кадр</h3>
-      <p class="example__text">
-        <code>captureFrame</code> получает нативный элемент и возвращает
-        <code>Blob</code>. Кадр снимается с текущего состояния: сервис не
-        вызывает <code>play()</code>, <code>pause()</code> и
-        <code>seek()</code>, а скачивание остаётся за демо.
-      </p>
-      <app-code-snippet [code]="code.frame" />
+      <h3 class="example__title">{{ text().examples.frame.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.frame.text"></p>
+      <app-code-snippet [code]="text().examples.frame.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Запись клипа</h3>
-      <p class="example__text">
-        <code>recordClip</code> сразу начинает запись и возвращает
-        <code>ClipRecording</code>. <code>stop()</code> идемпотентен и отдаёт
-        <code>Blob</code> с фактическим MIME, <code>cancel()</code> выбрасывает
-        данные и отклоняет ожидающий <code>stop()</code> с кодом
-        <code>aborted</code>.
-      </p>
-      <app-code-snippet [code]="code.record" />
+      <h3 class="example__title">{{ text().examples.record.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.record.text"></p>
+      <app-code-snippet [code]="text().examples.record.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">GIF</h3>
-      <p class="example__text">
-        <code>captureGif</code> снимает кадры с заданным <code>fps</code> в
-        течение <code>duration</code> и кодирует настоящий GIF89a без
-        зависимостей: глобальная палитра 256 цветов 3-3-2, LZW и Netscape loop.
-      </p>
-      <app-code-snippet [code]="code.gif" />
+      <h3 class="example__title">{{ text().examples.gif.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.gif.text"></p>
+      <app-code-snippet [code]="text().examples.gif.code" />
     </section>
   </div>
 </app-demo-shell>

@@ -6,12 +6,17 @@ import {
   signal,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { SubtitleRendererComponent } from '@erridyum/ngx-video-extras';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
-import { DEMO_VTT } from '../constants/subtitle-renderer-demo.constants';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { SUBTITLE_RENDERER_DEMO_COPY } from '../constants/subtitle-renderer-demo-copy.constants';
 
 /**
  * Демо для SubtitleRendererComponent.
@@ -36,10 +41,14 @@ import { DEMO_VTT } from '../constants/subtitle-renderer-demo.constants';
 })
 export class SubtitleRendererDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => SUBTITLE_RENDERER_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
-
-  protected readonly vtt = DEMO_VTT;
 
   protected readonly subtitlesEnabled = signal(true);
   protected readonly largeText = signal(false);
@@ -59,62 +68,11 @@ export class SubtitleRendererDemo {
     return state === 'playing' || state === 'buffering';
   });
 
-  protected readonly useCases = ['Показать субтитры WebVTT.'];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<div class="player">
-  <video ngxVideo [src]="src" playsinline></video>
-
-  <ngx-subtitle-renderer
-    [vtt]="vtt()"
-    [currentTime]="video.time()"
-    [enabled]="subtitlesEnabled()"
-    [customClass]="subtitleClass()"
-  />
-</div>
-
-/* player.component.scss */
-.player {
-  position: relative;
-  overflow: hidden;
-}`,
-
-    sync: `// player.component.ts
-readonly video = inject(VideoService);
-readonly vtt = signal('');
-
-protected async loadVtt(): Promise<void> {
-  const response = await fetch('/subtitles/sintel.vtt');
-  this.vtt.set(await response.text());
-}
-
-<!-- player.component.html -->
-<ngx-subtitle-renderer
-  [vtt]="vtt()"
-  [currentTime]="video.time()"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-subtitle-renderer
-  customClass="my-subtitles"
-  [vtt]="vtt()"
-  [currentTime]="video.time()"
-/>
-
-/* player.component.scss — обычные scoped-стили, без ::ng-deep */
-.my-subtitles {
-  --ngx-subtitle-font-size: 1.5rem;
-  --ngx-subtitle-font-family: Georgia, 'Times New Roman', serif;
-  --ngx-subtitle-color: #fef3c7;
-  --ngx-subtitle-bg: rgba(120, 53, 15, 0.85);
-  --ngx-subtitle-border-radius: 0.5rem;
-}`,
-  } as const;
+  protected readonly playLabel = computed(() =>
+    this.isPlaying()
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
+  );
 
   protected togglePlay(): void {
     this.video.toggle();

@@ -1,5 +1,10 @@
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 
 import {
   NGX_VIDEO_I18N,
@@ -14,7 +19,7 @@ import { CodeSnippetComponent } from '../../../../components/code-snippet/code-s
 import { DocsLayoutComponent } from '../../../../docs/components/docs-layout/docs-layout';
 import { DocsTabsComponent } from '../../../../docs/components/docs-tabs/docs-tabs';
 import { LocaleService } from '../../../../i18n/services/locale.service';
-import { STATE_LABELS } from '../constants/video-service-demo.constants';
+import { VIDEO_SERVICE_DEMO_COPY } from '../constants/video-service-demo-copy.constants';
 
 /**
  * Демо для VideoService: сырой `<video>`, управляемый через сервис.
@@ -36,102 +41,26 @@ import { STATE_LABELS } from '../constants/video-service-demo.constants';
   styleUrl: './video-service-demo.scss',
 })
 export class VideoServiceDemo {
-  protected readonly i18n = inject(LocaleService);
+  protected readonly localeService = inject(LocaleService);
   protected readonly video = inject(VideoService);
   protected readonly videoI18n = inject(NGX_VIDEO_I18N);
 
   protected readonly formatTime = formatTime;
 
+  protected readonly text = computed(
+    () => VIDEO_SERVICE_DEMO_COPY[this.localeService.locale()],
+  );
+
+  protected readonly playLabel = computed(() =>
+    this.video.isPlaying()
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
+  );
+
   protected readonly rates = [0.5, 1, 1.5, 2];
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    setup: `// player.component.ts
-import { Component, inject } from '@angular/core';
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
-
-@Component({
-  selector: 'app-player',
-  imports: [VideoDirective],
-  templateUrl: './player.component.html',
-})
-export class PlayerComponent {
-  readonly video = inject(VideoService);
-  readonly src = 'https://example.com/video.mp4';
-}
-
-<!-- player.component.html -->
-<video ngxVideo [src]="src" playsinline></video>`,
-
-    commands: `<!-- player.component.html -->
-<button type="button" (click)="video.toggle()">
-  {{ video.isPlaying() ? 'Пауза' : 'Играть' }}
-</button>
-
-<input
-  type="range"
-  min="0"
-  [max]="video.duration()"
-  [value]="video.time()"
-  (input)="onSeek($event)"
-/>
-
-<button type="button" (click)="video.toggleMute()">Звук</button>
-<button type="button" (click)="video.toggleFullscreen()">Фуллскрин</button>
-
-// player.component.ts
-protected onSeek(event: Event): void {
-  this.video.seek(Number((event.target as HTMLInputElement).value));
-}`,
-
-    reactivity: `<!-- сигналы: шаблон обновляется сам -->
-<span>{{ video.time() }} / {{ video.duration() }}</span>
-<span>state: {{ video.state() }}</span>
-
-// Observable-зеркало — когда нужны операторы RxJS
-import { toSignal } from '@angular/core/rxjs-interop';
-
-readonly buffered = toSignal(inject(VideoService).buffered$, {
-  initialValue: 0,
-});
-
-<!-- либо напрямую в шаблоне -->
-<span>{{ video.time$ | async }}</span>`,
-
-    multiple: `@Component({
-  selector: 'app-player',
-  imports: [VideoDirective],
-  // свой экземпляр сервиса на каждый плеер
-  providers: [VideoService],
-  templateUrl: './player.component.html',
-})
-export class PlayerComponent {
-  readonly video = inject(VideoService);
-}
-
-<!-- без providers все <video ngxVideo> делили бы один root-сервис,
-     и состояние перескакивало бы между элементами -->`,
-
-    errors: `// player.component.ts
-import { inject } from '@angular/core';
-import { NGX_VIDEO_I18N } from '@erridyum/ngx-video-core';
-
-readonly videoI18n = inject(NGX_VIDEO_I18N);
-
-<!-- player.component.html -->
-@if (video.error(); as error) {
-  <p role="alert">{{ videoI18n().errors[error.code] }} ({{ error.code }})</p>
-}
-
-// повторный запуск после ошибки
-protected retry(): void {
-  this.video.seek(0);
-  void this.video.play();
-}`,
-  } as const;
 
   /** Время: `мм:сс` плюс точное значение в секундах. */
   protected timeValue(seconds: number | null | undefined): string {
@@ -139,24 +68,32 @@ protected retry(): void {
       return '—';
     }
 
-    return `${formatTime(seconds)} (${seconds.toFixed(2)} с)`;
+    const suffix = this.text().secondsSuffix;
+
+    return `${formatTime(seconds)} (${seconds.toFixed(2)} ${suffix})`;
   }
 
   /** Состояние плеера с расшифровкой. */
   protected stateValue(state: VideoState | null): string {
-    return state === null ? '—' : STATE_LABELS[state];
+    return state === null ? '—' : this.text().stateLabels[state];
   }
 
   /** Громкость: доля и проценты. */
   protected volumeValue(volume: number | null): string {
-    return volume === null
-      ? '—'
-      : `${volume.toFixed(2)} (${Math.round(volume * 100)} %)`;
+    if (volume === null) {
+      return '—';
+    }
+
+    const suffix = this.text().percentSuffix;
+
+    return `${volume.toFixed(2)} (${Math.round(volume * 100)}${suffix})`;
   }
 
   /** Прогресс просмотра в процентах. */
   protected progressValue(progress: number | null): string {
-    return progress === null ? '—' : `${(progress * 100).toFixed(1)} %`;
+    return progress === null
+      ? '—'
+      : `${(progress * 100).toFixed(1)}${this.text().percentSuffix}`;
   }
 
   /** Скорость воспроизведения. */
@@ -166,7 +103,7 @@ protected retry(): void {
 
   /** Булевы флаги. */
   protected yesNo(value: boolean | null): string {
-    return value === null ? '—' : value ? 'да' : 'нет';
+    return value === null ? '—' : value ? this.text().yes : this.text().no;
   }
 
   /** Ошибка: код и текст из словаря. */

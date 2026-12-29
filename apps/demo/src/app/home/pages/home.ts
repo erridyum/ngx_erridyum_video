@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
 
 import { DEMO_GROUPS } from '../../constants/demo-groups.constants';
 import { SITE_NAME } from '../../constants/site.constants';
+import type { DemoEntry } from '../../interfaces/demo-entry.interface';
 import type { DemoGroupId } from '../../types/demo-group-id.type';
 import { LocaleService } from '../../i18n/services/locale.service';
 import { CodeSnippetComponent } from '../../components/code-snippet/code-snippet';
@@ -50,6 +51,10 @@ export class Home {
         type: 'website',
       });
     });
+  }
+
+  protected demoTitle(demo: DemoEntry): string {
+    return demo.titleKey ? this.i18n.t(demo.titleKey) : demo.title;
   }
 
   protected readonly installCode =

@@ -19,7 +19,9 @@ import {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
 import { isVideoError } from '../../../../utils/is-video-error.util';
+import { QUALITY_SWITCHER_DEMO_COPY } from '../constants/quality-switcher-demo-copy.constants';
 import type { QualityThemeId } from '../types/quality-theme-id.type';
 
 /**
@@ -44,8 +46,13 @@ import type { QualityThemeId } from '../types/quality-theme-id.type';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class QualitySwitcherDemo {
+  private readonly localeService = inject(LocaleService);
   protected readonly video = inject(VideoService);
   protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+
+  protected readonly text = computed(
+    () => QUALITY_SWITCHER_DEMO_COPY[this.localeService.locale()],
+  );
 
   /** Публичный HLS-манифест с несколькими уровнями качества. */
   protected readonly src = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
@@ -68,29 +75,29 @@ export class QualitySwitcherDemo {
 
   protected readonly playLabel = computed(() =>
     this.video.state() === 'playing' || this.video.state() === 'buffering'
-      ? 'Пауза'
-      : 'Play',
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
   );
 
   protected readonly currentLevelLabel = computed(
-    () => this.currentLevel()?.label ?? 'auto',
+    () =>
+      this.currentLevel()?.label ??
+      this.videoI18n().sources.qualitySwitcher.auto,
   );
 
   /** Выбранная тема оформления: меняет только CSS-переменные через класс. */
   protected readonly theme = signal<QualityThemeId>('emerald');
 
-  /** Готовые темы: подпись и классы, которые уходят в `customClass`. */
+  /** Готовые темы: подпись берётся из копирайта, классы уходят в `customClass`. */
   protected readonly themes = [
-    { id: 'default', label: 'По умолчанию', className: '' },
-    { id: 'emerald', label: 'Изумруд', className: 'demo-quality' },
+    { id: 'default', className: '' },
+    { id: 'emerald', className: 'demo-quality' },
     {
       id: 'compact',
-      label: 'Компактный',
       className: 'demo-quality demo-quality--compact',
     },
     {
       id: 'light',
-      label: 'Светлый',
       className: 'demo-quality demo-quality--light',
     },
   ] as const;
@@ -124,129 +131,6 @@ export class QualitySwitcherDemo {
     { name: '--ngx-quality-focus-color', defaultValue: '#60a5fa' },
     { name: '--ngx-quality-transition', defaultValue: '0.15s ease' },
   ] as const;
-
-  protected readonly useCases = [
-    'Дать пользователю выбрать качество HLS- или DASH-потока.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-import { signal } from '@angular/core';
-import type { QualityInterface } from '@erridyum/ngx-video-core';
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
-import {
-  HlsSourceDirective,
-  QualitySwitcherComponent,
-} from '@erridyum/ngx-video-sources';
-
-@Component({
-  imports: [VideoDirective, HlsSourceDirective, QualitySwitcherComponent],
-  providers: [VideoService],
-  template: \`
-    <video
-      ngxVideo
-      [ngxHlsSource]="src"
-      [level]="level()"
-      (levelsChange)="onLevelsChange($event)"
-      (levelChange)="onLevelChange($event)"
-      playsinline
-    ></video>
-
-    <ngx-quality-switcher
-      [levels]="levels()"
-      [level]="level()"
-      (levelChange)="level.set($event)"
-    />
-  \`,
-})
-export class PlayerComponent {
-  readonly src = 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8';
-
-  // id для компонента и Input level директивы; null — Auto.
-  readonly level = signal<string | null>(null);
-
-  // Уровни приходят из levelsChange директивы.
-  readonly levels = signal<readonly QualityInterface[]>([]);
-
-  // Фактический уровень из levelChange директивы — для подписи.
-  readonly currentLevel = signal<QualityInterface | null>(null);
-
-  protected onLevelsChange(levels: readonly QualityInterface[]): void {
-    this.levels.set(levels);
-
-    // Выбранный id исчез из списка — возвращаемся к Auto.
-    if (this.level() !== null && !levels.some((item) => item.id === this.level())) {
-      this.level.set(null);
-    }
-  }
-
-  protected onLevelChange(level: QualityInterface | null): void {
-    this.currentLevel.set(level);
-  }
-}`,
-
-    dash: `// player.component.ts
-import {
-  DashSourceDirective,
-  QualitySwitcherComponent,
-} from '@erridyum/ngx-video-sources';
-
-@Component({
-  imports: [VideoDirective, DashSourceDirective, QualitySwitcherComponent],
-  // ...
-})
-export class DashPlayerComponent {
-  readonly dashSrc = 'https://example.com/stream.mpd';
-  // levels, level и currentLevel — как в HLS-примере.
-}
-
-<!-- player.component.html -->
-<video
-  ngxVideo
-  [ngxDashSource]="dashSrc"
-  [level]="level()"
-  (levelsChange)="onLevelsChange($event)"
-  (levelChange)="onLevelChange($event)"
-  playsinline
-></video>
-
-<ngx-quality-switcher
-  [levels]="levels()"
-  [level]="level()"
-  (levelChange)="level.set($event)"
-/>
-
-// Контракт компонента не зависит от источника:
-//   levelChange компонента — string | null (id уровня);
-//   levelChange директивы  — QualityInterface | null (фактический уровень).
-// DASH без MSE не играется: levelsChange не эмитится, список остаётся пустым.`,
-
-    styling: `<!-- player.component.html -->
-<ngx-quality-switcher
-  customClass="player-quality"
-  ariaLabel="Выберите качество видео"
-  [levels]="levels()"
-  [level]="level()"
-  (levelChange)="level.set($event)"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.player-quality {
-  --ngx-quality-bg: #111827;
-  --ngx-quality-color: #e5e7eb;
-  --ngx-quality-border-color: #374151;
-  --ngx-quality-border-radius: 999px;
-  --ngx-quality-padding: 0.375rem 0.75rem;
-  --ngx-quality-font-size: 0.875rem;
-  --ngx-quality-focus-color: #34d399;
-  --ngx-quality-transition: 0.2s ease;
-}
-
-// CSS-переменные — публичный контракт с дефолтами в :host.
-// customClass вешается на <ngx-quality-switcher>, не на внутренний <select>.
-// ariaLabel уходит в aria-label нативного выпадающего списка.`,
-  } as const;
 
   protected selectTheme(id: QualityThemeId): void {
     this.theme.set(id);

@@ -2,14 +2,9 @@
   title="HlsSource"
   pkg="@erridyum/ngx-video-sources"
   selector="[ngxHlsSource]"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Поток играет через hls.js: плеер получает манифест, а выпадающий список
-    показывает уровни из <code>levelsChange</code>. Выбор уровня уходит в Input
-    <code>level</code>, «Auto» — это <code>null</code>. Кнопки «Поток» и
-    «autoplay» переключают Inputs директивы.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
   <div class="player">
     <video
       ngxVideo
@@ -31,14 +26,14 @@
     </button>
 
     <label class="demo-field">
-      <span class="demo-field__label">Качество</span>
+      <span class="demo-field__label">{{ text().qualityLabel }}</span>
 
       <select
         class="demo-select"
         [value]="level() ?? ''"
         (change)="onLevelSelect($event)"
       >
-        <option value="">Auto</option>
+        <option value="">{{ videoI18n().sources.qualitySwitcher.auto }}</option>
 
         @for (item of levels(); track item.id) {
         <option [value]="item.id">{{ item.label }}</option>
@@ -53,7 +48,8 @@
       [attr.aria-pressed]="enabled()"
       (click)="toggleEnabled()"
     >
-      Поток: {{ enabled() ? 'вкл' : 'выкл' }}
+      {{ text().streamLabel }}: {{ enabled() ? text().streamOn :
+      text().streamOff }}
     </button>
 
     <button
@@ -63,30 +59,33 @@
       [attr.aria-pressed]="autoplay()"
       (click)="toggleAutoplay()"
     >
-      autoplay: {{ autoplay() ? 'вкл' : 'выкл' }}
+      {{ text().autoplayLabel }}: {{ autoplay() ? text().autoplayOn :
+      text().autoplayOff }}
     </button>
   </div>
 
   <dl class="demo-status">
     <div class="demo-status__item">
-      <dt class="demo-status__label">state</dt>
+      <dt class="demo-status__label">{{ text().status.state }}</dt>
       <dd class="demo-status__value">
         <code>{{ video.state() }}</code>
       </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">currentTime</dt>
-      <dd class="demo-status__value">{{ video.time().toFixed(1) }} с</dd>
+      <dt class="demo-status__label">{{ text().status.currentTime }}</dt>
+      <dd class="demo-status__value">
+        {{ video.time().toFixed(1) }} {{ text().timeUnit }}
+      </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">levels</dt>
+      <dt class="demo-status__label">{{ text().status.levels }}</dt>
       <dd class="demo-status__value">{{ levels().length }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">level</dt>
+      <dt class="demo-status__label">{{ text().status.level }}</dt>
       <dd class="demo-status__value">{{ currentLevelLabel() }}</dd>
     </div>
   </dl>
@@ -94,85 +93,61 @@
   @if (error(); as error) {
   <p class="demo-error" role="alert">
     <strong>{{ videoI18n().errors[error.code] }}</strong>
-    <span class="demo-error__code">code: <code>{{ error.code }}</code></span>
+    <span class="demo-error__code"
+      >{{ text().errorCodeLabel }} <code>{{ error.code }}</code></span
+    >
   </p>
   }
 
-  <p class="demo-note">
-    Директива не управляет интерфейсом: выпадающий список, статус и обработку
-    ошибок рисует демо. <code>autoplay</code> применяется при следующем парсинге
-    манифеста — переключите «Поток» выкл/вкл, чтобы применить его к уже
-    загруженному потоку. <code>enabled = false</code> уничтожает hls.js, убирает
-    <code>src</code> и вызывает <code>video.load()</code>. Без MSE (iOS Safari)
-    директива не грузит hls.js, а выставляет <code>video.src</code> — уровней в
-    этом режиме нет. На <code>&lt;video&gt;</code> имя Output
-    <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает
-    события без <code>code</code>.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section class="brick">
-    <h3 class="brick__title">Что умеет директива</h3>
+    <h3 class="brick__title">{{ text().capabilitiesTitle }}</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
         <thead>
           <tr>
-            <th scope="col">Что</th>
-            <th scope="col">Значение в демо</th>
-            <th scope="col">Поведение</th>
+            <th scope="col">{{ text().table.what }}</th>
+            <th scope="col">{{ text().table.value }}</th>
+            <th scope="col">{{ text().table.behavior }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><code>[ngxHlsSource]</code></td>
             <td><code>test-streams.mux.dev/x36xhzz/x36xhzz.m3u8</code></td>
-            <td>
-              URL манифеста строкой; <code>null</code> и пустая строка выгружают
-              поток
-            </td>
+            <td [innerHTML]="text().table.rows.source.behavior"></td>
           </tr>
           <tr>
             <td><code>[autoplay]</code></td>
-            <td>выключен, переключатель</td>
-            <td>
-              запускает <code>video.play()</code> после
-              <code>MANIFEST_PARSED</code>
-            </td>
+            <td>{{ text().table.rows.autoplay.value }}</td>
+            <td [innerHTML]="text().table.rows.autoplay.behavior"></td>
           </tr>
           <tr>
             <td><code>[enabled]</code></td>
-            <td>включено, переключатель</td>
-            <td><code>false</code> уничтожает hls.js и очищает источник</td>
+            <td>{{ text().table.rows.enabled.value }}</td>
+            <td [innerHTML]="text().table.rows.enabled.behavior"></td>
           </tr>
           <tr>
             <td><code>[level]</code></td>
-            <td>Auto или <code>id</code> уровня</td>
-            <td>
-              <code>null</code> — auto (<code>currentLevel = -1</code>),
-              неизвестный <code>id</code> игнорируется
-            </td>
+            <td [innerHTML]="text().table.rows.level.value"></td>
+            <td [innerHTML]="text().table.rows.level.behavior"></td>
           </tr>
           <tr>
             <td><code>(levelsChange)</code></td>
-            <td>{{ levels().length }} уровней</td>
-            <td>доступные уровни после парсинга манифеста, без «auto»</td>
+            <td>{{ levels().length }} {{ text().table.levelsCountSuffix }}</td>
+            <td [innerHTML]="text().table.rows.levelsChange.behavior"></td>
           </tr>
           <tr>
             <td><code>(levelChange)</code></td>
             <td>{{ currentLevelLabel() }}</td>
-            <td>
-              фактический уровень на <code>LEVEL_SWITCHED</code>;
-              <code>null</code>
-              — auto
-            </td>
+            <td [innerHTML]="text().table.rows.levelChange.behavior"></td>
           </tr>
           <tr>
             <td><code>(error)</code></td>
-            <td>{{ error() ? error()?.code : 'нет' }}</td>
-            <td>
-              фатальные ошибки hls.js, неподдерживаемый браузер, блокировка
-              autoplay
-            </td>
+            <td>{{ error() ? error()?.code : text().table.errorNone }}</td>
+            <td [innerHTML]="text().table.rows.error.behavior"></td>
           </tr>
         </tbody>
       </table>
@@ -181,39 +156,21 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Директива вешается на <code>&lt;video&gt;</code> и работает вместе с
-        <code>ngxVideo</code>, но не требует его. Манифест грузит hls.js;
-        <code>fetch</code> и <code>HttpClient</code> не используются.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Уровни и выбор качества</h3>
-      <p class="example__text">
-        <code>levelsChange</code> приносит уровни без «auto», а
-        <code>levelChange</code> сообщает фактический уровень. Значение
-        выпадающего списка — <code>id</code> уровня; «Auto» — это
-        <code>null</code>.
-      </p>
-      <app-code-snippet [code]="code.levels" />
+      <h3 class="example__title">{{ text().examples.levels.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.levels.text"></p>
+      <app-code-snippet [code]="text().code.levels" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Ошибки, autoplay и SSR</h3>
-      <p class="example__text">
-        Фатальные ошибки приходят в <code>error</code> с кодом
-        <code>network</code>, <code>decode</code>,
-        <code>source-not-supported</code>, <code>playback-blocked</code> или
-        <code>unknown</code>. Автоматического recover нет. На
-        <code>&lt;video&gt;</code> этот же обработчик получает нативное событие
-        <code>error</code>, поэтому <code>VideoError</code> отличают по полю
-        <code>code</code>. На сервере директива не трогает DOM и не импортирует
-        hls.js.
-      </p>
-      <app-code-snippet [code]="code.errors" />
+      <h3 class="example__title">{{ text().examples.errors.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.errors.text"></p>
+      <app-code-snippet [code]="text().code.errors" />
     </section>
   </div>
 </app-demo-shell>

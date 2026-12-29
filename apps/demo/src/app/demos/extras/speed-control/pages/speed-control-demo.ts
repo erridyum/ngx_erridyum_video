@@ -6,11 +6,17 @@ import {
   signal,
 } from '@angular/core';
 
-import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
+import {
+  NGX_VIDEO_I18N,
+  VideoDirective,
+  VideoService,
+} from '@erridyum/ngx-video-core';
 import { SpeedControlComponent } from '@erridyum/ngx-video-extras';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { SPEED_CONTROL_DEMO_COPY } from '../constants/speed-control-demo-copy.constants';
 import {
   CUSTOM_RATES,
   DEFAULT_RATES,
@@ -39,6 +45,12 @@ import {
 })
 export class SpeedControlDemo {
   protected readonly video = inject(VideoService);
+  protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => SPEED_CONTROL_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -59,56 +71,11 @@ export class SpeedControlDemo {
     return state === 'playing' || state === 'buffering';
   });
 
-  protected readonly useCases = [
-    'Дать пользователю выбрать скорость воспроизведения.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-readonly rates = signal<readonly number[]>([0.5, 1, 1.5, 2]);
-
-<!-- player.component.html -->
-<ngx-speed-control
-  [playbackRate]="video.playbackRate()"
-  [rates]="rates()"
-  [customClass]="speedClass()"
-  (rateChange)="onRateChange($event)"
-/>`,
-
-    apply: `// player.component.ts
-readonly video = inject(VideoService);
-
-protected onRateChange(rate: number): void {
-  this.video.setPlaybackRate(rate);
-}
-
-<!-- player.component.html -->
-<ngx-speed-control
-  [playbackRate]="video.playbackRate()"
-  (rateChange)="onRateChange($event)"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-speed-control
-  customClass="my-speed"
-  [playbackRate]="video.playbackRate()"
-  [rates]="rates()"
-  (rateChange)="onRateChange($event)"
-/>
-
-/* player.component.scss — обычные scoped-стили, без ::ng-deep */
-.my-speed {
-  --ngx-speed-bg: #064e3b;
-  --ngx-speed-color: #d1fae5;
-  --ngx-speed-border-color: #059669;
-  --ngx-speed-border-radius: 999px;
-  --ngx-speed-padding: 0.375rem 0.75rem;
-  --ngx-speed-font-size: 0.875rem;
-  --ngx-speed-focus-color: #34d399;
-}`,
-  } as const;
+  protected readonly playLabel = computed(() =>
+    this.isPlaying()
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
+  );
 
   protected onRateChange(rate: number): void {
     this.video.setPlaybackRate(rate);

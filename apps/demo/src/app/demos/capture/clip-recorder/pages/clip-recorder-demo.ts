@@ -19,7 +19,12 @@ import type { CaptureError } from '@erridyum/ngx-video-capture';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
 import { formatBytes } from '../../../../utils/format-bytes.util';
+import {
+  CLIP_RECORDER_DEMO_COPY,
+  type ClipRecorderDemoCopy,
+} from '../constants/clip-recorder-demo-copy.constants';
 import { MAX_DURATIONS } from '../constants/clip-recorder-demo.constants';
 import type { RecordedClipInfo } from '../interfaces/recorded-clip-info.interface';
 import { formatDuration } from '../utils/format-duration.util';
@@ -53,6 +58,11 @@ export class ClipRecorderDemo {
 
   protected readonly video = inject(VideoService);
   protected readonly videoI18n = inject(NGX_VIDEO_I18N);
+  protected readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed<ClipRecorderDemoCopy>(
+    () => CLIP_RECORDER_DEMO_COPY[this.localeService.locale()],
+  );
 
   /** Публичное видео с CORS-заголовками: иначе запись может быть недоступна. */
   protected readonly src =
@@ -75,20 +85,20 @@ export class ClipRecorderDemo {
 
   protected readonly playLabel = computed(() =>
     this.video.state() === 'playing' || this.video.state() === 'buffering'
-      ? 'Пауза'
-      : 'Play',
+      ? this.videoI18n().controls.playButton.pause
+      : this.videoI18n().controls.playButton.play,
   );
 
   protected readonly stateLabel = computed(() => {
     if (this.error()) {
-      return 'ошибка';
+      return this.text().states.error;
     }
 
     if (this.recording()) {
-      return 'запись';
+      return this.text().states.recording;
     }
 
-    return this.clip() ? 'клип готов' : 'ожидание';
+    return this.clip() ? this.text().states.ready : this.text().states.waiting;
   });
 
   protected readonly mimeLabel = computed(() => this.clip()?.mimeType ?? '—');
@@ -96,7 +106,7 @@ export class ClipRecorderDemo {
   protected readonly sizeLabel = computed(() => {
     const info = this.clip();
 
-    return info ? formatBytes(info.size) : '—';
+    return info ? formatBytes(info.size, this.localeService.locale()) : '—';
   });
 
   protected readonly durationLabel = computed(() => {
@@ -108,84 +118,6 @@ export class ClipRecorderDemo {
   protected readonly fileNameLabel = computed(
     () => this.clip()?.fileName ?? '—',
   );
-
-  protected readonly useCases = [
-    'Дать пользователю записать фрагмент видео.',
-    'Ограничить длину клипа и показать таймер.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-import { Component, ElementRef, computed, viewChild } from '@angular/core';
-import { VideoDirective } from '@erridyum/ngx-video-core';
-import { ClipRecorderComponent } from '@erridyum/ngx-video-capture';
-import type { CaptureError } from '@erridyum/ngx-video-capture';
-
-@Component({
-  selector: 'app-player',
-  imports: [VideoDirective, ClipRecorderComponent],
-  template: \`
-    <video #video ngxVideo [src]="src" crossorigin="anonymous" playsinline></video>
-    <ngx-clip-recorder
-      [video]="videoElement()"
-      (recordStart)="onRecordStart()"
-      (recordStop)="onRecordStop($event)"
-      (recordError)="onError($event)"
-    />
-  \`,
-})
-export class PlayerComponent {
-  private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('video');
-
-  // Пока нативного элемента нет, компонент получает null и старт заблокирован.
-  protected readonly videoElement = computed(
-    () => this.videoRef()?.nativeElement ?? null,
-  );
-
-  protected onRecordStart(): void {
-    // ClipRecording уже создан, запись идёт, таймер запущен.
-  }
-
-  protected onRecordStop(blob: Blob): void {
-    // blob.type — фактический MIME; скачивание и предпросмотр — задача потребителя.
-    console.log(blob.type, blob.size);
-  }
-
-  protected onError(error: CaptureError): void {
-    console.warn(error.code, error.cause);
-  }
-}`,
-
-    maxDuration: `<!-- 5 секунд; 0 — без ограничения, максимум — 3600 -->
-<ngx-clip-recorder [video]="videoElement()" [maxDuration]="5" />
-
-// Таймер обновляется каждые 250 мс и начинает с 00:00.
-// По достижении лимита компонент сам вызывает stop():
-// recordStop придёт один раз, таймер зафиксируется.
-//
-// Лимит фиксируется на момент старта: изменение Input
-// во время записи не меняет текущий лимит.
-//
-// Некорректное значение заменяется на 30,
-// отрицательное — на 0, больше 3600 — на 3600.`,
-
-    errors: `// player.component.ts
-import type { CaptureError } from '@erridyum/ngx-video-capture';
-
-protected onError(error: CaptureError): void {
-  // code: unsupported | recording-failed | aborted.
-  // Чужое исключение компонент оборачивает в recording-failed с cause.
-  console.warn(error.code, error.cause);
-}
-
-// Если ClipRecording.state() перешла в error во время записи,
-// компонент останавливает таймер и эмитит recordError без клика.
-//
-// SSR: на верхнем уровне модуля нет window, document и MediaRecorder;
-// setInterval создаётся только в обработчике клика, поэтому
-// создание компонента на сервере не падает.`,
-  } as const;
 
   constructor() {
     this.destroyRef.onDestroy(() => {

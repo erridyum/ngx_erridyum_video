@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -14,6 +15,8 @@ import { BufferingIndicatorComponent } from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { BUFFERING_INDICATOR_DEMO_COPY } from '../constants/buffering-indicator-demo-copy.constants';
 
 /**
  * Демо для BufferingIndicatorComponent.
@@ -37,7 +40,12 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
   styleUrl: './buffering-indicator-demo.scss',
 })
 export class BufferingIndicatorDemo {
+  private readonly localeService = inject(LocaleService);
   protected readonly video = inject(VideoService);
+
+  protected readonly text = computed(
+    () => BUFFERING_INDICATOR_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -47,93 +55,6 @@ export class BufferingIndicatorDemo {
 
   /** Для статичного примера стилизации индикатор всегда в состоянии buffering. */
   protected readonly bufferingState: VideoState = 'buffering';
-
-  protected readonly useCases = [
-    'Показать, что видео буферизуется и скоро продолжит воспроизведение.',
-    'Не дать индикатору мигать на коротких паузах.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<div class="player">
-  <video ngxVideo [src]="src" playsinline></video>
-
-  <ngx-buffering-indicator [state]="video.state()" />
-</div>
-
-/* player.component.scss */
-.player {
-  position: relative;
-}
-
-ngx-buffering-indicator {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}`,
-
-    manual: `<!-- состояние задаёт родитель -->
-<ngx-buffering-indicator [state]="state()" />
-
-<!-- показать, только если буферизация длится дольше 300 мс -->
-<ngx-buffering-indicator [state]="state()" [delay]="300" />
-
-// state — обычный сигнал родителя:
-readonly state = signal<VideoState>('buffering');`,
-
-    custom: `<!-- player.component.html -->
-<ngx-buffering-indicator
-  customClass="my-buffering"
-  [state]="state()"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-buffering {
-  --ngx-buffering-size: 48px;
-  --ngx-buffering-thickness: 4px;
-  --ngx-buffering-color: #34d399;
-  --ngx-buffering-track-color: rgba(52, 211, 153, 0.25);
-  --ngx-buffering-speed: 0.6s;
-  --ngx-buffering-easing: ease-in;
-  --ngx-buffering-direction: alternate;
-}`,
-
-    template: `<!-- player.component.html -->
-<ngx-buffering-indicator
-  [state]="video.state()"
-  [indicatorTemplate]="myIndicator"
-/>
-
-<ng-template #myIndicator>
-  <span class="my-indicator"></span>
-</ng-template>
-
-/* player.component.scss — свои @keyframes в стилях потребителя */
-.my-indicator {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: conic-gradient(#34d399 0 30%, rgba(52, 211, 153, 0.2) 0);
-  animation: my-indicator-pulse 0.8s ease-in-out infinite alternate;
-}
-
-@keyframes my-indicator-pulse {
-  from {
-    transform: scale(0.7);
-    opacity: 0.5;
-  }
-
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}`,
-  } as const;
 
   protected setDemoState(state: VideoState): void {
     this.demoState.set(state);

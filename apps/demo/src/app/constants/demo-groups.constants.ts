@@ -16,6 +16,7 @@ export const DEMO_GROUPS: readonly DemoGroup[] = [
         id: 'i18n',
         path: 'docs/core/i18n',
         title: 'Localization',
+        titleKey: 'localizationTitle',
       },
       {
         id: 'video-service',

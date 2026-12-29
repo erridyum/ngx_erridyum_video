@@ -2,18 +2,13 @@
   title="VolumeSlider"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-volume-slider"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Все слайдеры привязаны к одному <code>VideoService</code>: изменение в одном
-    примере сразу видно в остальных. Под каждым примером — блок «Код примера».
-  </p>
+  <p class="examples__hint" [innerHTML]="text().hint"></p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">
-        Базовый: видео и слайдер через VideoService
-      </h3>
+      <h3 class="example__title">{{ text().titles.basic }}</h3>
 
       <div class="player">
         <video
@@ -36,44 +31,36 @@
             class="player__mute"
             (click)="video.toggleMute()"
           >
-            {{ video.muted() ? 'Включить звук' : 'Без звука' }}
+            {{ video.muted() ? text().unmute : text().mute }}
           </button>
         </div>
       </div>
 
-      <p class="example__note">
-        Слайдер только эмитит <code>volumeChange</code>, а
-        <code>video.setVolume()</code> вызывает родитель. Mute — отдельная
-        кнопка: при выключенном звуке слайдер продолжает показывать громкость, а
-        не ноль.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.basic"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Свои цвета и размеры</h3>
+      <h3 class="example__title">{{ text().titles.custom }}</h3>
 
       <div class="example__row">
         <ngx-volume-slider
           customClass="demo-volume"
-          ariaLabel="Громкость видео"
+          [ariaLabel]="text().volumeAriaLabel"
           [volume]="video.volume()"
           (volumeChange)="video.setVolume($event)"
         />
         <span class="example__value">{{ volumePercent(video.volume()) }}</span>
       </div>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.custom"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Вертикальный вид</h3>
+      <h3 class="example__title">{{ text().titles.vertical }}</h3>
 
       <div class="example__vertical">
         <ngx-volume-slider
@@ -87,12 +74,9 @@
         {{ volumePercent(video.volume()) }}
       </span>
 
-      <p class="example__note">
-        Ориентация — это раскладка потребителя, а не Input компонента: слайдер
-        повёрнут на <code>-90deg</code>, поэтому заливка растёт снизу вверх.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.vertical"></p>
 
-      <app-code-snippet [code]="code.vertical" />
+      <app-code-snippet [code]="text().code.vertical" />
     </section>
   </div>
 </app-demo-shell>

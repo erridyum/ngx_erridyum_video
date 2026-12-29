@@ -1,10 +1,17 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 
 import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import { VolumeSliderComponent } from '@erridyum/ngx-video-controls';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { VOLUME_SLIDER_DEMO_COPY } from '../constants/volume-slider-demo-copy.constants';
 
 /**
  * Демо для VolumeSliderComponent.
@@ -29,72 +36,15 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
   styleUrl: './volume-slider-demo.scss',
 })
 export class VolumeSliderDemo {
+  private readonly localeService = inject(LocaleService);
   protected readonly video = inject(VideoService);
+
+  protected readonly text = computed(
+    () => VOLUME_SLIDER_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
-  protected readonly useCases = [
-    'Дать пользователю менять громкость ползунком.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<video ngxVideo [src]="src" playsinline></video>
-
-<ngx-volume-slider
-  [volume]="video.volume()"
-  (volumeChange)="video.setVolume($event)"
-/>
-
-<!-- mute — отдельная кнопка, слайдер его не заменяет -->
-<button type="button" (click)="video.toggleMute()">
-  {{ video.muted() ? 'Включить звук' : 'Без звука' }}
-</button>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-volume-slider
-  customClass="my-volume"
-  [volume]="video.volume()"
-  (volumeChange)="video.setVolume($event)"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-volume {
-  --ngx-volume-width: 180px;
-  --ngx-volume-track-height: 6px;
-  --ngx-volume-track-color: rgba(255, 255, 255, 0.2);
-  --ngx-volume-fill-color: #34d399;
-  --ngx-volume-thumb-color: #34d399;
-  --ngx-volume-thumb-hover-color: #6ee7b7;
-  --ngx-volume-thumb-size: 18px;
-}`,
-
-    vertical: `<!-- player.component.html -->
-<div class="player__volume">
-  <ngx-volume-slider
-    customClass="my-volume-vertical"
-    [volume]="video.volume()"
-    (volumeChange)="video.setVolume($event)"
-  />
-</div>
-
-/* player.component.scss */
-.player__volume {
-  display: grid;
-  place-items: center;
-  height: 160px;
-}
-
-.my-volume-vertical {
-  --ngx-volume-width: 140px;
-  transform: rotate(-90deg);
-}`,
-  } as const;
 
   /** Громкость в процентах для подписи рядом со слайдером. */
   protected volumePercent(volume: number): string {

@@ -12,6 +12,8 @@ export interface UiStrings {
   readonly tabsNav: string;
   readonly example: string;
   readonly api: string;
+  readonly codeTitle: string;
+  readonly localizationTitle: string;
   readonly liveDemo: string;
   readonly selector: string;
   readonly whenToUse: string;

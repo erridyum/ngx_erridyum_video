@@ -2,16 +2,13 @@
   title="TimelinePreview"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-timeline-preview"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Наведите курсор на таймлайн — над полосой появится кадр из выбранного
-    момента. Под примерами — блоки «Код примера».
-  </p>
+  <p class="examples__hint">{{ text().hint }}</p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Пример плеера с превью</h3>
+      <h3 class="example__title">{{ text().sections.basic.title }}</h3>
 
       <div class="player">
         <video
@@ -36,42 +33,34 @@
 
       <div class="example__row">
         <button type="button" class="state-button" (click)="togglePreview()">
-          {{ previewEnabled() ? 'Отключить превью' : 'Включить превью' }}
+          {{ previewEnabled() ? text().previewToggle.disable :
+          text().previewToggle.enable }}
         </button>
         <span class="example__state">
-          preview: {{ previewEnabled() ? 'включено' : 'выключено' }}
+          {{ text().previewStatus.label }}: {{ previewEnabled() ?
+          text().previewStatus.on : text().previewStatus.off }}
         </span>
       </div>
 
-      <p class="example__note">
-        При выключении компонент не создаёт скрытое видео и не делает seek —
-        нагрузка пропадает полностью, а не только скрывается картинка.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.basic.note"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Отключение превью</h3>
+      <h3 class="example__title">{{ text().sections.disable.title }}</h3>
 
-      <p class="example__note">
-        Достаточно передать <code>[enabled]="false"</code> в
-        <code>ngx-timeline-preview</code>. Таймлайн и перемотка продолжают
-        работать.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.disable.note"></p>
 
-      <app-code-snippet [code]="code.disable" />
+      <app-code-snippet [code]="text().code.disable" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Свои размер и оформление</h3>
+      <h3 class="example__title">{{ text().sections.style.title }}</h3>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.style.note"></p>
 
-      <app-code-snippet [code]="code.style" />
+      <app-code-snippet [code]="text().code.style" />
     </section>
   </div>
 

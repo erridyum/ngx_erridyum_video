@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -13,6 +14,8 @@ import {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { TIMELINE_PREVIEW_DEMO_COPY } from '../constants/timeline-preview-demo-copy.constants';
 
 /**
  * Демо для TimelinePreviewComponent.
@@ -37,72 +40,18 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class TimelinePreviewDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => TIMELINE_PREVIEW_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly previewEnabled = signal(true);
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
 
-  protected readonly useCases = [
-    'Показать кадр в точке таймлайна, на которую наведён курсор.',
-  ];
-
   protected togglePreview(): void {
     this.previewEnabled.update((enabled) => !enabled);
   }
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<ngx-timeline
-  [currentTime]="video.time()"
-  [duration]="video.duration()"
-  [previewTemplate]="preview"
-  (seek)="video.seek($event)"
-/>
-
-<ng-template #preview let-time="time">
-  <ngx-timeline-preview [time]="time" [src]="src" />
-</ng-template>`,
-
-    disable: `// player.component.ts
-readonly previewEnabled = signal(true);
-
-<!-- player.component.html -->
-<ngx-timeline
-  [duration]="video.duration()"
-  [currentTime]="video.time()"
-  [previewTemplate]="preview"
-  (seek)="video.seek($event)"
-/>
-
-<ng-template #preview let-time="time">
-  <ngx-timeline-preview
-    [time]="time"
-    [src]="src"
-    [enabled]="previewEnabled()"
-  />
-</ng-template>
-
-<button type="button" (click)="previewEnabled.set(!previewEnabled())">
-  {{ previewEnabled() ? 'Отключить превью' : 'Включить превью' }}
-</button>`,
-
-    style: `<!-- player.component.html -->
-<ngx-timeline-preview
-  customClass="my-preview"
-  [time]="time"
-  [src]="src"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-preview {
-  --ngx-timeline-preview-width: 200px;
-  --ngx-timeline-preview-radius: 0.5rem;
-  --ngx-timeline-preview-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-}`,
-  } as const;
 }

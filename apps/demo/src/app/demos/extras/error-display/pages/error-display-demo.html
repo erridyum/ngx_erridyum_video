@@ -2,14 +2,9 @@
   title="ErrorDisplay"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-error-display"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Ошибка симулируется сигналом, реальный сетевой сбой не нужен. Нажмите
-    «Показать ошибку», чтобы увидеть карточку; «Повторить» скрывает её и
-    запускает видео. Переключатель включает <code>customClass</code> с
-    переменными <code>--ngx-error-*</code>.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -29,7 +24,7 @@
 
   <div class="demo-toolbar">
     <button type="button" class="demo-button" (click)="showError()">
-      Показать ошибку
+      {{ text().showErrorButton }}
     </button>
 
     <button
@@ -39,45 +34,31 @@
       [attr.aria-pressed]="useCustomClass()"
       (click)="toggleCustomClass()"
     >
-      customClass + CSS-переменные
+      {{ text().customClassToggle }}
     </button>
 
     <span class="demo-state"> state: <code>{{ video.state() }}</code> </span>
   </div>
 
-  <p class="demo-note">
-    Пока <code>demoError</code> равен <code>null</code>, карточки нет в DOM.
-    Клик по «Повторить» только эмитит <code>retry</code>: сигнал очищается и
-    <code>video.play()</code> вызывает родитель.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Контейнер плеера — <code>position: relative</code>, карточка растянута
-        по нему через <code>position: absolute; inset: 0</code>. Ошибка приходит
-        снаружи, чаще всего из <code>video.error()</code>.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Обработка retry</h3>
-      <p class="example__text">
-        Компонент не знает, как исправлять ошибку. Родитель очищает своё
-        состояние и решает, что запускать дальше.
-      </p>
-      <app-code-snippet [code]="code.retry" />
+      <h3 class="example__title">{{ text().examples.retry.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.retry.text"></p>
+      <app-code-snippet [code]="text().code.retry" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">customClass и CSS-переменные</h3>
-      <p class="example__text">
-        Класс вешается на хост-элемент, поэтому переменные переопределяются
-        обычными scoped-стилями — без <code>::ng-deep</code>.
-      </p>
-      <app-code-snippet [code]="code.custom" />
+      <h3 class="example__title">{{ text().examples.custom.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.custom.text"></p>
+      <app-code-snippet [code]="text().code.custom" />
     </section>
   </div>
 </app-demo-shell>

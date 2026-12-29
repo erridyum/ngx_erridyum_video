@@ -2,13 +2,9 @@
   title="Gesture"
   pkg="@erridyum/ngx-video-extras"
   selector="[ngxGesture]"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Потяните по плееру мышью или пальцем: горизонтально — перемотка, а
-    вертикально в левой половине — яркость, в правой — громкость. Pointer Events
-    работают и на десктопе, поэтому демо можно проверить обычной мышью.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div
     class="player"
@@ -28,10 +24,10 @@
     ></video>
 
     <span class="player__zone player__zone--left" aria-hidden="true">
-      яркость
+      {{ text().brightnessZone }}
     </span>
     <span class="player__zone player__zone--right" aria-hidden="true">
-      громкость
+      {{ text().volumeZone }}
     </span>
   </div>
 
@@ -47,7 +43,8 @@
       [attr.aria-pressed]="gesturesEnabled()"
       (click)="toggleGestures()"
     >
-      Жесты: {{ gesturesEnabled() ? 'вкл' : 'выкл' }}
+      {{ text().gesturesToggle }}: {{ gesturesEnabled() ? text().on : text().off
+      }}
     </button>
   </div>
 
@@ -61,7 +58,9 @@
 
     <div class="demo-status__item">
       <dt class="demo-status__label">currentTime</dt>
-      <dd class="demo-status__value">{{ video.time().toFixed(1) }} с</dd>
+      <dd class="demo-status__value">
+        {{ video.time().toFixed(1) }} {{ text().secondsShort }}
+      </dd>
     </div>
 
     <div class="demo-status__item">
@@ -75,41 +74,35 @@
     </div>
   </dl>
 
-  <p class="demo-note">
-    Жест начинается на контейнере, поэтому у него есть
-    <code>touch-action: none</code>. Директива не эмитит во время движения: один
-    жест — один Output на отпускании. Яркость — локальное состояние демо,
-    директива отдаёт только смещение. Интерактивные элементы внутри контейнера —
-    кнопки, ссылки, поля ввода — жест не перехватывают.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section class="gestures">
-    <h3 class="gestures__title">Жесты и Outputs</h3>
+    <h3 class="gestures__title">{{ text().gesturesTable.title }}</h3>
 
     <div class="gestures__table-wrap">
       <table class="gestures__table">
         <thead>
           <tr>
-            <th scope="col">Жест</th>
-            <th scope="col">Output</th>
-            <th scope="col">Смещение</th>
+            <th scope="col">{{ text().gesturesTable.gestureColumn }}</th>
+            <th scope="col">{{ text().gesturesTable.outputColumn }}</th>
+            <th scope="col">{{ text().gesturesTable.offsetColumn }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>← / →</td>
+            <td>{{ text().gesturesTable.seek.gesture }}</td>
             <td><code>seek</code></td>
-            <td>до ±30 с, пропорционально ширине</td>
+            <td>{{ text().gesturesTable.seek.offset }}</td>
           </tr>
           <tr>
-            <td>↑ / ↓ в левой половине</td>
+            <td>{{ text().gesturesTable.brightness.gesture }}</td>
             <td><code>brightnessChange</code></td>
-            <td>до ±0.5, пропорционально высоте</td>
+            <td>{{ text().gesturesTable.brightness.offset }}</td>
           </tr>
           <tr>
-            <td>↑ / ↓ в правой половине</td>
+            <td>{{ text().gesturesTable.volume.gesture }}</td>
             <td><code>volumeChange</code></td>
-            <td>до ±0.5, пропорционально высоте</td>
+            <td>{{ text().gesturesTable.volume.offset }}</td>
           </tr>
         </tbody>
       </table>
@@ -118,36 +111,21 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Директива ставится на контейнер плеера. Для touch контейнер получает
-        <code>touch-action: none</code>, иначе браузер заберёт вертикальный жест
-        под прокрутку страницы. Outputs применяет родитель.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Обработчики через VideoService</h3>
-      <p class="example__text">
-        Смещения передаются в <code>seekBy()</code> и <code>setVolume()</code>.
-        Яркость — состояние приложения: демо хранит её в сигнале и ограничивает
-        диапазоном <code>0.2…1</code>.
-      </p>
-      <app-code-snippet [code]="code.handlers" />
+      <h3 class="example__title">{{ text().examples.handlers.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.handlers.text"></p>
+      <app-code-snippet [code]="text().code.handlers" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Шаги, порог и enabled</h3>
-      <p class="example__text">
-        <code>seekStep</code>, <code>volumeStep</code> и
-        <code>brightnessStep</code> задают величину шага,
-        <code>threshold</code> — минимальную длину свайпа, а
-        <code>enabled</code> полностью выключает обработку. Шаги принимают
-        положительные конечные числа, остальные заменяются значениями по
-        умолчанию.
-      </p>
-      <app-code-snippet [code]="code.settings" />
+      <h3 class="example__title">{{ text().examples.settings.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.settings.text"></p>
+      <app-code-snippet [code]="text().code.settings" />
     </section>
   </div>
 </app-demo-shell>

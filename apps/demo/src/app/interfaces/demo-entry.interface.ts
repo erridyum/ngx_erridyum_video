@@ -1,3 +1,5 @@
+import type { UiKey } from '../i18n/types/ui-key.type';
+
 /** Один кирпич в реестре сайта. */
 export interface DemoEntry {
   /** Идентификатор внутри группы (совпадает с именем каталога демо). */
@@ -10,4 +12,6 @@ export interface DemoEntry {
    */
   readonly path: string;
   readonly title: string;
+  /** Ключ UI-словаря для переводимого названия; иначе показывается `title`. */
+  readonly titleKey?: UiKey;
 }

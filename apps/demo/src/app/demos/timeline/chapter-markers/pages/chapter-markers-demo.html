@@ -2,16 +2,13 @@
   title="ChapterMarkers"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-chapter-markers"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Маркеры — это отдельный слой над таймлайном. Наведите или сфокусируйте
-    маркер, чтобы увидеть название и время; клик перематывает к главе.
-  </p>
+  <p class="examples__hint">{{ text().hint }}</p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Пример плеера с главами</h3>
+      <h3 class="example__title">{{ text().sections.basic.title }}</h3>
 
       <div class="player">
         <video
@@ -34,7 +31,7 @@
 
             <ngx-chapter-markers
               customClass="demo-chapters"
-              [chapters]="chapters"
+              [chapters]="text().chapters"
               [duration]="video.duration()"
               [currentTime]="video.time()"
               (chapterSelect)="onChapterSelect($event)"
@@ -44,42 +41,33 @@
       </div>
 
       <div class="example__row">
-        <span class="example__state">state: {{ video.state() }}</span>
         <span class="example__state">
-          выбрано: {{ selectedChapter() ?? '—' }}
+          {{ text().status.stateLabel }}: {{ video.state() }}
+        </span>
+        <span class="example__state">
+          {{ text().selectedLabel }}: {{ selectedChapterTitle() ?? '—' }}
         </span>
       </div>
 
-      <p class="example__note">
-        Маркер отдаёт весь объект <code>ChapterInterface</code>, поэтому
-        родитель сразу знает <code>time</code>, <code>title</code> и
-        <code>id</code>. Перемотку применяет
-        <code>video.seek($event.time)</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.basic.note"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Что приходит в chapterSelect</h3>
+      <h3 class="example__title">{{ text().sections.select.title }}</h3>
 
-      <p class="example__note">
-        В отличие от таймлайна, маркеры эмитят не число, а главу целиком. Это
-        удобно для аналитики и показа названия выбранной главы.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.select.note"></p>
 
-      <app-code-snippet [code]="code.select" />
+      <app-code-snippet [code]="text().code.select" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Свои цвета и размер</h3>
+      <h3 class="example__title">{{ text().sections.custom.title }}</h3>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.custom.note"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
   </div>
 </app-demo-shell>

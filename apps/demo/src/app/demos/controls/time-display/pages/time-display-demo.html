@@ -2,16 +2,13 @@
   title="TimeDisplay"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-time-display"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Время обновляется сигналами <code>VideoService</code>: клик по видео
-    запускает воспроизведение. Под каждым примером — блок «Код примера».
-  </p>
+  <p class="examples__hint" [innerHTML]="text().hint"></p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Базовый: видео и время через VideoService</h3>
+      <h3 class="example__title">{{ text().titles.basic }}</h3>
 
       <div class="player">
         <video
@@ -29,23 +26,19 @@
             [duration]="video.duration()"
           />
           <span class="player__hint">
-            {{ video.isPlaying() ? 'идёт воспроизведение' : 'клик по видео —
-            play/pause' }}
+            {{ video.isPlaying() ? text().playback.playing :
+            text().playback.paused }}
           </span>
         </div>
       </div>
 
-      <p class="example__note">
-        Компонент только форматирует переданные числа. Подписку на
-        <code>video.time()</code> и <code>video.duration()</code> держит шаблон
-        родителя, поэтому компонент не знает о сервисе.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.basic"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Свои цвет и размер</h3>
+      <h3 class="example__title">{{ text().titles.custom }}</h3>
 
       <div class="example__row">
         <ngx-time-display
@@ -55,16 +48,13 @@
         />
       </div>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.custom"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Длинное видео: формат с часами</h3>
+      <h3 class="example__title">{{ text().titles.long }}</h3>
 
       <div class="example__row">
         <ngx-time-display
@@ -73,13 +63,9 @@
         />
       </div>
 
-      <p class="example__note">
-        Значения больше часа <code>formatTime</code> выводит как
-        <code>ч:мм:сс</code>: <code>1:02:05 / 2:02:05</code>. До часа формат
-        остаётся <code>мм:сс</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.long"></p>
 
-      <app-code-snippet [code]="code.long" />
+      <app-code-snippet [code]="text().code.long" />
     </section>
   </div>
 </app-demo-shell>

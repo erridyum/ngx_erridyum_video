@@ -2,16 +2,13 @@
   title="BufferingIndicator"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-buffering-indicator"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Индикатор ничего не решает сам: состояние приходит через Input
-    <code>state</code>. Под каждым примером — блок «Код примера».
-  </p>
+  <p class="examples__hint" [innerHTML]="text().hint"></p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Базовый: индикатор поверх видео</h3>
+      <h3 class="example__title">{{ text().titles.basic }}</h3>
 
       <div class="player">
         <video
@@ -28,28 +25,23 @@
         </div>
       </div>
 
-      <p class="example__note">
-        Индикатор виден только при <code>state === 'buffering'</code>. Момент
-        включения определяет <code>VideoService</code>, поэтому на быстром видео
-        спиннер может не успеть появиться. Ниже состояние можно переключить
-        вручную.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.basic"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Состояние задаёт родитель</h3>
+      <h3 class="example__title">{{ text().titles.manual }}</h3>
 
       <div class="example__stages">
         <div class="stage">
           <ngx-buffering-indicator [state]="demoState()" />
-          <span class="stage__label">delay 0 — сразу</span>
+          <span class="stage__label">{{ text().stages.immediate }}</span>
         </div>
 
         <div class="stage">
           <ngx-buffering-indicator [state]="demoState()" [delay]="300" />
-          <span class="stage__label">delay 300 мс</span>
+          <span class="stage__label">{{ text().stages.delayed }}</span>
         </div>
       </div>
 
@@ -71,22 +63,18 @@
         <span class="example__state">state: {{ demoState() }}</span>
       </div>
 
-      <p class="example__note">
-        При задержке <code>300</code> мс индикатор появится, только если
-        буферизация длится дольше: короткие провалы не мигают. По умолчанию
-        <code>delay</code> равен <code>0</code> — показывать сразу.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.manual"></p>
 
-      <app-code-snippet [code]="code.manual" />
+      <app-code-snippet [code]="text().code.manual" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Свои размер и цвета</h3>
+      <h3 class="example__title">{{ text().titles.custom }}</h3>
 
       <div class="example__stages">
         <div class="stage">
           <ngx-buffering-indicator [state]="bufferingState" />
-          <span class="stage__label">по умолчанию</span>
+          <span class="stage__label">{{ text().stages.default }}</span>
         </div>
 
         <div class="stage">
@@ -94,22 +82,17 @@
             customClass="demo-buffering"
             [state]="bufferingState"
           />
-          <span class="stage__label">customClass + alternate</span>
+          <span class="stage__label">{{ text().stages.customClass }}</span>
         </div>
       </div>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>. Здесь
-        же задан <code>--ngx-buffering-direction: alternate</code>: спиннер
-        крутится в одну сторону, затем в другую.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.custom"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Своя анимация через indicatorTemplate</h3>
+      <h3 class="example__title">{{ text().titles.template }}</h3>
 
       <div class="example__stages">
         <div class="stage">
@@ -117,18 +100,13 @@
             [state]="bufferingState"
             [indicatorTemplate]="customIndicator"
           />
-          <span class="stage__label">свои @keyframes</span>
+          <span class="stage__label">{{ text().stages.keyframes }}</span>
         </div>
       </div>
 
-      <p class="example__note">
-        Шаблон заменяет только визуальный спиннер: обёртка с
-        <code>role="status"</code> и скрытым текстом «Загрузка…» остаются за
-        компонентом. Свои <code>@keyframes</code> объявляются в стилях
-        потребителя — Angular скоупит их вместе с шаблоном.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.template"></p>
 
-      <app-code-snippet [code]="code.template" />
+      <app-code-snippet [code]="text().code.template" />
     </section>
   </div>
 

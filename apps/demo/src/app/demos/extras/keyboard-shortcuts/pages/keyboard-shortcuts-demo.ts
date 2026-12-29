@@ -17,6 +17,8 @@ import {
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { KEYBOARD_SHORTCUTS_DEMO_COPY } from '../constants/keyboard-shortcuts-demo-copy.constants';
 
 /**
  * Демо для KeyboardShortcutsDirective.
@@ -41,6 +43,11 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class KeyboardShortcutsDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => KEYBOARD_SHORTCUTS_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src = 'https://media.w3.org/2010/05/sintel/trailer.mp4';
 
@@ -75,79 +82,6 @@ export class KeyboardShortcutsDemo {
   protected readonly volumePercent = computed(
     () => `${Math.round(this.video.volume() * 100)}%`,
   );
-
-  protected readonly mutedLabel = computed(() =>
-    this.video.muted() ? 'да' : 'нет',
-  );
-
-  protected readonly fullscreenLabel = computed(() =>
-    this.video.fullscreen() ? 'да' : 'нет',
-  );
-
-  protected readonly useCases = [
-    'Управлять плеером с клавиатуры: пробел — play/pause, стрелки — перемотка и громкость, F — полный экран, M — звук.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `<!-- player.component.html -->
-<div
-  class="player"
-  ngxKeyboardShortcuts
-  tabindex="0"
-  (togglePlay)="video.toggle()"
-  (seekBy)="video.seekBy($event)"
-  (volumeChange)="onVolumeChange($event)"
-  (toggleMute)="video.toggleMute()"
-  (toggleFullscreen)="video.toggleFullscreen()"
->
-  <video ngxVideo [src]="src" playsinline></video>
-</div>
-
-/* player.component.scss */
-.player {
-  position: relative;
-  background: #000;
-}
-
-.player:focus-visible {
-  outline: 2px solid #34d399;
-  outline-offset: 2px;
-}`,
-
-    handlers: `// player.component.ts
-readonly video = inject(VideoService);
-
-protected onSeekBy(delta: number): void {
-  this.video.seekBy(delta);
-}
-
-protected onVolumeChange(delta: number): void {
-  this.video.setVolume(this.video.volume() + delta);
-}`,
-
-    settings: `// player.component.ts
-readonly shortcutsEnabled = signal(true);
-readonly largeSteps = signal(false);
-readonly seekStep = computed(() => (this.largeSteps() ? 15 : 5));
-readonly volumeStep = computed(() => (this.largeSteps() ? 0.25 : 0.1));
-
-<!-- player.component.html -->
-<div
-  ngxKeyboardShortcuts
-  tabindex="0"
-  [enabled]="shortcutsEnabled()"
-  [seekStep]="seekStep()"
-  [volumeStep]="volumeStep()"
-  (togglePlay)="video.toggle()"
-  (seekBy)="onSeekBy($event)"
-  (volumeChange)="onVolumeChange($event)"
-  (toggleMute)="video.toggleMute()"
-  (toggleFullscreen)="video.toggleFullscreen()"
->
-  <video ngxVideo [src]="src" playsinline></video>
-</div>`,
-  } as const;
 
   protected onSeekBy(delta: number): void {
     this.video.seekBy(delta);

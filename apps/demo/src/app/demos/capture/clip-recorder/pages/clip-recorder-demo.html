@@ -2,18 +2,9 @@
   title="ClipRecorder"
   pkg="@erridyum/ngx-video-capture"
   selector="ngx-clip-recorder"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-note">
-    Запись выполняет <code>CaptureService.recordClip()</code>: компонент
-    передаёт ему нативный <code>HTMLVideoElement</code> и настройки, получает
-    <code>ClipRecording</code>, владеет им и отдаёт готовый
-    <code>Blob</code> через <code>recordStop</code>. Воспроизведением управляет
-    <code>VideoService</code> — кнопка Play/Pause вызывает
-    <code>toggle()</code>, а компонент не трогает <code>play()</code>,
-    <code>pause()</code> и <code>seek()</code>. Файл скачивает демо, а не
-    компонент.
-  </p>
+  <p class="demo-note" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -40,7 +31,11 @@
       (recordError)="onError($event)"
     />
 
-    <div class="demo-group" role="group" aria-label="Лимит записи">
+    <div
+      class="demo-group"
+      role="group"
+      [attr.aria-label]="text().controls.limitGroupLabel"
+    >
       @for (duration of maxDurations; track duration) {
       <button
         type="button"
@@ -49,7 +44,7 @@
         [attr.aria-pressed]="maxDuration() === duration"
         (click)="setMaxDuration(duration)"
       >
-        {{ duration }} с
+        {{ duration }} {{ text().controls.secondsSuffix }}
       </button>
       }
     </div>
@@ -57,29 +52,29 @@
 
   <dl class="demo-status">
     <div class="demo-status__item">
-      <dt class="demo-status__label">состояние</dt>
+      <dt class="demo-status__label">{{ text().status.state }}</dt>
       <dd class="demo-status__value">{{ stateLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">MIME</dt>
+      <dt class="demo-status__label">{{ text().status.mime }}</dt>
       <dd class="demo-status__value">
         <code>{{ mimeLabel() }}</code>
       </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">размер</dt>
+      <dt class="demo-status__label">{{ text().status.size }}</dt>
       <dd class="demo-status__value">{{ sizeLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">длительность</dt>
+      <dt class="demo-status__label">{{ text().status.duration }}</dt>
       <dd class="demo-status__value">{{ durationLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">файл</dt>
+      <dt class="demo-status__label">{{ text().status.file }}</dt>
       <dd class="demo-status__value">{{ fileNameLabel() }}</dd>
     </div>
   </dl>
@@ -91,107 +86,41 @@
   </p>
   }
 
-  <p class="demo-note">
-    При загрузке страницы запись не начинается и скачиваний нет — только по
-    клику. Выберите лимит, нажмите «Начать запись» и проверьте таймер: по
-    достижении <code>maxDuration</code> компонент остановится сам. «Остановить»
-    доступна, пока идёт запись, даже если включён <code>disabled</code>; после
-    стопа или ошибки старт снова доступен. Видео зациклено, чтобы запись не
-    обрывалась на конце короткого ролика. Предпросмотр и ручная ссылка ниже
-    используют один и тот же <code>Blob</code>: object URL создаёт демо и
-    освобождает его в <code>DestroyRef</code>.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section>
     <figure class="preview">
-      <figcaption class="preview__title">Последний клип</figcaption>
+      <figcaption class="preview__title">{{ text().preview.title }}</figcaption>
 
       @if (clipUrl(); as url) {
       <video class="preview__video" [src]="url" controls playsinline></video>
       <a class="preview__link" [href]="url" [download]="fileNameLabel()">
-        Скачать {{ fileNameLabel() }}
+        {{ text().preview.download }} {{ fileNameLabel() }}
       </a>
       } @else {
-      <p class="preview__empty">
-        Нажмите «Начать запись», затем «Остановить» — клип появится здесь.
-      </p>
+      <p class="preview__empty">{{ text().preview.empty }}</p>
       }
     </figure>
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что умеет компонент</h3>
+    <h3 class="brick__title">{{ text().table.title }}</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
         <thead>
           <tr>
-            <th scope="col">Что</th>
-            <th scope="col">Как</th>
+            <th scope="col">{{ text().table.columns.what }}</th>
+            <th scope="col">{{ text().table.columns.how }}</th>
           </tr>
         </thead>
         <tbody>
+          @for (row of text().table.rows; track $index) {
           <tr>
-            <td>Inputs</td>
-            <td>
-              <code>video</code>, <code>maxDuration</code>,
-              <code>mimeType</code>, <code>videoBitsPerSecond</code>,
-              <code>audioBitsPerSecond</code>, <code>timeslice</code>,
-              <code>disabled</code>, <code>customClass</code>,
-              <code>ariaLabel</code>, <code>indicatorTemplate</code>
-            </td>
+            <td [innerHTML]="row.what"></td>
+            <td [innerHTML]="row.how"></td>
           </tr>
-          <tr>
-            <td>Outputs</td>
-            <td>
-              <code>recordStart</code> (запись началась),
-              <code>recordStop</code> (<code>Blob</code> с фактическим MIME),
-              <code>recordError</code> (<code>CaptureError</code>)
-            </td>
-          </tr>
-          <tr>
-            <td>Старт и стоп</td>
-            <td>
-              <code>CaptureService.recordClip(video, options)</code>; пока идёт
-              запись, старт <code>disabled</code>, повторные клики игнорируются.
-              «Остановить» вызывает <code>ClipRecording.stop()</code> и доступна
-              даже при <code>disabled = true</code>
-            </td>
-          </tr>
-          <tr>
-            <td>Таймер и лимит</td>
-            <td>
-              <code>00:00</code> в ожидании, обновление каждые 250 мс, после
-              стопа — фактическая длительность. По
-              <code>maxDuration</code> авто-стоп; лимит фиксируется на момент
-              старта, <code>0</code> — без ограничения
-            </td>
-          </tr>
-          <tr>
-            <td>Ошибки</td>
-            <td>
-              <code>recordError</code> с <code>CaptureError</code>; чужое
-              исключение → <code>recording-failed</code> с <code>cause</code>;
-              состояние <code>error</code> обрабатывается без ожидания клика,
-              исключение наружу не пробрасывается
-            </td>
-          </tr>
-          <tr>
-            <td>Плеер и файлы</td>
-            <td>
-              Не управляет: <code>play()</code>, <code>pause()</code>,
-              <code>seek()</code> и <code>VideoService</code> — не его зона; не
-              скачивает файлы и не хранит историю — скачивание делает демо
-            </td>
-          </tr>
-          <tr>
-            <td>SSR</td>
-            <td>
-              Нет <code>window</code>, <code>document</code> и
-              <code>MediaRecorder</code> на верхнем уровне;
-              <code>setInterval</code> создаётся только в обработчике клика
-            </td>
-          </tr>
+          }
         </tbody>
       </table>
     </div>
@@ -199,37 +128,24 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовое использование</h3>
-      <p class="example__text">
-        Компонент получает нативный элемент через <code>viewChild</code>, сам
-        вызывает <code>CaptureService.recordClip()</code> по клику и отдаёт
-        готовый <code>Blob</code> в <code>recordStop</code>. Плеером управляет
-        <code>VideoService</code> — компонент лишь передаёт текущее состояние
-        видео в сервис захвата.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().examples.basic.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">maxDuration и таймер</h3>
-      <p class="example__text">
-        <code>maxDuration</code> задаёт лимит в секундах: по его достижении
-        компонент останавливает запись сам, а <code>recordStop</code> приходит
-        один раз. Лимит фиксируется на момент старта; <code>0</code> отключает
-        ограничение.
-      </p>
-      <app-code-snippet [code]="code.maxDuration" />
+      <h3 class="example__title">{{ text().examples.maxDuration.title }}</h3>
+      <p
+        class="example__text"
+        [innerHTML]="text().examples.maxDuration.text"
+      ></p>
+      <app-code-snippet [code]="text().examples.maxDuration.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Ошибки и SSR</h3>
-      <p class="example__text">
-        Ошибки приходят в <code>recordError</code> обычным
-        <code>CaptureError</code>; чужое исключение оборачивается в
-        <code>recording-failed</code>. На сервере компонент рендерится без DOM:
-        <code>setInterval</code> появляется только в обработчике клика.
-      </p>
-      <app-code-snippet [code]="code.errors" />
+      <h3 class="example__title">{{ text().examples.errors.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.errors.text"></p>
+      <app-code-snippet [code]="text().examples.errors.code" />
     </section>
   </div>
 </app-demo-shell>

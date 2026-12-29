@@ -2,15 +2,9 @@
   title="SpeedControl"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-speed-control"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Скорость меняется через <code>VideoService</code>: компонент только эмитит
-    <code>rateChange</code>, а <code>setPlaybackRate()</code> вызывает демо.
-    Переключатель <code>rates</code> заменяет список на
-    <code>[0.25, 1, 3]</code>, переключатель <code>customClass</code> включает
-    зелёные переменные <code>--ngx-speed-*</code>.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -25,10 +19,10 @@
 
   <div class="controls">
     <button type="button" class="controls__play" (click)="togglePlay()">
-      {{ isPlaying() ? 'Пауза' : 'Смотреть' }}
+      {{ playLabel() }}
     </button>
 
-    <span class="controls__label">Скорость</span>
+    <span class="controls__label">{{ text().speedLabel }}</span>
 
     <ngx-speed-control
       [playbackRate]="video.playbackRate()"
@@ -61,45 +55,29 @@
       [attr.aria-pressed]="useCustomClass()"
       (click)="toggleCustomClass()"
     >
-      customClass + CSS-переменные
+      {{ text().customClassToggle }}
     </button>
   </div>
 
-  <p class="demo-note">
-    Компонент не хранит выбранное значение: после эмита выпадающий список
-    остаётся под управлением <code>video.playbackRate()</code>. Если текущей
-    скорости нет в <code>rates</code>, она добавляется в конец списка —
-    выпадающий список не показывает пустое значение.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Селектор принимает текущую скорость и список доступных. Компонент ничего
-        не знает о <code>VideoService</code> и не применяет скорость сам.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Применение скорости через VideoService</h3>
-      <p class="example__text">
-        На <code>rateChange</code> родитель вызывает
-        <code>video.setPlaybackRate()</code>. Компонент остаётся управляемым:
-        новое значение возвращается в него через
-        <code>video.playbackRate()</code>.
-      </p>
-      <app-code-snippet [code]="code.apply" />
+      <h3 class="example__title">{{ text().examples.apply.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.apply.text"></p>
+      <app-code-snippet [code]="text().code.apply" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">customClass и CSS-переменные</h3>
-      <p class="example__text">
-        Класс вешается на хост-элемент, поэтому переменные переопределяются
-        обычными scoped-стилями — без <code>::ng-deep</code>.
-      </p>
-      <app-code-snippet [code]="code.custom" />
+      <h3 class="example__title">{{ text().examples.custom.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.custom.text"></p>
+      <app-code-snippet [code]="text().code.custom" />
     </section>
   </div>
 </app-demo-shell>

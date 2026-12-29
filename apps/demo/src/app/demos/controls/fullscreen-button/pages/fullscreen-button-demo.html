@@ -2,17 +2,13 @@
   title="FullscreenButton"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-fullscreen-button"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Состояние приходит из <code>VideoService</code>, а запрос выполняет
-    <code>video.toggleFullscreen()</code> в обработчике родителя. Под каждым
-    примером — блок «Код примера».
-  </p>
+  <p class="examples__hint" [innerHTML]="text().hint"></p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Базовый: кнопка на плеере</h3>
+      <h3 class="example__title">{{ text().titles.basic }}</h3>
 
       <div class="player">
         <video
@@ -30,24 +26,19 @@
             (toggle)="video.toggleFullscreen()"
           />
           <span class="player__hint">
-            {{ video.fullscreen() ? 'полноэкранный режим' : 'обычный режим —
-            клик по кнопке развернёт видео' }}
+            {{ video.fullscreen() ? text().status.fullscreen :
+            text().status.normal }}
           </span>
         </div>
       </div>
 
-      <p class="example__note">
-        Кнопка только эмитит <code>toggle</code>: вызов
-        <code>requestFullscreen()</code> и выход из режима — задача
-        <code>VideoService</code>. В полноэкранном режиме виден сам
-        <code>&lt;video&gt;</code>, поэтому выйти можно клавишей Esc.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.basic"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Свои размер и цвета</h3>
+      <h3 class="example__title">{{ text().titles.custom }}</h3>
 
       <div class="example__row">
         <ngx-fullscreen-button
@@ -56,20 +47,18 @@
           (toggle)="video.toggleFullscreen()"
         />
         <span class="example__state">
-          fullscreen: {{ video.fullscreen() ? 'да' : 'нет' }}
+          fullscreen: {{ video.fullscreen() ? text().state.yes : text().state.no
+          }}
         </span>
       </div>
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.custom"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Своя иконка через ng-template</h3>
+      <h3 class="example__title">{{ text().titles.icon }}</h3>
 
       <div class="example__row">
         <ngx-fullscreen-button
@@ -78,17 +67,14 @@
           (toggle)="video.toggleFullscreen()"
         />
         <span class="example__state">
-          fullscreen: {{ video.fullscreen() ? 'да' : 'нет' }}
+          fullscreen: {{ video.fullscreen() ? text().state.yes : text().state.no
+          }}
         </span>
       </div>
 
-      <p class="example__note">
-        В шаблон передаётся контекст
-        <code>FullscreenButtonIconContext</code> с полем
-        <code>fullscreen</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().notes.icon"></p>
 
-      <app-code-snippet [code]="code.icon" />
+      <app-code-snippet [code]="text().code.icon" />
     </section>
   </div>
 

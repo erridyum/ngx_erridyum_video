@@ -2,16 +2,13 @@
   title="Timeline"
   pkg="@erridyum/ngx-video-timeline"
   selector="ngx-timeline"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Таймлайн рисует переданные значения и сообщает наружу о действиях. Под
-    каждым примером — блок «Код примера».
-  </p>
+  <p class="examples__hint">{{ text().hint }}</p>
 
   <div class="examples">
     <section class="example example--wide">
-      <h3 class="example__title">Базовый: видео и таймлайн</h3>
+      <h3 class="example__title">{{ text().sections.basic.title }}</h3>
 
       <div class="player">
         <video
@@ -36,23 +33,22 @@
       </div>
 
       <div class="example__row">
-        <span class="example__state">state: {{ video.state() }}</span>
         <span class="example__state">
-          scrub: {{ scrubbing() ? 'да' : 'нет' }}
+          {{ text().status.stateLabel }}: {{ video.state() }}
+        </span>
+        <span class="example__state">
+          {{ text().status.scrubLabel }}: {{ scrubbing() ?
+          text().status.scrubYes : text().status.scrubNo }}
         </span>
       </div>
 
-      <p class="example__note">
-        Клик или перетаскивание запускают <code>scrubStart</code>. На время
-        жеста видео ставится на паузу, а при отпускании родитель получает
-        <code>seek</code> и возобновляет воспроизведение, если оно шло.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.basic.note"></p>
 
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Свои цвета и размер</h3>
+      <h3 class="example__title">{{ text().sections.custom.title }}</h3>
 
       <ngx-timeline
         customClass="demo-timeline"
@@ -62,23 +58,17 @@
         (seek)="video.seek($event)"
       />
 
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.custom.note"></p>
 
-      <app-code-snippet [code]="code.custom" />
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Пауза на время перетаскивания</h3>
+      <h3 class="example__title">{{ text().sections.scrub.title }}</h3>
 
-      <p class="example__note">
-        <code>scrubStart</code> и <code>scrubEnd</code> не несут время — это
-        границы жеста. Их удобно использовать для паузы и возобновления.
-      </p>
+      <p class="example__note" [innerHTML]="text().sections.scrub.note"></p>
 
-      <app-code-snippet [code]="code.scrub" />
+      <app-code-snippet [code]="text().code.scrub" />
     </section>
   </div>
 </app-demo-shell>

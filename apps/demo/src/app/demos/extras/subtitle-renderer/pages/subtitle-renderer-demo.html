@@ -2,16 +2,9 @@
   title="SubtitleRenderer"
   pkg="@erridyum/ngx-video-extras"
   selector="ngx-subtitle-renderer"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-hint">
-    Дорожка статическая: 6 реплик на первые 30 секунд, среди них есть
-    <code>NOTE</code>, многострочная реплика, HTML-тег и сущность
-    <code>&amp;amp;</code>. Переключатели управляют <code>enabled</code> и
-    <code>customClass</code>: «Крупный текст» меняет размер, «Кастомный стиль» —
-    шрифт, цвет, фон и скругление через <code>--ngx-subtitle-*</code>; классы
-    можно включать вместе.
-  </p>
+  <p class="demo-hint" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -24,7 +17,7 @@
     ></video>
 
     <ngx-subtitle-renderer
-      [vtt]="vtt"
+      [vtt]="text().vtt"
       [currentTime]="video.time()"
       [enabled]="subtitlesEnabled()"
       [customClass]="subtitleClass()"
@@ -33,7 +26,7 @@
 
   <div class="controls">
     <button type="button" class="controls__play" (click)="togglePlay()">
-      {{ isPlaying() ? 'Пауза' : 'Смотреть' }}
+      {{ playLabel() }}
     </button>
 
     <button
@@ -43,7 +36,8 @@
       [attr.aria-pressed]="subtitlesEnabled()"
       (click)="toggleSubtitles()"
     >
-      Субтитры: {{ subtitlesEnabled() ? 'вкл' : 'выкл' }}
+      {{ text().subtitlesToggle }}: {{ subtitlesEnabled() ? text().on :
+      text().off }}
     </button>
 
     <button
@@ -53,7 +47,7 @@
       [attr.aria-pressed]="largeText()"
       (click)="toggleLargeText()"
     >
-      Крупный текст: {{ largeText() ? 'вкл' : 'выкл' }}
+      {{ text().largeTextToggle }}: {{ largeText() ? text().on : text().off }}
     </button>
 
     <button
@@ -63,87 +57,75 @@
       [attr.aria-pressed]="customStyle()"
       (click)="toggleCustomStyle()"
     >
-      Кастомный стиль: {{ customStyle() ? 'вкл' : 'выкл' }}
+      {{ text().customStyleToggle }}: {{ customStyle() ? text().on : text().off
+      }}
     </button>
 
     <span class="controls__status">
       state: <code>{{ video.state() }}</code> · currentTime:
-      <code>{{ video.time().toFixed(1) }} с</code>
+      <code>{{ video.time().toFixed(1) }} {{ text().secondsShort }}</code>
     </span>
   </div>
 
   <table class="demo-table">
     <caption class="demo-table__caption">
-      Что показывает компонент
+      {{ text().table.caption }}
     </caption>
     <thead>
       <tr>
-        <th scope="col">Input</th>
-        <th scope="col">Значение в демо</th>
-        <th scope="col">Что умеет компонент</th>
+        <th scope="col">{{ text().table.inputColumn }}</th>
+        <th scope="col">{{ text().table.demoValueColumn }}</th>
+        <th scope="col">{{ text().table.capabilityColumn }}</th>
       </tr>
     </thead>
     <tbody>
       <tr>
         <td><code>vtt</code></td>
-        <td>6 реплик на первые 30 секунд</td>
-        <td>Парсит строку только при её изменении</td>
+        <td>{{ text().table.vttValue }}</td>
+        <td>{{ text().table.vttCapability }}</td>
       </tr>
       <tr>
         <td><code>currentTime</code></td>
-        <td><code>{{ video.time().toFixed(1) }}</code> с</td>
-        <td>Берёт реплики из полуинтервала <code>[start, end)</code></td>
+        <td>
+          <code>{{ video.time().toFixed(1) }}</code> {{ text().secondsShort }}
+        </td>
+        <td [innerHTML]="text().table.currentTimeCapability"></td>
       </tr>
       <tr>
         <td><code>enabled</code></td>
-        <td>{{ subtitlesEnabled() ? 'вкл' : 'выкл' }}</td>
+        <td>{{ subtitlesEnabled() ? text().on : text().off }}</td>
         <td>
-          {{ subtitlesEnabled() ? 'Активные реплики есть в DOM' : 'Реплики
-          удалены из DOM' }}
+          {{ subtitlesEnabled() ? text().table.enabledActive :
+          text().table.enabledRemoved }}
         </td>
       </tr>
       <tr>
         <td><code>customClass</code></td>
         <td><code>{{ subtitleClass() || '—' }}</code></td>
-        <td>Классы на хосте: размер, шрифт, цвет, фон</td>
+        <td>{{ text().table.customClassCapability }}</td>
       </tr>
     </tbody>
   </table>
 
-  <p class="demo-note">
-    Компонент не скачивает VTT и не управляет дорожками: в демо строка задана
-    константой, а в реальном приложении её загрузит родитель. Парсинг зависит
-    только от <code>vtt</code>; <code>currentTime</code> лишь выбирает активные
-    реплики.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовая разметка</h3>
-      <p class="example__text">
-        Контейнер плеера — <code>position: relative</code>, компонент лежит
-        поверх видео и получает строку VTT и текущее время.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Передача VTT и синхронизация</h3>
-      <p class="example__text">
-        Скачивание и CORS — на стороне родителя. Компонент получает уже готовый
-        текст, а <code>video.time()</code> обновляет активную реплику.
-      </p>
-      <app-code-snippet [code]="code.sync" />
+      <h3 class="example__title">{{ text().examples.sync.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.sync.text"></p>
+      <app-code-snippet [code]="text().code.sync" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">customClass и CSS-переменные</h3>
-      <p class="example__text">
-        Класс вешается на хост-элемент, поэтому переменные переопределяются
-        обычными scoped-стилями — без <code>::ng-deep</code>. Кнопка «Кастомный
-        стиль» в демо включает класс <code>demo-subtitle--custom</code>.
-      </p>
-      <app-code-snippet [code]="code.custom" />
+      <h3 class="example__title">{{ text().examples.custom.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.custom.text"></p>
+      <app-code-snippet [code]="text().code.custom" />
     </section>
   </div>
 </app-demo-shell>

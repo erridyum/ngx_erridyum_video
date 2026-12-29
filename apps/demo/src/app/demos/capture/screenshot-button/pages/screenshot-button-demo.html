@@ -2,17 +2,9 @@
   title="ScreenshotButton"
   pkg="@erridyum/ngx-video-capture"
   selector="ngx-screenshot-button"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="demo-note">
-    Захват выполняет <code>CaptureService</code>: кнопка передаёт ему нативный
-    <code>HTMLVideoElement</code> и настройки кадра, а получает готовый
-    <code>Blob</code>. Воспроизведением управляет <code>VideoService</code> —
-    кнопка не вызывает <code>play()</code>, <code>pause()</code> и
-    <code>seek()</code>. Скачивание инициируется только кликом: при включённом
-    <code>download</code> файл сохраняется сразу, при выключенном остаётся
-    ручная ссылка ниже.
-  </p>
+  <p class="demo-note" [innerHTML]="text().hint"></p>
 
   <div class="player">
     <video
@@ -40,7 +32,11 @@
       {{ playLabel() }}
     </button>
 
-    <div class="demo-group" role="group" aria-label="Тип кадра">
+    <div
+      class="demo-group"
+      role="group"
+      [attr.aria-label]="text().controls.frameTypeGroup"
+    >
       <button
         type="button"
         class="demo-toggle"
@@ -68,11 +64,11 @@
         [checked]="autoDownload()"
         (change)="onAutoDownloadChange($event)"
       />
-      Скачивать автоматически
+      {{ text().controls.autoDownload }}
     </label>
 
     <label class="demo-field">
-      <span class="demo-field__label">Имя файла</span>
+      <span class="demo-field__label">{{ text().controls.fileName }}</span>
       <input
         class="demo-field__input"
         type="text"
@@ -85,24 +81,24 @@
 
   <dl class="demo-status">
     <div class="demo-status__item">
-      <dt class="demo-status__label">состояние</dt>
+      <dt class="demo-status__label">{{ text().status.state }}</dt>
       <dd class="demo-status__value">{{ stateLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">MIME</dt>
+      <dt class="demo-status__label">{{ text().status.mime }}</dt>
       <dd class="demo-status__value">
         <code>{{ mimeLabel() }}</code>
       </dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">размер</dt>
+      <dt class="demo-status__label">{{ text().status.size }}</dt>
       <dd class="demo-status__value">{{ sizeLabel() }}</dd>
     </div>
 
     <div class="demo-status__item">
-      <dt class="demo-status__label">файл</dt>
+      <dt class="demo-status__label">{{ text().status.file }}</dt>
       <dd class="demo-status__value">{{ fileNameLabel() }}</dd>
     </div>
   </dl>
@@ -114,27 +110,18 @@
   </p>
   }
 
-  <p class="demo-note">
-    При загрузке страницы скачиваний нет — только по клику по кнопке камеры.
-    Предпросмотр и ручная ссылка используют один и тот же <code>Blob</code>:
-    object URL создаётся в демо и освобождается в <code>DestroyRef</code>.
-    Кнопка блокируется на время захвата (<code>aria-busy="true"</code>), а после
-    ошибки снова активна. Без CORS-заголовков у видео Canvas становится
-    «грязным» и отдаёт <code>canvas-failed</code>, поэтому у элемента стоит
-    <code>crossorigin="anonymous"</code>.
-  </p>
+  <p class="demo-note" [innerHTML]="text().note"></p>
 
   <section class="brick">
-    <h3 class="brick__title">Стилизация кнопки</h3>
-    <p class="demo-note">
-      Вид задают CSS-переменные <code>--ngx-screenshot-*</code> с дефолтами в
-      <code>:host</code>, а <code>customClass</code> вешает класс на хост
-      <code>&lt;ngx-screenshot-button&gt;</code> — без <code>::ng-deep</code>.
-      Переключите пресет: кнопка на видео изменится сразу.
-    </p>
+    <h3 class="brick__title">{{ text().styling.title }}</h3>
+    <p class="demo-note" [innerHTML]="text().styling.note"></p>
 
-    <div class="demo-toolbar" role="group" aria-label="Пресет стилей кнопки">
-      @for (theme of shotThemes; track theme.id) {
+    <div
+      class="demo-toolbar"
+      role="group"
+      [attr.aria-label]="text().styling.groupLabel"
+    >
+      @for (theme of shotThemes(); track theme.id) {
       <button
         type="button"
         class="demo-toggle"
@@ -150,100 +137,41 @@
 
   <section>
     <figure class="preview">
-      <figcaption class="preview__title">Последний кадр</figcaption>
+      <figcaption class="preview__title">{{ text().preview.title }}</figcaption>
 
       @if (previewUrl(); as url) {
       <img
         class="preview__image"
         [src]="url"
-        [alt]="'Последний кадр ' + fileNameLabel()"
+        [alt]="text().preview.altPrefix + ' ' + fileNameLabel()"
       />
       <a class="preview__link" [href]="url" [download]="fileNameLabel()">
-        Скачать {{ fileNameLabel() }}
+        {{ text().preview.download }} {{ fileNameLabel() }}
       </a>
       } @else {
-      <p class="preview__empty">
-        Нажмите кнопку камеры на видео — кадр появится здесь.
-      </p>
+      <p class="preview__empty">{{ text().preview.empty }}</p>
       }
     </figure>
   </section>
 
   <section class="brick">
-    <h3 class="brick__title">Что умеет кнопка</h3>
+    <h3 class="brick__title">{{ text().table.title }}</h3>
 
     <div class="brick__table-wrap">
       <table class="brick__table">
         <thead>
           <tr>
-            <th scope="col">Что</th>
-            <th scope="col">Как</th>
+            <th scope="col">{{ text().table.columns.what }}</th>
+            <th scope="col">{{ text().table.columns.how }}</th>
           </tr>
         </thead>
         <tbody>
+          @for (row of text().table.rows; track $index) {
           <tr>
-            <td>Inputs</td>
-            <td>
-              <code>video</code>, <code>type</code>, <code>quality</code>,
-              <code>maxWidth</code>, <code>maxHeight</code>,
-              <code>fileName</code>, <code>download</code>,
-              <code>disabled</code>, <code>customClass</code>,
-              <code>ariaLabel</code>, <code>iconTemplate</code>
-            </td>
+            <td [innerHTML]="row.what"></td>
+            <td [innerHTML]="row.how"></td>
           </tr>
-          <tr>
-            <td>Захват</td>
-            <td>
-              <code>CaptureService.captureFrame(video, options)</code>; кнопка
-              не рисует Canvas и не читает пиксели
-            </td>
-          </tr>
-          <tr>
-            <td>Output <code>capture</code></td>
-            <td>
-              Готовый <code>Blob</code>; скачивание при
-              <code>download = true</code> уже запущено
-            </td>
-          </tr>
-          <tr>
-            <td>Скачивание</td>
-            <td>
-              Временная ссылка <code>&lt;a download&gt;</code>, object URL
-              освобождается после клика; только по клику, не при инициализации
-            </td>
-          </tr>
-          <tr>
-            <td>Имя файла</td>
-            <td>
-              <code>buildFileName(fileName, type)</code>: trim, fallback
-              <code>screenshot</code>, срезание старого расширения и
-              <code>.png</code>/<code>.jpg</code>/<code>.webp</code> по MIME
-            </td>
-          </tr>
-          <tr>
-            <td>Ошибки</td>
-            <td>
-              Output <code>captureError</code> с <code>CaptureError</code>;
-              чужое исключение → <code>canvas-failed</code> с
-              <code>cause</code>; кнопка снова активна, исключение не
-              пробрасывается
-            </td>
-          </tr>
-          <tr>
-            <td>Плеер</td>
-            <td>
-              Не управляет: <code>play()</code>, <code>pause()</code>,
-              <code>seek()</code> и <code>VideoService</code> — не его зона
-            </td>
-          </tr>
-          <tr>
-            <td>SSR</td>
-            <td>
-              Нет <code>window</code>, <code>document</code> и
-              <code>MediaRecorder</code> на верхнем уровне;
-              <code>document</code> — только в обработчике клика
-            </td>
-          </tr>
+          }
         </tbody>
       </table>
     </div>
@@ -251,48 +179,27 @@
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Базовое использование</h3>
-      <p class="example__text">
-        Компонент получает нативный элемент через <code>viewChild</code>, сам
-        вызывает <code>CaptureService</code> по клику и по умолчанию скачивает
-        готовый <code>Blob</code>. Плеером управляет <code>VideoService</code> —
-        кнопка лишь передаёт текущее состояние видео в сервис захвата.
-      </p>
-      <app-code-snippet [code]="code.basic" />
+      <h3 class="example__title">{{ text().examples.basic.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.basic.text"></p>
+      <app-code-snippet [code]="text().examples.basic.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Опции, имя файла и скачивание</h3>
-      <p class="example__text">
-        <code>type</code>, <code>quality</code> и лимиты размеров уходят в
-        <code>captureFrame()</code>. Расширение файла компонент добавляет сам по
-        MIME; при <code>download = false</code> он ничего не скачивает и
-        оставляет <code>Blob</code> потребителю.
-      </p>
-      <app-code-snippet [code]="code.options" />
+      <h3 class="example__title">{{ text().examples.options.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.options.text"></p>
+      <app-code-snippet [code]="text().examples.options.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Ошибки и SSR</h3>
-      <p class="example__text">
-        Ошибки приходят в <code>captureError</code> обычным
-        <code>CaptureError</code>; чужое исключение оборачивается в
-        <code>canvas-failed</code>. На сервере компонент рендерится без DOM:
-        <code>document</code> появляется только в обработчике клика.
-      </p>
-      <app-code-snippet [code]="code.errors" />
+      <h3 class="example__title">{{ text().examples.errors.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.errors.text"></p>
+      <app-code-snippet [code]="text().examples.errors.code" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Стилизация через customClass</h3>
-      <p class="example__text">
-        <code>customClass</code> вешает классы на хост
-        <code>&lt;ngx-screenshot-button&gt;</code>, поэтому обычные scoped-стили
-        потребителя переопределяют <code>--ngx-screenshot-*</code> и задают
-        собственные хост-стили вроде <code>box-shadow</code>. Классы из
-        <code>class="..."</code> при этом сохраняются.
-      </p>
-      <app-code-snippet [code]="code.styling" />
+      <h3 class="example__title">{{ text().examples.styling.title }}</h3>
+      <p class="example__text" [innerHTML]="text().examples.styling.text"></p>
+      <app-code-snippet [code]="text().examples.styling.code" />
     </section>
   </div>
 </app-demo-shell>

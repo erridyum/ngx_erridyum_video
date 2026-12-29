@@ -68,7 +68,7 @@
           @for (demo of group.demos; track demo.id) {
           <li>
             <a class="package__brick" [routerLink]="link(demo.path)"
-              >{{ demo.title }}</a
+              >{{ demoTitle(demo) }}</a
             >
           </li>
           }

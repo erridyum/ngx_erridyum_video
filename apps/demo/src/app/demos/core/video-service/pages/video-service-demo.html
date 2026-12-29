@@ -3,17 +3,12 @@
 
   <section class="demo">
     <header class="demo__header">
-      <h1 class="demo__title">ngx-video-core</h1>
-      <p class="demo__when">{{ i18n.t('whenToUse') }}</p>
+      <h1 class="demo__title">{{ text().title }}</h1>
+      <p class="demo__when">{{ localeService.t('whenToUse') }}</p>
       <ul class="demo__use-cases">
-        <li>
-          Следить за состоянием обычного <code>&lt;video&gt;</code> в Angular:
-          воспроизведение, время, громкость, буфер и ошибки.
-        </li>
-        <li>
-          Управлять им из своего интерфейса: запускать и ставить на паузу,
-          перематывать, менять громкость и скорость.
-        </li>
+        @for (useCase of text().useCases; track $index) {
+        <li [innerHTML]="useCase"></li>
+        }
       </ul>
     </header>
 
@@ -30,7 +25,7 @@
 
     <div class="controls">
       <button type="button" class="controls__button" (click)="video.toggle()">
-        {{ video.isPlaying() ? 'Пауза' : 'Играть' }}
+        {{ playLabel() }}
       </button>
 
       <input
@@ -41,7 +36,7 @@
         step="0.1"
         [value]="video.time()"
         (input)="onSeek($event)"
-        aria-label="Позиция воспроизведения"
+        [attr.aria-label]="text().controls.timelineLabel"
       />
 
       <span class="controls__time">
@@ -53,7 +48,8 @@
         class="controls__button"
         (click)="video.toggleMute()"
       >
-        {{ video.muted() ? 'Без звука' : 'Звук' }}
+        {{ video.muted() ? text().controls.sound.unmute :
+        text().controls.sound.mute }}
       </button>
 
       <input
@@ -64,11 +60,11 @@
         step="0.01"
         [value]="video.volume()"
         (input)="onVolume($event)"
-        aria-label="Громкость"
+        [attr.aria-label]="text().controls.volumeLabel"
       />
 
       <label class="controls__speed">
-        Скорость
+        {{ text().controls.speedLabel }}
         <select [value]="video.playbackRate()" (change)="onRate($event)">
           @for (rate of rates; track rate) {
           <option [value]="rate">{{ rate }}x</option>
@@ -81,40 +77,54 @@
         class="controls__button"
         (click)="video.toggleFullscreen()"
       >
-        {{ video.fullscreen() ? 'Выйти' : 'Фуллскрин' }}
+        {{ video.fullscreen() ? text().controls.fullscreen.exit :
+        text().controls.fullscreen.enter }}
       </button>
     </div>
 
     <section class="snippets">
-      <h2 class="snippets__title">Код примера</h2>
-      <p class="snippets__hint">
-        Раскройте блок — внутри HTML и TypeScript, которые можно скопировать в
-        свой проект.
-      </p>
+      <h2 class="snippets__title">{{ text().snippets.title }}</h2>
+      <p class="snippets__hint">{{ text().snippets.hint }}</p>
 
-      <app-code-snippet title="Подключение сервиса" [code]="code.setup" />
-      <app-code-snippet title="Команды управления" [code]="code.commands" />
-      <app-code-snippet title="Сигналы и Observable" [code]="code.reactivity" />
-      <app-code-snippet title="Несколько плееров" [code]="code.multiple" />
-      <app-code-snippet title="Обработка ошибок" [code]="code.errors" />
+      <app-code-snippet
+        [title]="text().snippets.titles.setup"
+        [code]="text().snippets.code.setup"
+      />
+      <app-code-snippet
+        [title]="text().snippets.titles.commands"
+        [code]="text().snippets.code.commands"
+      />
+      <app-code-snippet
+        [title]="text().snippets.titles.reactivity"
+        [code]="text().snippets.code.reactivity"
+      />
+      <app-code-snippet
+        [title]="text().snippets.titles.multiple"
+        [code]="text().snippets.code.multiple"
+      />
+      <app-code-snippet
+        [title]="text().snippets.titles.errors"
+        [code]="text().snippets.code.errors"
+      />
     </section>
 
     <table class="fields">
-      <caption class="fields__caption">
-        Все публичные поля
-        <code>VideoService</code>
-        — значения обновляются в реальном времени
-      </caption>
+      <caption
+        class="fields__caption"
+        [innerHTML]="text().table.caption"
+      ></caption>
       <thead>
         <tr>
-          <th scope="col">Параметр</th>
-          <th scope="col">Значение</th>
+          <th scope="col">{{ text().table.columns.parameter }}</th>
+          <th scope="col">{{ text().table.columns.value }}</th>
         </tr>
       </thead>
 
       <tbody>
         <tr class="fields__group">
-          <th colspan="2" scope="colgroup">Сигналы состояния</th>
+          <th colspan="2" scope="colgroup">
+            {{ text().table.groups.stateSignals }}
+          </th>
         </tr>
         <tr>
           <th scope="row">time</th>
@@ -156,7 +166,9 @@
 
       <tbody>
         <tr class="fields__group">
-          <th colspan="2" scope="colgroup">Производные значения</th>
+          <th colspan="2" scope="colgroup">
+            {{ text().table.groups.derived }}
+          </th>
         </tr>
         <tr>
           <th scope="row">progress</th>
@@ -174,7 +186,9 @@
 
       <tbody>
         <tr class="fields__group">
-          <th colspan="2" scope="colgroup">RxJS-зеркала (Observable)</th>
+          <th colspan="2" scope="colgroup">
+            {{ text().table.groups.rxjsMirrors }}
+          </th>
         </tr>
         <tr>
           <th scope="row">time$</th>

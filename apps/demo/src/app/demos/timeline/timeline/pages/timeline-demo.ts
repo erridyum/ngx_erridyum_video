@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -10,6 +11,8 @@ import { TimelineComponent } from '@erridyum/ngx-video-timeline';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { TIMELINE_DEMO_COPY } from '../constants/timeline-demo-copy.constants';
 
 /**
  * Демо для TimelineComponent.
@@ -33,6 +36,11 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class TimelineDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => TIMELINE_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly scrubbing = signal(false);
 
@@ -40,12 +48,6 @@ export class TimelineDemo {
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
-
-  protected readonly useCases = [
-    'Добавить полосу перемотки с прогрессом и буфером.',
-    'Дать перематывать мышью, касанием или с клавиатуры.',
-    'Получить выбранную позицию, чтобы передать её в VideoService.',
-  ];
 
   protected onScrubStart(): void {
     this.wasPlaying = this.video.isPlaying();
@@ -62,63 +64,4 @@ export class TimelineDemo {
 
     this.wasPlaying = false;
   }
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<video ngxVideo [src]="src" (click)="video.toggle()"></video>
-
-<ngx-timeline
-  [currentTime]="video.time()"
-  [duration]="video.duration()"
-  [buffered]="video.buffered()"
-  (seek)="video.seek($event)"
-/>`,
-
-    custom: `<!-- player.component.html -->
-<ngx-timeline
-  customClass="my-timeline"
-  [currentTime]="video.time()"
-  [duration]="video.duration()"
-  [buffered]="video.buffered()"
-  (seek)="video.seek($event)"
-/>
-
-/* player.component.scss — scoped-стили, без ::ng-deep */
-.my-timeline {
-  --ngx-timeline-height: 6px;
-  --ngx-timeline-progress-color: #34d399;
-  --ngx-timeline-buffered-color: rgba(52, 211, 153, 0.4);
-  --ngx-timeline-thumb-color: #34d399;
-  --ngx-timeline-thumb-size: 18px;
-}`,
-
-    scrub: `<!-- player.component.html -->
-<ngx-timeline
-  [currentTime]="video.time()"
-  [duration]="video.duration()"
-  (seek)="video.seek($event)"
-  (scrubStart)="onScrubStart()"
-  (scrubEnd)="onScrubEnd()"
-/>
-
-// player.component.ts
-private wasPlaying = false;
-
-onScrubStart(): void {
-  this.wasPlaying = this.video.isPlaying();
-  this.video.pause();
-}
-
-onScrubEnd(): void {
-  if (this.wasPlaying) {
-    void this.video.play();
-  }
-
-  this.wasPlaying = false;
-}`,
-  } as const;
 }

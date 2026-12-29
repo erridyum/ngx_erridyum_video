@@ -2,16 +2,13 @@
   title="PlayButton"
   pkg="@erridyum/ngx-video-controls"
   selector="ngx-play-button"
-  [useCases]="useCases"
+  [useCases]="text().useCases"
 >
-  <p class="examples__hint">
-    Под каждым примером — блок «Код примера»: HTML и SCSS можно скопировать в
-    свой проект.
-  </p>
+  <p class="examples__hint">{{ text().hint }}</p>
 
   <div class="examples">
     <section class="example">
-      <h3 class="example__title">Стандартная кнопка</h3>
+      <h3 class="example__title">{{ text().titles.basic }}</h3>
       <video
         ngxVideo
         class="example__video"
@@ -24,28 +21,24 @@
         <ngx-play-button [state]="video.state()" (toggle)="video.toggle()" />
         <span class="example__state">state: {{ video.state() }}</span>
       </div>
-      <app-code-snippet [code]="code.basic" />
+      <app-code-snippet [code]="text().code.basic" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Свои размер и цвета</h3>
+      <h3 class="example__title">{{ text().titles.custom }}</h3>
       <div class="example__row">
         <ngx-play-button
           customClass="demo-play"
-          ariaLabel="Воспроизведение видео"
           [state]="video.state()"
           (toggle)="video.toggle()"
         />
       </div>
-      <p class="example__note">
-        Класс из <code>customClass</code> вешается на хост-элемент, поэтому
-        переменные задаются обычными стилями — без <code>::ng-deep</code>.
-      </p>
-      <app-code-snippet [code]="code.custom" />
+      <p class="example__note" [innerHTML]="text().notes.custom"></p>
+      <app-code-snippet [code]="text().code.custom" />
     </section>
 
     <section class="example">
-      <h3 class="example__title">Своя иконка через ng-template</h3>
+      <h3 class="example__title">{{ text().titles.icon }}</h3>
       <div class="example__row">
         <ngx-play-button
           [state]="video.state()"
@@ -53,32 +46,22 @@
           (toggle)="video.toggle()"
         />
       </div>
-      <p class="example__note">
-        В шаблон передаётся контекст <code>PlayButtonIconContext</code>:
-        <code>playing</code> и <code>state</code>.
-      </p>
-      <app-code-snippet [code]="code.icon" />
+      <p class="example__note" [innerHTML]="text().notes.icon"></p>
+      <app-code-snippet [code]="text().code.icon" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">Поверх видео по центру</h3>
+      <h3 class="example__title">{{ text().titles.center }}</h3>
       <app-player-layout-demo layout="center" />
-      <p class="example__note">
-        Контейнер плеера — <code>position: relative</code>, кнопка —
-        <code>position: absolute</code> с центрированием через
-        <code>translate(-50%, -50%)</code>.
-      </p>
-      <app-code-snippet [code]="code.center" />
+      <p class="example__note" [innerHTML]="text().notes.center"></p>
+      <app-code-snippet [code]="text().code.center" />
     </section>
 
     <section class="example example--wide">
-      <h3 class="example__title">В панели снизу, как в YouTube и VK</h3>
+      <h3 class="example__title">{{ text().titles.controlsBar }}</h3>
       <app-player-layout-demo layout="controls-bar" />
-      <p class="example__note">
-        Панель контролов прижата к нижней кромке и появляется при наведении на
-        плеер или фокусе внутри неё.
-      </p>
-      <app-code-snippet [code]="code.controlsBar" />
+      <p class="example__note" [innerHTML]="text().notes.controlsBar"></p>
+      <app-code-snippet [code]="text().code.controlsBar" />
     </section>
   </div>
 

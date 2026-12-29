@@ -11,6 +11,8 @@ import { ClickToPlayOverlayComponent } from '@erridyum/ngx-video-extras';
 
 import { CodeSnippetComponent } from '../../../../components/code-snippet/code-snippet';
 import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell';
+import { LocaleService } from '../../../../i18n/services/locale.service';
+import { CLICK_TO_PLAY_OVERLAY_DEMO_COPY } from '../constants/click-to-play-overlay-demo-copy.constants';
 
 /**
  * Демо для ClickToPlayOverlayComponent.
@@ -35,6 +37,11 @@ import { DemoShellComponent } from '../../../../components/demo-shell/demo-shell
 })
 export class ClickToPlayOverlayDemo {
   protected readonly video = inject(VideoService);
+  private readonly localeService = inject(LocaleService);
+
+  protected readonly text = computed(
+    () => CLICK_TO_PLAY_OVERLAY_DEMO_COPY[this.localeService.locale()],
+  );
 
   protected readonly src =
     'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -45,81 +52,6 @@ export class ClickToPlayOverlayDemo {
   protected readonly overlayClass = computed(() =>
     this.useCustomClass() ? 'demo-overlay' : '',
   );
-
-  protected readonly useCases = [
-    'Запускать видео по явному клику пользователя.',
-    'Обойти ограничения автозапуска на мобильных устройствах.',
-  ];
-
-  /** Рецепты для блоков «Код примера». */
-  protected readonly code = {
-    basic: `// player.component.ts
-readonly video = inject(VideoService);
-
-<!-- player.component.html -->
-<div class="player">
-  <video
-    ngxVideo
-    [src]="src"
-    playsinline
-    (click)="video.pause()"
-  ></video>
-
-  <ngx-click-to-play-overlay
-    [state]="video.state()"
-    (play)="video.play()"
-  />
-</div>
-
-/* player.component.scss */
-.player {
-  position: relative;
-  background: #000;
-}`,
-
-    icon: `<!-- player.component.html -->
-<ngx-click-to-play-overlay
-  [state]="video.state()"
-  [iconTemplate]="customIcon"
-  (play)="video.play()"
-/>
-
-<ng-template #customIcon let-state="state">
-  <span
-    class="my-icon"
-    [class.my-icon--paused]="state === 'paused'"
-  >
-    ★
-  </span>
-</ng-template>
-
-/* player.component.scss */
-.my-icon {
-  font-size: 1.75rem;
-  line-height: 1;
-}
-
-.my-icon--paused {
-  transform: rotate(12deg);
-}`,
-
-    custom: `<!-- player.component.html -->
-<ngx-click-to-play-overlay
-  customClass="my-overlay"
-  [state]="video.state()"
-  (play)="video.play()"
-/>
-
-/* player.component.scss — обычные scoped-стили, без ::ng-deep */
-.my-overlay {
-  --ngx-overlay-size: 96px;
-  --ngx-overlay-icon-size: 38%;
-  --ngx-overlay-bg: #059669;
-  --ngx-overlay-hover-bg: #047857;
-  --ngx-overlay-border-radius: 16px;
-  --ngx-overlay-focus-color: #34d399;
-}`,
-  } as const;
 
   protected onVideoClick(): void {
     const state = this.video.state();
