@@ -13,8 +13,6 @@
 
 ## Назначение и границы ответственности
 
-**Что умеет:**
-
 - по клику вызывает `CaptureService.captureFrame(video, options)` и передаёт
   `type`, `quality`, `maxWidth`, `maxHeight`;
 - блокирует кнопку, пока кадр снимается, и выставляет `aria-busy="true"`;

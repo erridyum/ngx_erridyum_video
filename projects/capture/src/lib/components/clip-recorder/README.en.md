@@ -14,8 +14,6 @@ Selector: `ngx-clip-recorder`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - on click calls `CaptureService.recordClip(video, options)` and passes
   `mimeType`, `videoBitsPerSecond`, `audioBitsPerSecond`, `timeslice`;
 - after a successful start shows the timer and the indicator, emits `recordStart`;

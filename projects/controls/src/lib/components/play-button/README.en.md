@@ -11,8 +11,6 @@ Selector: `ngx-play-button`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - picks the icon, label, and `aria-pressed` from the `state` input;
 - handles clicks and emits the `toggle` output;
 - supports `customClass` and a custom icon via `iconTemplate`.

@@ -12,8 +12,6 @@ Selector: `[ngxGesture]`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - listens for Pointer Events on the host element: `pointerdown`, `pointermove`,
   `pointerup`, `pointercancel`, `lostpointercapture`;
 - waits until the offset exceeds `threshold` and locks the gesture axis;
@@ -23,6 +21,10 @@ Selector: `[ngxGesture]`.
   `brightnessChange`;
 - clamps the offset to the step and rounds it to hundredths;
 - ignores gestures on interactive elements and when `enabled` is off.
+
+## Limitations
+
+- does not set `touch-action`: the consumer does that.
 
 ## Import
 

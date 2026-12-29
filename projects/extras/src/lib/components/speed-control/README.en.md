@@ -12,8 +12,6 @@ Selector: `ngx-speed-control`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - shows the current rate in a native `<select>`;
 - builds the option list from `rates` in the given order, without duplicates;
 - appends the current rate to the end of the list if it is not among `rates`;

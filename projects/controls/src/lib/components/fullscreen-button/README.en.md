@@ -11,8 +11,6 @@ Selector: `ngx-fullscreen-button`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - chooses the icon, label, and `aria-pressed` based on the `fullscreen` input;
 - handles clicks and emits the `toggle` output;
 - supports `customClass` and a custom icon via `iconTemplate`.

@@ -11,13 +11,27 @@ Selector: `ngx-timeline-preview`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - accepts the time and the video source;
 - lazily creates a separate hidden `<video>`;
 - seeks only that element and draws the frame into a `<canvas>`;
 - shows the time and a placeholder while the frame is not ready;
 - can be fully disabled with the `enabled` input.
+
+## Limitations
+
+Canvas is used for **display** only. If the video is loaded from another origin
+without CORS, the canvas may become "tainted": it can still be displayed, but
+`toDataURL()`/`getImageData()` will be unavailable. The preview does not need
+them.
+
+The component does not set `crossorigin` by default: if the server does not send
+`Access-Control-Allow-Origin`, a video with this attribute may not load at all.
+Caching frames as data URLs would require CORS and separate configuration.
+
+The preview works with progressive video (`MP4`/`WebM`); HLS/DASH need the
+`sources` package. On some mobile browsers a second video element gets limited
+decoding, and DRM-protected sources may not provide a frame to canvas — the
+placeholder remains.
 
 ## Import
 
@@ -73,22 +87,6 @@ Key implementation details:
 - when `src`/`previewSrc` changes, the old video is released and a new one is
   created;
 - if the frame cannot be captured, the placeholder with the time remains.
-
-## CORS and limitations
-
-Canvas is used for **display** only. If the video is loaded from another origin
-without CORS, the canvas may become "tainted": it can still be displayed, but
-`toDataURL()`/`getImageData()` will be unavailable. The preview does not need
-them.
-
-The component does not set `crossorigin` by default: if the server does not send
-`Access-Control-Allow-Origin`, a video with this attribute may not load at all.
-Caching frames as data URLs would require CORS and separate configuration.
-
-The preview works with progressive video (`MP4`/`WebM`); HLS/DASH need the
-`sources` package. On some mobile browsers a second video element gets limited
-decoding, and DRM-protected sources may not provide a frame to canvas — the
-placeholder remains.
 
 ## Disabling
 

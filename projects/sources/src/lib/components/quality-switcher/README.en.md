@@ -14,8 +14,6 @@ Selector: `ngx-quality-switcher`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - shows an automatic-selection option and `levels` in the given order in a native
   `<select>`;
 - marks the selected level according to the `level` input;

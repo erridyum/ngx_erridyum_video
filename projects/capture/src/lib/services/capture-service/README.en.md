@@ -16,8 +16,6 @@ with buttons, a timer, and a limit, use [ClipRecorder](../../components/clip-rec
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - captures the current video frame into a `Blob` through Canvas;
 - records a fragment through `MediaRecorder` and returns a `ClipRecording`;
 - creates a GIF with its own dependency-free encoder;
@@ -202,7 +200,7 @@ origin without CORS headers, the canvas becomes tainted and
 `MediaRecorder` works with an already obtained stream: `video.captureStream()`
 may fail for protected content (DRM/EME) — that is also `recording-failed`.
 
-## GIF limitations
+## Limitations
 
 - The palette is fixed: 256 colors, 3-3-2, with no adaptation to the frame and
   no dithering — smooth gradients may look rougher than the original.

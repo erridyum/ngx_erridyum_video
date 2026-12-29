@@ -13,8 +13,6 @@ Selector: `ngx-timeline`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - renders `currentTime`, `duration`, and `buffered`;
 - computes the time from the pointer coordinate;
 - handles clicks, drag, and the keyboard;

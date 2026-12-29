@@ -15,8 +15,6 @@ Selector: `[ngxHlsSource]`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - loads the HLS manifest from the URL in the `ngxHlsSource` input;
 - in a browser with MSE, dynamically imports `hls.js`, creates an instance,
   attaches it to `<video>` and loads the manifest;

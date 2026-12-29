@@ -13,8 +13,6 @@ Selector: `[ngxDashSource]`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - loads the DASH manifest from the URL in the `ngxDashSource` input;
 - in the browser, dynamically imports `dashjs`, creates a player, initializes it
   on `<video>` with `autoplay = false`, and loads the manifest;

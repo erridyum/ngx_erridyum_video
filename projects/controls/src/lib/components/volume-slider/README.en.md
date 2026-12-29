@@ -11,8 +11,6 @@ Selector: `ngx-volume-slider`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - displays volume `0…1` and the track fill;
 - handles dragging, clicks on the track, and the keyboard;
 - emits `volumeChange` with the new value in the `0…1` range.

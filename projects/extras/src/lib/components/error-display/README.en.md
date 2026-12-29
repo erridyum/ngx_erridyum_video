@@ -12,8 +12,6 @@ Selector: `ngx-error-display`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - renders the card only when `error` is non-empty;
 - shows the error text from the dictionary by `error.code`;
 - displays a button with a dictionary label and reports a click through the `retry`

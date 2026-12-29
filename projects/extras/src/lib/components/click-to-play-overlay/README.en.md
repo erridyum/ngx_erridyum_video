@@ -13,8 +13,6 @@ Selector: `ngx-click-to-play-overlay`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - shows the overlay only in the `idle` and `paused` states;
 - covers the entire area of the parent container and receives the click;
 - draws a round button with a Play icon;

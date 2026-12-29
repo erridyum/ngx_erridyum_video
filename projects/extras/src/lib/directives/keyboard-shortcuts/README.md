@@ -12,8 +12,6 @@
 
 ## Назначение и границы ответственности
 
-**Что умеет:**
-
 - слушает `keydown` на хост-элементе;
 - переводит распознанные клавиши в Outputs `togglePlay`, `seekBy`,
   `volumeChange`, `toggleMute`, `toggleFullscreen`;

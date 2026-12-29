@@ -11,8 +11,6 @@ Selector: `ngx-time-display`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - accepts `currentTime` and `duration` in seconds;
 - formats them through `formatTime` and renders them in the template;
 - adds a screen-reader label: "00:07 of 01:30".

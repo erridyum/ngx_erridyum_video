@@ -14,8 +14,6 @@ Selector: `ngx-subtitle-renderer`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - parses WebVTT content into cues when `vtt` changes;
 - selects active cues by the rule `start <= currentTime < end`;
 - renders all active cues in file order, one below another;

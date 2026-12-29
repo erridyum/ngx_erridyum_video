@@ -13,8 +13,6 @@ Selector: `ngx-buffering-indicator`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - shows the indicator only when `state === 'buffering'`;
 - can delay its appearance via `delay` so short gaps do not flicker;
 - provides `role="status"` and hidden text from the dictionary for screen readers;

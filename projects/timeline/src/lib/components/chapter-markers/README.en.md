@@ -13,8 +13,6 @@ Selector: `ngx-chapter-markers`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - accepts chapters and duration;
 - sorts chapters and filters out invalid ones;
 - draws marker buttons at the required positions;

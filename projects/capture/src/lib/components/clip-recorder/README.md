@@ -14,8 +14,6 @@ UI записи клипа для уже играющего `<video>`. По кл
 
 ## Назначение и границы ответственности
 
-**Что умеет:**
-
 - по клику вызывает `CaptureService.recordClip(video, options)` и передаёт
   `mimeType`, `videoBitsPerSecond`, `audioBitsPerSecond`, `timeslice`;
 - после успешного старта показывает таймер и индикацию, эмитит `recordStart`;

@@ -12,8 +12,6 @@ Selector: `[ngxKeyboardShortcuts]`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - listens for `keydown` on the host element;
 - maps recognized keys to the `togglePlay`, `seekBy`, `volumeChange`,
   `toggleMute`, `toggleFullscreen` outputs;

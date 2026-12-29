@@ -13,8 +13,6 @@ Selector: `ngx-screenshot-button`.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - on click calls `CaptureService.captureFrame(video, options)` and passes
   `type`, `quality`, `maxWidth`, `maxHeight`;
 - disables the button while a frame is being captured and sets

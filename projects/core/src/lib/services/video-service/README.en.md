@@ -13,8 +13,6 @@ receive normalized errors.
 
 ## Purpose and responsibilities
 
-**What it can do:**
-
 - connects to `<video>`, listens to its events, and keeps the state;
 - exposes signals and Observable versions of every value;
 - runs commands for playback, seeking, volume, playback speed, and fullscreen mode;
