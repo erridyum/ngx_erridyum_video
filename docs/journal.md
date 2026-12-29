@@ -151,3 +151,5 @@
 - **2026-12-29** — GitHub-политики: добавлены issue-формы bug/feature и `config.yml` (документация и Discussions), PR-шаблон с чек-листом и `SECURITY.md`; в репозитории включены GitHub Discussions и private vulnerability reporting. Пункт «Шаблоны и политики GitHub» закрыт.
 
 - **2026-12-29** — Включены Dependabot vulnerability alerts и Dependabot security updates: исправления уязвимых зависимостей теперь приходят автоматическими PR, которые проверяет CI.
+
+- **2026-12-29** — CodeQL #1 (`js/incomplete-multi-character-sanitization` в `tools/docs/generate.mjs`): `plainText` больше не вырезает HTML-теги regex-ом, а собирает текст из inline-токенов Marked; текст заголовков и описаний всех 28 README не изменился.

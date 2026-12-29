@@ -238,7 +238,7 @@ function createRenderer(context) {
   return {
     heading({ tokens, depth }) {
       const inner = this.parser.parseInline(tokens);
-      const text = plainText(inner);
+      const text = plainText(tokens);
       const id = uniqueId(text, context);
       context.headings.push({ id, text, level: depth });
       return `<h${depth} id="${escapeAttribute(id)}">${inner}</h${depth}>\n`;
@@ -339,15 +339,37 @@ function describeMarkdown(markdown) {
 
   if (!paragraph) return '';
 
-  const text = plainText(marked.parseInline(paragraph.text));
+  const text = plainText(paragraph.tokens);
 
   return text.length > 160 ? `${text.slice(0, 157).trimEnd()}…` : text;
 }
 
-function plainText(html) {
-  return decodeHtml(html.replace(/<[^>]*>/g, ''))
-    .replace(/\s+/g, ' ')
-    .trim();
+/**
+ * Текст заголовка или описания собирается из inline-токенов Marked, а не из
+ * готового HTML: regex-очистка тегов неполна и даёт ложные/реальные обходы
+ * (CodeQL js/incomplete-multi-character-sanitization).
+ */
+function plainText(tokens) {
+  return decodeHtml(inlineText(tokens)).replace(/\s+/g, ' ').trim();
+}
+
+function inlineText(tokens) {
+  let text = '';
+
+  for (const token of tokens ?? []) {
+    if (token.type === 'br') {
+      text += ' ';
+    } else if (token.type === 'html') {
+      // Сырые HTML-теги в заголовки и описания не попадают; их текст идёт
+      // отдельными токенами и сохраняется.
+    } else if (Array.isArray(token.tokens)) {
+      text += inlineText(token.tokens);
+    } else if (typeof token.text === 'string') {
+      text += token.text;
+    }
+  }
+
+  return text;
 }
 
 function decodeHtml(value) {
