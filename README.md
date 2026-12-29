@@ -1,5 +1,8 @@
 # ngx-erridyum-video
 
+[![CI](https://github.com/erridyum/ngx_erridyum_video/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/erridyum/ngx_erridyum_video/actions/workflows/ci.yml)
+[![Лицензия: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Headless-библиотеки для видео-плеера в Angular. Не монолит, а набор пакетов:
 каждый пакет решает одну задачу, не навязывает разметку и стили и собирается в плеер
 любой сложности — от одной кнопки Play до собственного таймлайна с превью кадров.
@@ -22,14 +25,14 @@ Headless-библиотеки для видео-плеера в Angular. Не м
 
 ## Пакеты
 
-| Пакет                          | Версия | Что внутри                                                                                                                                                     |
-| ------------------------------ | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `@erridyum/ngx-video-core`     | 1.0.0  | `VideoService`, `VideoDirective`, типы состояния, `formatTime`, словарь строк `NGX_VIDEO_I18N`                                                                 |
-| `@erridyum/ngx-video-controls` | 1.0.0  | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
-| `@erridyum/ngx-video-timeline` | 1.0.0  | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
-| `@erridyum/ngx-video-extras`   | 1.0.0  | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
-| `@erridyum/ngx-video-sources`  | 1.0.0  | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
-| `@erridyum/ngx-video-capture`  | 1.0.0  | `CaptureService`, `ScreenshotButtonComponent`, `ClipRecorderComponent`                                                                                         |
+| Пакет                                                                                        | Версия                                                                                                                                     | Что внутри                                                                                                                                                     |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`@erridyum/ngx-video-core`](https://www.npmjs.com/package/@erridyum/ngx-video-core)         | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-core.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-core)         | `VideoService`, `VideoDirective`, типы состояния, `formatTime`, словарь строк `NGX_VIDEO_I18N`                                                                 |
+| [`@erridyum/ngx-video-controls`](https://www.npmjs.com/package/@erridyum/ngx-video-controls) | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-controls.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-controls) | `PlayButtonComponent`, `VolumeSliderComponent`, `TimeDisplayComponent`, `FullscreenButtonComponent`, `BufferingIndicatorComponent`                             |
+| [`@erridyum/ngx-video-timeline`](https://www.npmjs.com/package/@erridyum/ngx-video-timeline) | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-timeline.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-timeline) | `TimelineComponent`, `TimelinePreviewComponent`, `ChapterMarkersComponent`                                                                                     |
+| [`@erridyum/ngx-video-extras`](https://www.npmjs.com/package/@erridyum/ngx-video-extras)     | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-extras.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-extras)     | `ClickToPlayOverlayComponent`, `ErrorDisplayComponent`, `SpeedControlComponent`, `KeyboardShortcutsDirective`, `GestureDirective`, `SubtitleRendererComponent` |
+| [`@erridyum/ngx-video-sources`](https://www.npmjs.com/package/@erridyum/ngx-video-sources)   | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-sources.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-sources)   | `HlsSourceDirective`, `DashSourceDirective`, `QualitySwitcherComponent`                                                                                        |
+| [`@erridyum/ngx-video-capture`](https://www.npmjs.com/package/@erridyum/ngx-video-capture)   | [![npm-версия](https://img.shields.io/npm/v/@erridyum/ngx-video-capture.svg)](https://www.npmjs.com/package/@erridyum/ngx-video-capture)   | `CaptureService`, `ScreenshotButtonComponent`, `ClipRecorderComponent`                                                                                         |
 
 ## Требования
 
