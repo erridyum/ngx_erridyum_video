@@ -71,9 +71,11 @@ export class PlayerComponent {
 ```
 
 With MSE available in the browser, `hls.js` drives the stream — that is how
-quality levels become available. Without MSE (iOS Safari) or when
-`Hls.isSupported() === false`, the library is not loaded: the URL is set on
-`video.src`, and quality levels are unavailable.
+quality levels become available. Without MSE (iOS Safari), `hls.js` is not
+loaded: the URL is set on `video.src`. If MSE is available but
+`Hls.isSupported() === false`, native HLS is used when the browser supports it;
+otherwise the directive emits `source-not-supported`. In native mode quality
+levels are unavailable.
 
 DASH uses `DashSourceDirective` (`[ngxDashSource]`) and `dashjs`: the manifest is
 loaded through MSE only, there is no native fallback. Levels, the `level` input

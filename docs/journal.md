@@ -155,3 +155,5 @@
 - **2026-12-29** — CodeQL #1 (`js/incomplete-multi-character-sanitization` в `tools/docs/generate.mjs`): `plainText` больше не вырезает HTML-теги regex-ом, а собирает текст из inline-токенов Marked; текст заголовков и описаний всех 28 README не изменился.
 
 - **2026-12-29** — Закрыты замечания аудита по README и демо (пункты 3–8): в примере SubtitleRenderer объявлены сигналы; из Gesture и roadmap убран «Live-режим»; в architecture исправлены граф зависимостей и дерево; уточнены тексты SpeedControl, KeyboardShortcuts, CaptureService, ClipRecorder, ScreenshotButton, SubtitleRenderer и Gesture.
+
+- **2026-12-29** — Аудит, пункты 1–2: в timeline README исправлена русская фраза; в sources/README, hls-source README (RU/EN) и architecture порядок выбора HLS-плеера приведён к фактическому: без MSE hls.js не загружается, с MSE — импортируется и проверяется Hls.isSupported(), при false используется native HLS или source-not-supported.

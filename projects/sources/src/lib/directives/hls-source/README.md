@@ -17,8 +17,10 @@
 - загружает HLS-манифест по URL из Input `ngxHlsSource`;
 - в браузере с MSE динамически импортирует `hls.js`, создаёт экземпляр,
   привязывает его к `<video>` и загружает манифест;
-- если MSE нет (iOS Safari) или `Hls.isSupported()` вернул `false`, не грузит
-  `hls.js`, а выставляет `video.src` — браузер играет HLS сам;
+- без MSE (iOS Safari) не грузит `hls.js`, а выставляет `video.src` — браузер
+  играет HLS сам;
+- если MSE есть, но `Hls.isSupported()` вернул `false`, переходит на native HLS
+  (`video.src`), а при его недоступности эмитит ошибку `source-not-supported`;
 - эмитит `levelsChange` со списком уровней после `MANIFEST_PARSED`;
 - эмитит `levelChange` с фактически выбранным уровнем на `LEVEL_SWITCHED`;
 - применяет `level` (`id` из `QualityInterface`) и запускает воспроизведение

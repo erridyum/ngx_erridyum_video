@@ -70,8 +70,10 @@ export class PlayerComponent {
 ```
 
 Если в браузере есть MSE, поток ведёт `hls.js` — так доступны уровни качества.
-Без MSE (iOS Safari) или при `Hls.isSupported() === false` библиотека не
-загружается: URL выставляется в `video.src`, а уровни качества недоступны.
+Без MSE (iOS Safari) `hls.js` не загружается: URL выставляется в `video.src`.
+Если MSE есть, но `Hls.isSupported() === false`, используется native HLS, если
+браузер его поддерживает, иначе эмитится ошибка `source-not-supported`.
+В native-режиме уровни качества недоступны.
 
 Для DASH используется `DashSourceDirective` (`[ngxDashSource]`) и `dashjs`:
 манифест грузится только через MSE, нативного fallback нет. Уровни, Input `level`

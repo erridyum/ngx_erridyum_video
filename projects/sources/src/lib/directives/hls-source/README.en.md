@@ -18,8 +18,10 @@ Selector: `[ngxHlsSource]`.
 - loads the HLS manifest from the URL in the `ngxHlsSource` input;
 - in a browser with MSE, dynamically imports `hls.js`, creates an instance,
   attaches it to `<video>` and loads the manifest;
-- if there is no MSE (iOS Safari) or `Hls.isSupported()` returned `false`, does
-  not load `hls.js` and sets `video.src` instead — the browser plays HLS itself;
+- without MSE (iOS Safari), does not load `hls.js` and sets `video.src` — the
+  browser plays HLS itself;
+- if MSE exists but `Hls.isSupported()` returned `false`, falls back to native HLS
+  (`video.src`), or emits `source-not-supported` when it is unavailable;
 - emits `levelsChange` with the list of levels after `MANIFEST_PARSED`;
 - emits `levelChange` with the level actually selected on `LEVEL_SWITCHED`;
 - applies `level` (`id` from `QualityInterface`) and starts playback on
