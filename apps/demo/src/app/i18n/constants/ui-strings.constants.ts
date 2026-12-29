@@ -36,6 +36,10 @@ export const UI_STRINGS = {
     loadError:
       'Не удалось загрузить страницу. Обновите страницу и попробуйте снова.',
     footerCopyright: '© 2026 ngx-erridyum-video · MIT',
+    footerNav: 'Ссылки проекта',
+    footerReleases: 'Релизы GitHub',
+    footerChangelog: 'Журнал изменений',
+    packageOnNpm: 'Пакет на npm',
   },
   en: {
     siteDescription:
@@ -65,5 +69,9 @@ export const UI_STRINGS = {
     loading: 'Loading…',
     loadError: 'Could not load the page. Refresh the page and try again.',
     footerCopyright: '© 2026 ngx-erridyum-video · MIT',
+    footerNav: 'Project links',
+    footerReleases: 'GitHub Releases',
+    footerChangelog: 'Changelog',
+    packageOnNpm: 'Package on npm',
   },
 } as const satisfies Record<Locale, UiStrings>;

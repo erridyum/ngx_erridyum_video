@@ -24,4 +24,8 @@ export interface UiStrings {
   readonly loading: string;
   readonly loadError: string;
   readonly footerCopyright: string;
+  readonly footerNav: string;
+  readonly footerReleases: string;
+  readonly footerChangelog: string;
+  readonly packageOnNpm: string;
 }

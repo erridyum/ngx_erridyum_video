@@ -60,4 +60,12 @@
 
 <footer class="app-footer">
   <p class="app-footer__text">{{ i18n.t('footerCopyright') }}</p>
+  <nav class="app-footer__nav" [attr.aria-label]="i18n.t('footerNav')">
+    <a class="app-footer__link" [href]="releasesUrl"
+      >{{ i18n.t('footerReleases') }}</a
+    >
+    <a class="app-footer__link" [href]="changelogUrl"
+      >{{ i18n.t('footerChangelog') }}</a
+    >
+  </nav>
 </footer>

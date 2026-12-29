@@ -13,7 +13,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { CURRENT_DOCS_VERSION } from '../../../constants/docs-versions.constants';
 import { DEMO_GROUPS } from '../../../constants/demo-groups.constants';
+import {
+  LICENSE_URL,
+  NPM_PACKAGE_URL,
+  PROJECT_REPOSITORY_URL,
+} from '../../../constants/project-links.constants';
 import { SITE_BASE, SITE_NAME } from '../../../constants/site.constants';
 import { LocaleService } from '../../../i18n/services/locale.service';
 import { SeoService } from '../../../services/seo.service';
@@ -83,6 +89,10 @@ export class DocsPage {
     return page ? this.sanitizer.bypassSecurityTrustHtml(page.html) : '';
   });
 
+  protected readonly packageGroup = computed(() =>
+    DEMO_GROUPS.find((group) => group.id === this.pkg()),
+  );
+
   constructor() {
     this.router.events
       .pipe(
@@ -105,8 +115,8 @@ export class DocsPage {
       const base = `/${locale}/docs`;
       const brick = this.brick();
       const pkg = this.pkg();
-      const pkgTitle =
-        DEMO_GROUPS.find((group) => group.id === pkg)?.title ?? pkg;
+      const group = this.packageGroup();
+      const pkgTitle = group?.title ?? pkg;
       const breadcrumbs = [
         { name: this.i18n.t('navHome'), path: `/${locale}` },
         { name: this.i18n.t('docsTitle'), path: base },
@@ -127,10 +137,25 @@ export class DocsPage {
           ? `${doc.title} API — ${SITE_NAME}`
           : `${doc.title} — ${SITE_NAME}`,
         description: doc.description,
-        type: 'article',
+        type: !brick && group ? 'software' : 'article',
         breadcrumbs,
+        softwareSourceCode:
+          !brick && group
+            ? {
+                name: group.pkg,
+                version: CURRENT_DOCS_VERSION,
+                license: LICENSE_URL,
+                codeRepository: `${PROJECT_REPOSITORY_URL}/tree/master/projects/${group.id}`,
+                sameAs: this.packageNpmUrl(group.pkg),
+              }
+            : undefined,
       });
     });
+  }
+
+  /** Ссылка на пакет в npm. */
+  protected packageNpmUrl(pkg: string): string {
+    return `${NPM_PACKAGE_URL}/${pkg}`;
   }
 
   /** Оглавление: тот же якорь, но без перезагрузки страницы. */

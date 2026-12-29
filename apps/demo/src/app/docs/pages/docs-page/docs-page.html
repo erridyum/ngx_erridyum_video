@@ -3,6 +3,13 @@
   <app-docs-tabs [pkg]="pkg()" [brick]="brick()" active="api" />
   } @if (docsPage(); as doc) { @if (doc.fallback) {
   <p class="docs-notice">{{ i18n.t('translationFallback') }}</p>
+  } @if (!brick() && packageGroup(); as group) {
+  <p class="docs-package-links">
+    <span class="docs-package-links__label">{{ i18n.t('packageOnNpm') }}:</span>
+    <a class="docs-package-links__link" [href]="packageNpmUrl(group.pkg)"
+      >{{ group.pkg }}</a
+    >
+  </p>
   } @if (tocGroups().length) {
   <nav class="docs-toc" [attr.aria-label]="i18n.t('onThisPage')">
     <p class="docs-toc__title">{{ i18n.t('onThisPage') }}</p>

@@ -36,7 +36,8 @@ Angular 22.3.4, Nx 24.2.1, ESLint 10.17, `npm audit` — 0 уязвимосте�
 `serve-pages`, деплой из GitHub Actions. Все шесть пакетов опубликованы в npm
 (`1.0.0`), их страницы проверены; выпущен [GitHub Release v1.0.0](https://github.com/erridyum/ngx_erridyum_video/releases/tag/v1.0.0),
 в корневом README добавлены npm-ссылки, бейджи и ссылки на Releases/CHANGELOG.
-**Дальше:** SEO после публикации; затем шаг 4 — OIDC и релизная автоматизация.
+**Дальше:** SEO в поисковых консолях (верификация владельцем) и проверка индексации;
+затем шаг 4 — OIDC и релизная автоматизация.
 
 ## Шаг 1. Разблокировать остальное
 
@@ -153,7 +154,7 @@ Angular 22.3.4, Nx 24.2.1, ESLint 10.17, `npm audit` — 0 уязвимосте�
       каталог примеров живёт в `/docs`.
 - [x] **SEO-слой**: `SeoService` ставит `title`, `description`, `robots`, canonical,
       `hreflang` (`en`/`ru`/`x-default`), Open Graph/Twitter и JSON-LD (`WebSite`,
-      `CollectionPage`, `TechArticle`, `WebPage` с `BreadcrumbList`). Описания страниц
+      `CollectionPage`, `TechArticle`, `SoftwareSourceCode`, `WebPage` с `BreadcrumbList`). Описания страниц
       документации берутся из первого абзаца README на сборке. Семантика: skip-link,
       `main#main`, `aria-current="page"`, подписи `nav`, футер. Canonical, hreflang,
       Open Graph и JSON-LD — абсолютные, с `SITE_URL` и завершающим слэшем.
@@ -258,13 +259,15 @@ Angular 22.3.4, Nx 24.2.1, ESLint 10.17, `npm audit` — 0 уязвимосте�
 - [x] **Проверить страницы на npm:** описание, README, таблица кирпичей, ссылки, лицензия.
 - [x] **Ссылки на npm в корневом README** — названия пакетов и npm-бейджи версий в таблице пакетов.
 - [x] **Ссылка на GitHub Releases в корневом README** — добавлена после релиза `v1.0.0`.
-- [ ] **SEO после публикации**: страницы npm поисковики индексируют сами — их
+- [x] **SEO на сайте:** страницам пакетов добавлен JSON-LD `SoftwareSourceCode`
+      (имя, описание, версия, лицензия, репозиторий, ссылка на npm); ссылки на npm
+      есть на главной и страницах пакетов, на GitHub Releases и CHANGELOG — в футере.
+      `sitemap.xml` (60 адресов) и `robots.txt` проверены.
+- [ ] **SEO в поисковых консолях:** страницы npm поисковики индексируют сами — их
       `description`, `keywords` и README уже заполнены, но мета-тегами npm мы не
-      управляем. На своём сайте добавить страницам пакетов JSON-LD
-      `SoftwareSourceCode` (имя, описание, версия, лицензия, репозиторий, ссылка на
-      npm), ссылки на npm, GitHub Releases и CHANGELOG с сайта, отправить `sitemap.xml`
-      в Google Search Console, Bing Webmaster Tools и Яндекс.Вебмастер (верификация —
-      вручную владельцем) и проверить индексацию по названиям пакетов.
+      управляем. Отправить `sitemap.xml` в Google Search Console, Bing Webmaster Tools
+      и Яндекс.Вебмастер (верификация — вручную владельцем) и проверить индексацию
+      по названиям пакетов.
 
 **Релизы в GitHub (после первой публикации):**
 

@@ -80,6 +80,9 @@
             [routerLink]="link(group.docsPath)"
             >{{ c.docsLink }}</a
           >
+          <a class="package__action" [href]="packageNpmUrl(group.pkg)"
+            >{{ i18n.t('packageOnNpm') }}</a
+          >
         </footer>
       </article>
       }

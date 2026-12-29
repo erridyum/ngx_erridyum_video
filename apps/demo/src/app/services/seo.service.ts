@@ -24,6 +24,7 @@ const SCHEMA_TYPES: Record<SeoPageType, string> = {
   website: 'WebSite',
   collection: 'CollectionPage',
   article: 'TechArticle',
+  software: 'SoftwareSourceCode',
   webpage: 'WebPage',
 };
 
@@ -207,6 +208,15 @@ export class SeoService {
     if (type === 'article') node['headline'] = page.title;
     if (page.breadcrumbs?.length) {
       node['breadcrumb'] = this.breadcrumbList(page.breadcrumbs);
+    }
+    if (page.softwareSourceCode) {
+      const software = page.softwareSourceCode;
+
+      node['name'] = software.name;
+      node['version'] = software.version;
+      node['license'] = software.license;
+      node['codeRepository'] = software.codeRepository;
+      node['sameAs'] = software.sameAs;
     }
 
     const script = this.document.createElement('script');

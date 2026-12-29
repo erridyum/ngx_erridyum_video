@@ -15,6 +15,10 @@ import {
   CURRENT_DOCS_VERSION,
   DOCS_VERSIONS,
 } from './constants/docs-versions.constants';
+import {
+  PROJECT_CHANGELOG_URL,
+  PROJECT_RELEASES_URL,
+} from './constants/project-links.constants';
 import type { Locale } from './i18n/types/locale.type';
 import { isLocale } from './i18n/utils/is-locale.util';
 
@@ -30,6 +34,8 @@ export class App {
   protected readonly i18n = inject(LocaleService);
   protected readonly versions = DOCS_VERSIONS;
   protected readonly currentVersion = CURRENT_DOCS_VERSION;
+  protected readonly releasesUrl = PROJECT_RELEASES_URL;
+  protected readonly changelogUrl = PROJECT_CHANGELOG_URL;
   protected readonly locales: readonly { code: Locale; label: string }[] = [
     { code: 'ru', label: 'Русский' },
     { code: 'en', label: 'English' },

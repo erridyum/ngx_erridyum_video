@@ -10,6 +10,26 @@
   font-size: 0.875rem;
 }
 
+.docs-package-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.docs-package-links__link {
+  color: #34d399;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.docs-package-links__link:hover {
+  text-decoration: underline;
+}
+
 .docs-toc {
   margin: 0 0 1.5rem;
   padding: 0.75rem 1rem;

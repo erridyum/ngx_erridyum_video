@@ -8,6 +8,7 @@ import {
 import { RouterLink } from '@angular/router';
 
 import { DEMO_GROUPS } from '../../constants/demo-groups.constants';
+import { NPM_PACKAGE_URL } from '../../constants/project-links.constants';
 import { SITE_NAME } from '../../constants/site.constants';
 import type { DemoEntry } from '../../interfaces/demo-entry.interface';
 import type { DemoGroupId } from '../../types/demo-group-id.type';
@@ -81,6 +82,10 @@ export class Home {
 
   protected link(path: string): string {
     return `/${this.i18n.locale()}/${path}`;
+  }
+
+  protected packageNpmUrl(pkg: string): string {
+    return `${NPM_PACKAGE_URL}/${pkg}`;
   }
 
   protected packageDescription(id: DemoGroupId): string {
