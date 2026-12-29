@@ -21,6 +21,18 @@ with buttons, a timer, and a limit, use [ClipRecorder](../../components/clip-rec
 - creates a GIF with its own dependency-free encoder;
 - normalizes errors into a `CaptureError` with a code.
 
+## Limitations
+
+- The palette is fixed: 256 colors, 3-3-2, with no adaptation to the frame and
+  no dithering — smooth gradients may look rougher than the original.
+- There is no transparency: all frames are opaque, the Graphic Control Extension
+  has no transparent index.
+- There are no local palettes: one global palette for the whole file.
+- The frame delay is the same for the whole file and cannot be less than 2
+  hundredths of a second.
+- The file size grows with `width × fps × duration`: 320 px, 10 fps and 2–3
+  seconds is a reasonable choice for a preview.
+
 ## Import
 
 ```typescript
@@ -199,18 +211,6 @@ origin without CORS headers, the canvas becomes tainted and
 
 `MediaRecorder` works with an already obtained stream: `video.captureStream()`
 may fail for protected content (DRM/EME) — that is also `recording-failed`.
-
-## Limitations
-
-- The palette is fixed: 256 colors, 3-3-2, with no adaptation to the frame and
-  no dithering — smooth gradients may look rougher than the original.
-- There is no transparency: all frames are opaque, the Graphic Control Extension
-  has no transparent index.
-- There are no local palettes: one global palette for the whole file.
-- The frame delay is the same for the whole file and cannot be less than 2
-  hundredths of a second.
-- The file size grows with `width × fps × duration`: 320 px, 10 fps and 2–3
-  seconds is a reasonable choice for a preview.
 
 ## SSR
 
