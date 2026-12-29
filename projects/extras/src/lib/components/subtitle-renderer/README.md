@@ -57,6 +57,8 @@ import { SubtitleRendererComponent } from '@erridyum/ngx-video-extras';
 export class PlayerComponent {
   readonly video = inject(VideoService);
   readonly vtt = signal('');
+  readonly subtitlesEnabled = signal(true);
+  readonly subtitleClass = signal('');
 
   protected async loadVtt(): Promise<void> {
     const response = await fetch('/subtitles/sintel.vtt');

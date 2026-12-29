@@ -147,7 +147,7 @@ export const SCREENSHOT_BUTTON_DEMO_COPY: Readonly<
     examples: {
       basic: {
         title: 'Базовое использование',
-        text: 'Компонент получает нативный элемент через <code>viewChild</code>, сам вызывает <code>CaptureService</code> по клику и по умолчанию скачивает готовый <code>Blob</code>. Плеером управляет <code>VideoService</code> — кнопка лишь передаёт текущее состояние видео в сервис захвата.',
+        text: 'Компонент получает нативный элемент через <code>viewChild</code>, сам вызывает <code>CaptureService</code> по клику и по умолчанию скачивает готовый <code>Blob</code>. Плеером управляет <code>VideoService</code> — кнопка лишь передаёт нативный элемент видео в сервис захвата.',
         code: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
 import { VideoDirective } from '@erridyum/ngx-video-core';
@@ -331,7 +331,7 @@ protected onError(error: CaptureError): void {
     examples: {
       basic: {
         title: 'Basic usage',
-        text: 'The component receives the native element through <code>viewChild</code>, calls <code>CaptureService</code> itself on click, and downloads the ready <code>Blob</code> by default. The player is controlled by <code>VideoService</code> — the button only passes the current video state to the capture service.',
+        text: 'The component receives the native element through <code>viewChild</code>, calls <code>CaptureService</code> itself on click, and downloads the ready <code>Blob</code> by default. The player is controlled by <code>VideoService</code> — the button only passes the native video element to the capture service.',
         code: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
 import { VideoDirective } from '@erridyum/ngx-video-core';

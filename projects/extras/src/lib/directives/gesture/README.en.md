@@ -144,8 +144,9 @@ yields half the step.
 - **Pointer capture.** If the browser does not support `setPointerCapture()` or
   the call fails, the gesture continues without capture: `pointermove` and
   `pointerup` still reach the host while the pointer is over it.
-- **One gesture, one output.** No outputs are emitted during `pointermove`.
-  Live mode (continuous seek or volume) is not part of this directive.
+- **One gesture, one output.** No outputs are emitted during `pointermove`:
+  continuous seeking and volume changes while the pointer moves are not
+  supported by this directive.
 - **No state is stored.** The directive does not read the current time, volume
   or brightness: it only reports the offset, and the parent decides how to
   apply it and how to handle boundaries.

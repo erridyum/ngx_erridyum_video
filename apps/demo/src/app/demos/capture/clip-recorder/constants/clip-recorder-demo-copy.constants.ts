@@ -79,7 +79,7 @@ export const CLIP_RECORDER_DEMO_COPY: Readonly<
       duration: 'длительность',
       file: 'файл',
     },
-    note: 'При загрузке страницы запись не начинается и скачиваний нет — только по клику. Выберите лимит, нажмите «Начать запись» и проверьте таймер: по достижении <code>maxDuration</code> компонент остановится сам. «Остановить» доступна, пока идёт запись, даже если включён <code>disabled</code>; после стопа или ошибки старт снова доступен. Видео зациклено, чтобы запись не обрывалась на конце короткого ролика. Предпросмотр и ручная ссылка ниже используют один и тот же <code>Blob</code>: object URL создаёт демо и освобождает его в <code>DestroyRef</code>.',
+    note: 'При загрузке страницы запись не начинается и скачиваний нет — только по клику. Выберите лимит, нажмите «Начать запись» и проверьте таймер: по достижении <code>maxDuration</code> компонент остановится сам. Кнопка «Остановить» доступна, пока идёт запись, даже если включён <code>disabled</code>; после стопа или ошибки старт снова доступен. Видео зациклено, чтобы запись не обрывалась на конце короткого ролика. Предпросмотр и ручная ссылка ниже используют один и тот же <code>Blob</code>: object URL создаёт демо и освобождает его в <code>DestroyRef</code>.',
     preview: {
       title: 'Последний клип',
       empty:
@@ -126,7 +126,7 @@ export const CLIP_RECORDER_DEMO_COPY: Readonly<
     examples: {
       basic: {
         title: 'Базовое использование',
-        text: 'Компонент получает нативный элемент через <code>viewChild</code>, сам вызывает <code>CaptureService.recordClip()</code> по клику и отдаёт готовый <code>Blob</code> в <code>recordStop</code>. Плеером управляет <code>VideoService</code> — компонент лишь передаёт текущее состояние видео в сервис захвата.',
+        text: 'Компонент получает нативный элемент через <code>viewChild</code>, сам вызывает <code>CaptureService.recordClip()</code> по клику и отдаёт готовый <code>Blob</code> в <code>recordStop</code>. Плеером управляет <code>VideoService</code> — компонент лишь передаёт нативный элемент видео в сервис захвата.',
         code: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
 import { VideoDirective } from '@erridyum/ngx-video-core';
@@ -228,7 +228,7 @@ protected onError(error: CaptureError): void {
       duration: 'duration',
       file: 'file',
     },
-    note: 'When the page loads, no recording starts and there are no downloads — only on click. Pick a limit, press "Start recording", and watch the timer: when <code>maxDuration</code> is reached, the component stops by itself. "Stop" is available while recording, even when <code>disabled</code> is set; after a stop or an error, start is available again. The video is looped so that recording does not break at the end of a short clip. The preview and the manual link below use the same <code>Blob</code>: the demo creates the object URL and releases it in <code>DestroyRef</code>.',
+    note: 'When the page loads, no recording starts and there are no downloads — only on click. Pick a limit, press "Start recording", and watch the timer: when <code>maxDuration</code> is reached, the component stops by itself. The "Stop" button is available while recording, even when <code>disabled</code> is set; after a stop or an error, start is available again. The video is looped so that recording does not break at the end of a short clip. The preview and the manual link below use the same <code>Blob</code>: the demo creates the object URL and releases it in <code>DestroyRef</code>.',
     preview: {
       title: 'Last clip',
       empty: '"Start recording", then "Stop" — the clip appears here.',
@@ -274,7 +274,7 @@ protected onError(error: CaptureError): void {
     examples: {
       basic: {
         title: 'Basic usage',
-        text: 'The component receives the native element through <code>viewChild</code>, calls <code>CaptureService.recordClip()</code> itself on click, and passes the ready <code>Blob</code> out through <code>recordStop</code>. The player is controlled by <code>VideoService</code> — the component only passes the current video state to the capture service.',
+        text: 'The component receives the native element through <code>viewChild</code>, calls <code>CaptureService.recordClip()</code> itself on click, and passes the ready <code>Blob</code> out through <code>recordStop</code>. The player is controlled by <code>VideoService</code> — the component only passes the native video element to the capture service.',
         code: `// player.component.ts
 import { Component, ElementRef, computed, viewChild } from '@angular/core';
 import { VideoDirective } from '@erridyum/ngx-video-core';

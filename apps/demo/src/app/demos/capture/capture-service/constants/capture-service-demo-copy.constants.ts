@@ -90,7 +90,7 @@ export const CAPTURE_SERVICE_DEMO_COPY: Readonly<
       clip: 'клип',
     },
     canvasNote:
-      'Кадр и GIF снимаются через Canvas: без CORS-заголовков у видео canvas становится «грязным» и отдаёт ошибку <code>canvas-failed</code>, поэтому у элемента стоит <code>crossorigin="anonymous"</code>. Запись идёт через <code>MediaRecorder</code> из <code>video.captureStream()</code>; если видео на паузе, кадры в клипе могут повторяться — это ответственность родителя. GIF — настоящий <code>image/gif</code> с палитрой 3-3-2 и задержкой <code>max(2, round(100 / fps))</code> сотых секунды: 2 секунды при 10 к/с. На сервере методы отклоняются с кодом <code>unsupported</code>.',
+      'Кадр и GIF снимаются через Canvas: без CORS-заголовков у видео canvas становится «грязным» и отдаёт ошибку <code>canvas-failed</code>, поэтому у элемента стоит <code>crossorigin="anonymous"</code>. Запись идёт через <code>MediaRecorder</code> из <code>video.captureStream()</code>; если видео на паузе, кадры в клипе могут повторяться — это ответственность родителя. GIF — настоящий <code>image/gif</code> с палитрой 3-3-2 и задержкой <code>max(2, round(100 / fps))</code> сотых секунды: 2 секунды при 10 к/с. На сервере методы недоступны и завершаются ошибкой с кодом <code>unsupported</code>.',
     previews: {
       frame: {
         title: 'Кадр',
@@ -135,7 +135,7 @@ export const CAPTURE_SERVICE_DEMO_COPY: Readonly<
           options:
             '<code>fps</code> (10), <code>duration</code> (3000), <code>width</code> (320), <code>loop</code> (true)',
           behavior:
-            'Собственный GIF89a: палитра 3-3-2, LZW и Netscape loop; кадры снимаются 2–15 секунд',
+            'Собственный GIF89a: палитра 3-3-2, LZW и Netscape loop; длительность — от 0,1 до 15 секунд',
         },
         {
           method: 'Ошибки',
@@ -153,7 +153,7 @@ export const CAPTURE_SERVICE_DEMO_COPY: Readonly<
           method: 'Границы',
           options: '—',
           behavior:
-            'Сам сервис — только программный API; кнопки на странице написаны в демо-приложении, а не входят в пакет. Без <code>VideoService</code>, auto-download и хранения результатов.',
+            'Сам сервис — только программный API; кнопки на странице написаны в демо-приложении, а не входят в пакет. Без <code>VideoService</code>, автоматического скачивания и хранения результатов.',
         },
       ],
     },
@@ -268,7 +268,7 @@ protected async captureGif(): Promise<void> {
       clip: 'clip',
     },
     canvasNote:
-      'Frames and GIFs are captured through Canvas: without CORS headers on the video, the canvas becomes tainted and returns the <code>canvas-failed</code> error, so the element has <code>crossorigin="anonymous"</code>. Recording goes through <code>MediaRecorder</code> from <code>video.captureStream()</code>; if the video is paused, frames in the clip may repeat — that is the parent\'s responsibility. The GIF is a real <code>image/gif</code> with a 3-3-2 palette and a delay of <code>max(2, round(100 / fps))</code> hundredths of a second: 2 seconds at 10 fps. On the server, the methods reject with code <code>unsupported</code>.',
+      'Frames and GIFs are captured through Canvas: without CORS headers on the video, the canvas becomes tainted and returns the <code>canvas-failed</code> error, so the element has <code>crossorigin="anonymous"</code>. Recording goes through <code>MediaRecorder</code> from <code>video.captureStream()</code>; if the video is paused, frames in the clip may repeat — that is the parent\'s responsibility. The GIF is a real <code>image/gif</code> with a 3-3-2 palette and a delay of <code>max(2, round(100 / fps))</code> hundredths of a second: 2 seconds at 10 fps. On the server, the methods are unavailable and fail with code <code>unsupported</code>.',
     previews: {
       frame: {
         title: 'Frame',
@@ -313,7 +313,7 @@ protected async captureGif(): Promise<void> {
           options:
             '<code>fps</code> (10), <code>duration</code> (3000), <code>width</code> (320), <code>loop</code> (true)',
           behavior:
-            'A custom GIF89a: 3-3-2 palette, LZW, and Netscape loop; frames are captured for 2–15 seconds',
+            'A custom GIF89a: 3-3-2 palette, LZW, and Netscape loop; duration is 0.1–15 seconds',
         },
         {
           method: 'Errors',

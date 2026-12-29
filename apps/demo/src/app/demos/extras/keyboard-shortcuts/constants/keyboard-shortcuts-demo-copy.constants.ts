@@ -55,7 +55,7 @@ export const KEYBOARD_SHORTCUTS_DEMO_COPY: Readonly<
     useCases: [
       'Управлять плеером с клавиатуры: пробел — play/pause, стрелки — перемотка и громкость, F — полный экран, M — звук.',
     ],
-    hint: 'Кликните по плееру или нажмите <kbd>Tab</kbd>, затем используйте клавиши. Space переключает воспроизведение, стрелки — перемотку и громкость, <kbd>F</kbd> — полноэкранный режим, <kbd>M</kbd> — звук.',
+    hint: 'Кликните по плееру или нажмите <kbd>Tab</kbd>, затем используйте клавиши. <kbd>Space</kbd> переключает воспроизведение, стрелки — перемотку и громкость, <kbd>F</kbd> — полноэкранный режим, <kbd>M</kbd> — звук.',
     shortcutsToggle: 'Клавиши',
     stepLabel: 'Шаг',
     stepLarge: 'большой',
@@ -65,7 +65,7 @@ export const KEYBOARD_SHORTCUTS_DEMO_COPY: Readonly<
     yes: 'да',
     no: 'нет',
     secondsShort: 'с',
-    note: 'Фокус в <code>&lt;select&gt;</code> скорости не перехватывается: стрелки меняют скорость, а не громкость. Так же игнорируются <code>input</code>, <code>textarea</code>, <code>button</code>, <code>a</code> и <code>contenteditable</code>. В полноэкранном режиме демо возвращает фокус на видео — иначе F не закрыла бы режим; это забота потребителя, а не директивы.',
+    note: 'Фокус в <code>&lt;select&gt;</code> скорости не перехватывается: стрелки меняют скорость, а не громкость. Также игнорируются <code>input</code>, <code>textarea</code>, <code>button</code>, <code>a</code> и <code>contenteditable</code>. В полноэкранном режиме демо возвращает фокус на видео — иначе F не закрыла бы режим; это забота потребителя, а не директивы.',
     shortcutsTable: {
       title: 'Горячие клавиши',
       keyColumn: 'Клавиша',
@@ -77,12 +77,12 @@ export const KEYBOARD_SHORTCUTS_DEMO_COPY: Readonly<
       louderBy: 'Громче на',
       quieterBy: 'Тише на',
       fullscreen: 'Полноэкранный режим',
-      mute: 'Беззвучный режим',
+      mute: 'Переключить звук',
     },
     examples: {
       basic: {
         title: 'Базовая разметка',
-        text: 'Директива ставится на контейнер плеера. <code>tabindex="0"</code> делает его фокусируемым, а <code>preventDefault()</code> для распознанных клавиш не даёт Space и стрелкам прокручивать страницу.',
+        text: 'Директива ставится на контейнер плеера. <code>tabindex="0"</code> делает его фокусируемым, а <code>preventDefault()</code> для распознанных клавиш не даёт <kbd>Space</kbd> и стрелкам прокручивать страницу.',
       },
       handlers: {
         title: 'Обработчики через VideoService',
@@ -157,7 +157,7 @@ readonly volumeStep = computed(() => (this.largeSteps() ? 0.25 : 0.1));
     useCases: [
       'Control the player from the keyboard: Space for play/pause, arrows for seeking and volume, F for fullscreen, and M for mute.',
     ],
-    hint: 'Click the player or press <kbd>Tab</kbd>, then use the keys. Space toggles playback, the arrow keys seek and adjust volume, <kbd>F</kbd> toggles fullscreen, and <kbd>M</kbd> toggles mute.',
+    hint: 'Click the player or press <kbd>Tab</kbd>, then use the keys. <kbd>Space</kbd> toggles playback, the arrow keys seek and adjust volume, <kbd>F</kbd> toggles fullscreen, and <kbd>M</kbd> toggles mute.',
     shortcutsToggle: 'Keys',
     stepLabel: 'Step',
     stepLarge: 'large',
@@ -184,7 +184,7 @@ readonly volumeStep = computed(() => (this.largeSteps() ? 0.25 : 0.1));
     examples: {
       basic: {
         title: 'Basic markup',
-        text: 'The directive is placed on the player container. <code>tabindex="0"</code> makes it focusable, and <code>preventDefault()</code> for recognized keys keeps Space and the arrows from scrolling the page.',
+        text: 'The directive is placed on the player container. <code>tabindex="0"</code> makes it focusable, and <code>preventDefault()</code> for recognized keys keeps <kbd>Space</kbd> and the arrows from scrolling the page.',
       },
       handlers: {
         title: 'Handlers via VideoService',

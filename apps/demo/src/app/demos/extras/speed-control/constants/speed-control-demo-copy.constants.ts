@@ -38,11 +38,11 @@ export const SPEED_CONTROL_DEMO_COPY: Readonly<
     examples: {
       basic: {
         title: 'Базовая разметка',
-        text: 'Селектор принимает текущую скорость и список доступных. Компонент ничего не знает о <code>VideoService</code> и не применяет скорость сам.',
+        text: 'Компонент принимает текущую скорость и список доступных скоростей. Компонент ничего не знает о <code>VideoService</code> и не применяет скорость сам.',
       },
       apply: {
         title: 'Применение скорости через VideoService',
-        text: 'На <code>rateChange</code> родитель вызывает <code>video.setPlaybackRate()</code>. Компонент остаётся управляемым: новое значение возвращается в него через <code>video.playbackRate()</code>.',
+        text: 'На <code>rateChange</code> родитель вызывает <code>video.setPlaybackRate()</code>. Компонент не хранит значение: новая скорость приходит в него через <code>video.playbackRate()</code>.',
       },
       custom: {
         title: 'customClass и CSS-переменные',

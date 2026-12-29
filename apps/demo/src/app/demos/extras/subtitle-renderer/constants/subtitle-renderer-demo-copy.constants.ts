@@ -50,7 +50,7 @@ export const SUBTITLE_RENDERER_DEMO_COPY: Readonly<
 > = {
   ru: {
     useCases: ['Показать субтитры WebVTT.'],
-    hint: 'Дорожка статическая: 6 реплик на первые 30 секунд, среди них есть <code>NOTE</code>, многострочная реплика, HTML-тег и сущность <code>&amp;amp;</code>. Переключатели управляют <code>enabled</code> и <code>customClass</code>: «Крупный текст» меняет размер, «Кастомный стиль» — шрифт, цвет, фон и скругление через <code>--ngx-subtitle-*</code>; классы можно включать вместе.',
+    hint: 'Дорожка статическая: 6 реплик на первые 30 секунд, плюс блок <code>NOTE</code>; среди реплик — многострочная реплика, HTML-тег и сущность <code>&amp;amp;</code>. Переключатели управляют <code>enabled</code> и <code>customClass</code>: «Крупный текст» меняет размер, «Кастомный стиль» — шрифт, цвет, фон и скругление через <code>--ngx-subtitle-*</code>; классы можно включать вместе.',
     subtitlesToggle: 'Субтитры',
     largeTextToggle: 'Крупный текст',
     customStyleToggle: 'Кастомный стиль',
@@ -167,7 +167,7 @@ Sintel — короткометражный фильм Blender Foundation.
   },
   en: {
     useCases: ['Display WebVTT subtitles.'],
-    hint: 'The track is static: 6 cues for the first 30 seconds, including a <code>NOTE</code>, a multiline cue, an HTML tag, and the <code>&amp;amp;</code> entity. The toggles control <code>enabled</code> and <code>customClass</code>: "Large text" changes the size, "Custom style" changes the font, color, background, and corner radius via <code>--ngx-subtitle-*</code>; both classes can be enabled together.',
+    hint: 'The track is static: 6 cues for the first 30 seconds, plus a <code>NOTE</code> block; the cues include a multiline one, an HTML tag, and the <code>&amp;amp;</code> entity. The toggles control <code>enabled</code> and <code>customClass</code>: "Large text" changes the size, "Custom style" changes the font, color, background, and corner radius via <code>--ngx-subtitle-*</code>; both classes can be enabled together.',
     subtitlesToggle: 'Subtitles',
     largeTextToggle: 'Large text',
     customStyleToggle: 'Custom style',

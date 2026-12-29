@@ -65,20 +65,14 @@ ngx-erridyum-video/               ← корень (имя папки на ко�
 ### Граф зависимостей пакетов
 
 ```
-core (фундамент, ничего не зависит)
-  ↓
-controls (зависит от core)
-  ↓
-timeline (зависит от core)
-  ↓
-extras (зависит от core)
-  ↓
-sources (зависит от core)
-  ↓
-capture (зависит от core)
+controls ─┐
+timeline ─┤
+extras ───┼──→ core (фундамент; сам ни от кого не зависит)
+sources ──┤
+capture ──┘
 ```
 
-Каждый пакет **ссылается** на core через peerDependencies, а не включает его код.
+Все пакеты, кроме core, **ссылаются** на core через peerDependencies, а не включают его код; пакеты не зависят друг от друга.
 Установка пользователем: `npm install @erridyum/ngx-video-controls` автоматически тянет core.
 
 ### Демо-приложение
@@ -119,18 +113,23 @@ apps/demo/src/
     ├── docs/
     │   ├── pages/{docs-page,docs-index-page}/   ← страницы /docs
     │   ├── components/docs-{nav,layout,tabs}/   ← сайдбар, каркас и вкладки
-    │   └── interfaces|services|utils
+    │   ├── resolvers/                        ← загрузка индекса и страниц
+    │   ├── services/                         ← загрузка docs-content
+    │   ├── generated/                        ← сгенерированный docs-content (не править)
+    │   └── interfaces|utils
     ├── home/
     │   ├── pages/home.ts|html|scss          ← главная-витрина
     │   └── constants|interfaces
     ├── i18n/                                ← constants|guards|interfaces|services|types|utils
+    ├── services/                            ← SEO-метаданные и JSON-LD
+    ├── tokens/                              ← injection token docs-content
     └── interfaces|types|constants|utils     ← общее для нескольких мест
 ```
 
 - `apps/demo/src/app/demos/controls/play-button/` — страница и вспомогательный
   компонент `components/player-layout-demo/` (селектор внутри страницы).
 - `apps/demo/src/app/components/demo-shell` — общий каркас тела примера: заголовок,
-  пакет, селектор, описание, слот «демо» и список ответственностей кирпича.
+  пакет, селектор, список «Когда использовать» (`useCases`) и слот «демо».
 - `apps/demo/src/app/components/code-snippet` — раскрывающийся блок «Код примера»,
   общий для всех демо-страниц.
 - `apps/demo/src/app/docs/components/docs-layout` — каркас `/docs` (сайдбар + статья),
