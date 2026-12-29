@@ -111,7 +111,8 @@ Angular 22.3.0, Nx 24.2.1, ESLint 10.15, `npm audit` — 0 уязвимосте�
 - [x] **Security-джобы**: CodeQL (`javascript-typescript` и `actions`) — отдельный
       workflow `codeql.yml` на push в `master`, еженедельно и вручную; Dependabot —
       `.github/dependabot.yml` для npm и github-actions (minor/patch группами).
-      Secret scanning и push protection включаются в Settings → Code security
+      Dependabot alerts и security updates включены. Secret scanning и push protection
+      включаются в Settings → Code security
       (для публичного репозитория бесплатны); в GitLab dependency/secret scanning
       только на платном тарифе, поэтому не дублируем. `nx` и `@nx/*` исключены из
       Dependabot: набор обновляется вручную (шаг 5), иначе версии расходятся.

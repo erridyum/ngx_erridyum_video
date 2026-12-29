@@ -149,3 +149,5 @@
 - **2026-12-29** — Раздел «Ограничения»/Limitations в README перенесён сразу после «Назначение и границы ответственности» (CaptureService; Gesture и TimelinePreview уже были в этом порядке); скелет сервисного README в `docs/conventions.md` выровнен с компонентным.
 
 - **2026-12-29** — GitHub-политики: добавлены issue-формы bug/feature и `config.yml` (документация и Discussions), PR-шаблон с чек-листом и `SECURITY.md`; в репозитории включены GitHub Discussions и private vulnerability reporting. Пункт «Шаблоны и политики GitHub» закрыт.
+
+- **2026-12-29** — Включены Dependabot vulnerability alerts и Dependabot security updates: исправления уязвимых зависимостей теперь приходят автоматическими PR, которые проверяет CI.
