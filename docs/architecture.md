@@ -24,8 +24,8 @@
 
 1. Каждая категория кирпичей (`core`, `controls`, `timeline`, …) — отдельный
    npm-пакет; внутри пакета — независимые кирпичи.
-2. Каждый кирпич стилизуется через CSS-переменные + `customClass` (+ `ng-template`,
-   где уместно).
+2. Компоненты с разметкой стилизуются через CSS-переменные + `customClass`
+   (+ `ng-template`, где уместно); директивы без разметки стилей не имеют.
 3. Никаких жёстких стилей, никаких навязанных макетов.
 4. Standalone components, signals + RxJS, современный Angular.
 
@@ -279,10 +279,12 @@ projects/controls/src/
 
 ### Документация кирпичей
 
-Каждый кирпич должен иметь свой `README.md`: у компонентов — в его папке рядом с
-исходником, у сервисов — в подпапке `services/<имя>/README.md` (имя подпапки
-задаёт id кирпича в документации). В README — назначение, API/Inputs/Outputs,
-CSS-переменные и пример использования, если они есть. README пакета — точка
+Каждый кирпич должен иметь свой `README.md` (исключение — `VideoDirective`:
+отдельного README нет, он описан в README `VideoService` и пакета `core`): у
+компонентов — в его папке рядом с исходником, у сервисов — в подпапке
+`services/<имя>/README.md` (имя подпапки задаёт id кирпича в документации). В
+README — назначение, API/Inputs/Outputs, CSS-переменные и пример использования,
+если они есть. README пакета — точка
 входа: краткое описание, таблица кирпичей и ссылки на их README. На npm
 отображается только README пакета, поэтому ссылки на README кирпичей остаются
 относительными в репозитории и переписываются в абсолютные адреса сайта
@@ -383,7 +385,7 @@ CSS-переменные и пример использования, если о
 
 **Что умеет:** Подключение потокового видео (HLS/DASH).
 **За что отвечает:** `HlsSourceDirective` (`[ngxHlsSource]`) доставляет HLS-манифест в `<video>`. В браузере с MSE он динамически импортирует `hls.js`, создаёт экземпляр, привязывает его к элементу и загружает манифест; без MSE (iOS Safari) `hls.js` не загружается, а URL выставляется в `video.src` (native HLS); если MSE есть, но `Hls.isSupported()` вернул `false`, используется native HLS, а при его недоступности эмитится `source-not-supported`. После `MANIFEST_PARSED` директива отдаёт `levelsChange` (уровни как `QualityInterface`, без «auto»), применяет Input `level` (`id` уровня, `null` — auto) и запускает `video.play()` при `autoplay`; на `LEVEL_SWITCHED` эмитит `levelChange` (`null` — автоматический выбор). Фатальные ошибки hls.js, неподдерживаемый браузер и заблокированный autoplay нормализуются в `VideoError` с кодами `network`, `decode`, `source-not-supported`, `playback-blocked`, `unknown`; нефатальные ошибки и автоматический recover отсутствуют. Смена URL и `enabled = false` полностью пересоздают или очищают источник (`hls.destroy()`, снятие слушателей, `removeAttribute('src')` и `video.load()`); от гонок защищает токен поколения, очистка выполняется в `DestroyRef`. Динамический импорт библиотеки идёт только в браузере через `isPlatformBrowser`, поэтому SSR не трогает DOM и не тянет `hls.js`.
-**DashSourceDirective** (`[ngxDashSource]`) доставляет DASH-манифест в `<video>` через `dashjs`: библиотека динамически импортируется только в браузере, native fallback отсутствует — DASH играется исключительно через MSE. После `STREAM_INITIALIZED` директива мапит `getRepresentationsByType('video')` в `QualityInterface` (без «auto»), эмитит `levelsChange`, применяет Input `level` (`id` уровня, `null` — ABR auto) через `setRepresentationForTypeByIndex` с предварительным выключением `streaming.abr.autoSwitchBitrate.video`, а при `autoplay` вызывает `video.play()`. На `QUALITY_CHANGE_RENDERED` эмитится `levelChange` — фактически отрисованный уровень; в auto-режиме это `null` по внутреннему флагу, а не по индексу. Терминальные ошибки dash.js нормализуются в `VideoError` (`network`, `decode`, `source-not-supported`, `unknown`), ошибка парсинга субтитров игнорируется, `PLAYBACK_NOT_ALLOWED` и отказ `video.play()` дают `playback-blocked` без дублей; автоматического recover нет. Без `MediaSource` или при `dashjs.supportsMediaSource() === false` эмитится `source-not-supported`. Смена URL и `enabled = false` пересоздают или очищают источник (`player.reset()`, `player.destroy()`, `removeAttribute('src')` и `video.load()`), уровни сбрасываются, гонки отсекает токен поколения, очистка выполняется в `DestroyRef`.
+**DashSourceDirective** (`[ngxDashSource]`) доставляет DASH-манифест в `<video>` через `dashjs`: библиотека динамически импортируется только в браузере, native fallback отсутствует — DASH играется исключительно через MSE. После `STREAM_INITIALIZED` директива мапит `getRepresentationsByType('video')` в `QualityInterface` (без «auto»), эмитит `levelsChange`, применяет Input `level` (`id` уровня, `null` — ABR auto) через `setRepresentationForTypeByIndex` с предварительным выключением `streaming.abr.autoSwitchBitrate.video`, а при `autoplay` вызывает `video.play()`. На `QUALITY_CHANGE_RENDERED` эмитится `levelChange`: в ручном режиме — фактически отрисованный уровень, в auto-режиме — `null` по внутреннему флагу, а не по индексу. Терминальные ошибки dash.js нормализуются в `VideoError` (`network`, `decode`, `source-not-supported`, `unknown`), ошибка парсинга субтитров игнорируется, `PLAYBACK_NOT_ALLOWED` и отказ `video.play()` дают `playback-blocked` без дублей; автоматического recover нет. Без `MediaSource` или при `dashjs.supportsMediaSource() === false` эмитится `source-not-supported`. Смена URL и `enabled = false` пересоздают или очищают источник (`player.reset()`, `player.destroy()`, `removeAttribute('src')` и `video.load()`), уровни сбрасываются, гонки отсекает токен поколения, очистка выполняется в `DestroyRef`.
 
 ### 19. QualitySwitcherComponent
 

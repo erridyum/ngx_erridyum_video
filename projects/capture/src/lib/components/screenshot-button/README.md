@@ -56,7 +56,7 @@ export class PlayerComponent {
   protected readonly videoElement = computed(() => this.videoRef()?.nativeElement ?? null);
 
   protected onCapture(blob: Blob): void {
-    // Blob уже готов, скачивание (если включено) уже запущено.
+    // Blob готов; скачивание (если включено) запускается сразу после этого Output.
     console.log(blob.type, blob.size);
   }
 
@@ -66,9 +66,9 @@ export class PlayerComponent {
 }
 ```
 
-`crossorigin="anonymous"` обязателен, если видео приходит с другого origin без
-CORS-заголовков: иначе Canvas станет «грязным» и `CaptureService` отдаст
-`canvas-failed`.
+Для видео с другого origin нужны оба условия: сервер отдаёт CORS-заголовки, а у
+`<video>` стоит `crossorigin="anonymous"`. Без заголовков запрос не пройдёт, без
+атрибута Canvas станет «грязным» и `CaptureService` отдаст `canvas-failed`.
 
 ## Inputs
 
@@ -93,7 +93,7 @@ CORS-заголовков: иначе Canvas станет «грязным» и 
 
 | Output         | Тип            | Описание                                                                  |
 | -------------- | -------------- | ------------------------------------------------------------------------- |
-| `capture`      | `Blob`         | Успешный кадр; скачивание (если включено) уже запущено                    |
+| `capture`      | `Blob`         | Успешный кадр; скачивание (если включено) запускается после Output        |
 | `captureError` | `CaptureError` | Ошибка захвата; кнопка снова активна, исключение наружу не пробрасывается |
 
 Output называется `captureError`, а не `error`: имя `error` конфликтует с

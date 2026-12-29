@@ -38,6 +38,7 @@ npm install @erridyum/ngx-video-capture
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { VideoDirective, VideoService } from '@erridyum/ngx-video-core';
 import { CaptureService } from '@erridyum/ngx-video-capture';
+import type { ClipRecording } from '@erridyum/ngx-video-capture';
 
 @Component({
   selector: 'app-player',

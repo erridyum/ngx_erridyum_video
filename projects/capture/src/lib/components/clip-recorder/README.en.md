@@ -1,9 +1,9 @@
 # ClipRecorder
 
 Clip recording UI for an already playing `<video>`. On click it calls
-`CaptureService.recordClip()`, owns the resulting `ClipRecording`, shows the timer
-and the `maxDuration` limit, and hands the finished `Blob` out through the
-`recordStop` output. It does not control the player and does not download files.
+`CaptureService.recordClip()`, owns the resulting `ClipRecording`, shows the timer,
+automatically stops recording at `maxDuration`, and hands the finished `Blob` out
+through the `recordStop` output. It does not control the player and does not download files.
 
 Selector: `ngx-clip-recorder`.
 
@@ -160,9 +160,11 @@ interface CaptureError {
 - after an error the buttons are available again, and the exception is not
   propagated outside.
 
-Current codes: `unsupported` (no API or the server), `recording-failed`
-(unsupported MIME, `captureStream()` refusal, empty recording, `MediaRecorder`
-error), and `aborted` (recording cancelled on component destruction). The UI gets
+The codes that arrive in `recordError`: `unsupported` (no API or the server) and
+`recording-failed` (unsupported MIME, `captureStream()` refusal, empty recording,
+`MediaRecorder` error). The `aborted` code belongs to `ClipRecording.stop()` after
+`cancel()`, but the component calls `cancel()` only on destruction and emits no
+outputs after that, so it never arrives in `recordError`. The UI gets
 the message by code from the `NGX_VIDEO_I18N` dictionary (`capture.errors`); for
 setup, see the [package README](../../../../README.md#localization). On destruction
 the component clears the interval, calls `cancel()` on the active recording, and
@@ -261,7 +263,7 @@ template is rendered in its place; sizes and colors are up to your styles.
 At module top level there is no `window`, `document`, or `MediaRecorder`.
 `setInterval` is created only in the click handler, so creating the component on
 the server does not crash. The recording itself is unavailable on the server: in
-this case `recordClip()` returns a `CaptureError` with the `unsupported` code — the
+this case `recordClip()` throws a `CaptureError` with the `unsupported` code — the
 component passes it to `recordError` and does not throw the exception.
 
 ---

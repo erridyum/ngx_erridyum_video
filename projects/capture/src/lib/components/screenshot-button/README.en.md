@@ -58,7 +58,7 @@ export class PlayerComponent {
   protected readonly videoElement = computed(() => this.videoRef()?.nativeElement ?? null);
 
   protected onCapture(blob: Blob): void {
-    // The Blob is ready and the download (if enabled) has already started.
+    // The Blob is ready; the download (if enabled) starts right after this output.
     console.log(blob.type, blob.size);
   }
 
@@ -68,9 +68,10 @@ export class PlayerComponent {
 }
 ```
 
-`crossorigin="anonymous"` is mandatory if the video comes from another origin
-without CORS headers: otherwise Canvas becomes tainted and `CaptureService`
-returns `canvas-failed`.
+A video from another origin requires both: CORS headers on the server and
+`crossorigin="anonymous"` on `<video>`. Without the headers the request fails;
+without the attribute Canvas becomes tainted and `CaptureService` returns
+`canvas-failed`.
 
 ## Inputs
 
@@ -96,7 +97,7 @@ WebP.
 
 | Output         | Type           | Description                                                              |
 | -------------- | -------------- | ------------------------------------------------------------------------ |
-| `capture`      | `Blob`         | Successful frame; the download (if enabled) has already started          |
+| `capture`      | `Blob`         | Successful frame; the download (if enabled) starts after this output     |
 | `captureError` | `CaptureError` | Capture error; the button is active again, the exception is not rethrown |
 
 The output is named `captureError`, not `error`: the name `error` conflicts with

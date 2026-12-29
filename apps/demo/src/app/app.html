@@ -1,4 +1,6 @@
-<a class="skip-link" href="#main">{{ i18n.t('skipToContent') }}</a>
+<a class="skip-link" href="#main" (click)="skipToMain($event)"
+  >{{ i18n.t('skipToContent') }}</a
+>
 
 <header class="app-bar">
   <a class="app-bar__brand" [routerLink]="i18n.homeLink()"

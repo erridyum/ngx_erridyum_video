@@ -81,7 +81,7 @@ The directive and the component have different `levelChange` contracts:
 
 - `QualitySwitcherComponent.levelChange` — `string | null`, the selected `id`;
 - `HlsSourceDirective.levelChange` (and DASH) — `QualityInterface | null`, the
-  actually selected level.
+  selected level (`null` in automatic mode).
 
 So it is convenient to keep two signals in the parent: `level` (`string | null`)
 for the component and the directive input, and `currentLevel`
@@ -130,9 +130,10 @@ from the `levelChange` of the source directive.
   (`levels`, `level`) does not trigger outputs.
 - On `change`, the value `''` becomes `null`, and any other value becomes the `id`
   as a string.
-- `level` and `levels` are inputs, so the displayed value is always determined by
-  the parent. If the parent does not apply the emitted `id`, the select remains
-  controlled by the input signal.
+- `level` and `levels` are inputs, so the displayed options and marked item are
+  computed from them. After `change`, the parent must apply the selected `id` and
+  update `level`; if it does not, the input stays unchanged and the select may show
+  the user's choice until the next input change.
 
 ## CSS variables
 

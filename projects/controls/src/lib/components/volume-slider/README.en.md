@@ -55,7 +55,7 @@ import { VolumeSliderComponent } from '@erridyum/ngx-video-controls';
   slider keeps showing `volume`, not `0`: the sound state lives in a separate
   button.
 - Internally it uses the `clamp` utility exported by the package. Its behavior:
-  for `NaN` and `Infinity`, the minimum of the range is used.
+  for `NaN`, `Infinity`, and `-Infinity`, the minimum of the range is used.
 
 No `ng-template` is provided: inside there is only the native `input[type="range"]`.
 For custom markup, a dedicated control is needed.

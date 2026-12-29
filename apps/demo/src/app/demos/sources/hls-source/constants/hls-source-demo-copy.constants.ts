@@ -99,7 +99,7 @@ export const HLS_SOURCE_DEMO_COPY: Readonly<Record<Locale, HlsSourceDemoCopy>> =
         level: 'level',
       },
       errorCodeLabel: 'code:',
-      note: 'Директива не управляет интерфейсом: выпадающий список, статус и обработку ошибок рисует демо. <code>autoplay</code> применяется при следующем парсинге манифеста — переключите «Поток» выкл/вкл, чтобы применить его к уже загруженному потоку. <code>enabled = false</code> уничтожает hls.js, убирает <code>src</code> и вызывает <code>video.load()</code>. Без MSE (iOS Safari) директива не грузит hls.js, а выставляет <code>video.src</code> — уровней в этом режиме нет. На <code>&lt;video&gt;</code> имя Output <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает события без <code>code</code>.',
+      note: 'Директива не управляет интерфейсом: выпадающий список, статус и обработку ошибок рисует демо. <code>autoplay</code> применяется при следующей инициализации источника (в MSE-пути — после парсинга манифеста, в native — сразу) — переключите «Поток» выкл/вкл, чтобы применить его к уже загруженному потоку. <code>enabled = false</code> уничтожает hls.js, убирает <code>src</code> и вызывает <code>video.load()</code>. Без MSE (iOS Safari) директива не грузит hls.js, а выставляет <code>video.src</code> — уровней в этом режиме нет. На <code>&lt;video&gt;</code> имя Output <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает события без <code>code</code>.',
       capabilitiesTitle: 'Что умеет директива',
       table: {
         what: 'Что',
@@ -115,7 +115,7 @@ export const HLS_SOURCE_DEMO_COPY: Readonly<Record<Locale, HlsSourceDemoCopy>> =
           autoplay: {
             value: 'выключен, переключатель',
             behavior:
-              'запускает <code>video.play()</code> после <code>MANIFEST_PARSED</code>',
+              'запускает <code>video.play()</code> после инициализации источника (MSE — после <code>MANIFEST_PARSED</code>, native — сразу)',
           },
           enabled: {
             value: 'включено, переключатель',
@@ -146,7 +146,7 @@ export const HLS_SOURCE_DEMO_COPY: Readonly<Record<Locale, HlsSourceDemoCopy>> =
         },
         levels: {
           title: 'Уровни и выбор качества',
-          text: '<code>levelsChange</code> приносит уровни без «auto», а <code>levelChange</code> сообщает фактический уровень. Значение выпадающего списка — <code>id</code> уровня; «Auto» — это <code>null</code>.',
+          text: '<code>levelsChange</code> приносит уровни без «auto», а <code>levelChange</code> сообщает фактический уровень в ручном режиме и <code>null</code> в автоматическом. Значение выпадающего списка — <code>id</code> уровня; «Auto» — это <code>null</code>.',
         },
         errors: {
           title: 'Ошибки, autoplay и SSR',
@@ -260,7 +260,7 @@ protected onError(error: VideoError | Event): void {
         level: 'level',
       },
       errorCodeLabel: 'code:',
-      note: 'The directive does not manage the interface: the demo renders the dropdown, status, and error handling. <code>autoplay</code> takes effect the next time the manifest is parsed — toggle "Stream" off and on to apply it to an already loaded stream. <code>enabled = false</code> destroys hls.js, removes <code>src</code>, and calls <code>video.load()</code>. Without MSE (iOS Safari), the directive does not load hls.js and sets <code>video.src</code> instead — there are no levels in this mode. On <code>&lt;video&gt;</code>, the Output named <code>error</code> matches the native event, so the demo ignores events without <code>code</code>.',
+      note: 'The directive does not manage the interface: the demo renders the dropdown, status, and error handling. <code>autoplay</code> takes effect the next time the source is initialized (in the MSE path after the manifest is parsed, in native mode immediately) — toggle "Stream" off and on to apply it to an already loaded stream. <code>enabled = false</code> destroys hls.js, removes <code>src</code>, and calls <code>video.load()</code>. Without MSE (iOS Safari), the directive does not load hls.js and sets <code>video.src</code> instead — there are no levels in this mode. On <code>&lt;video&gt;</code>, the Output named <code>error</code> matches the native event, so the demo ignores events without <code>code</code>.',
       capabilitiesTitle: 'What the directive can do',
       table: {
         what: 'What',
@@ -276,7 +276,7 @@ protected onError(error: VideoError | Event): void {
           autoplay: {
             value: 'off, toggle',
             behavior:
-              'starts <code>video.play()</code> after <code>MANIFEST_PARSED</code>',
+              'starts <code>video.play()</code> after source initialization (MSE — after <code>MANIFEST_PARSED</code>, native — immediately)',
           },
           enabled: {
             value: 'on, toggle',
@@ -309,7 +309,7 @@ protected onError(error: VideoError | Event): void {
         },
         levels: {
           title: 'Levels and quality selection',
-          text: '<code>levelsChange</code> delivers the levels without "auto", and <code>levelChange</code> reports the actual level. The dropdown value is the level <code>id</code>; "Auto" means <code>null</code>.',
+          text: '<code>levelsChange</code> delivers the levels without "auto", and <code>levelChange</code> reports the actual level in manual mode and <code>null</code> in automatic mode. The dropdown value is the level <code>id</code>; "Auto" means <code>null</code>.',
         },
         errors: {
           title: 'Errors, autoplay, and SSR',

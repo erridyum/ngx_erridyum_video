@@ -164,8 +164,10 @@ icon; container size and colors are still set by CSS variables.
 
 ## SSR
 
-The component does not touch DOM APIs: the template contains only bindings and
-SVG, so it renders safely on the server along with the rest of the player.
+The component does not use `window`, `document`, or media APIs; its only DOM
+access is synchronizing host classes through `ElementRef` in `effect()`. The
+template contains only bindings and SVG, so it renders safely on the server along
+with the rest of the player.
 
 ---
 

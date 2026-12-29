@@ -67,7 +67,7 @@ export class SpeedControlComponent {
   /**
    * Выбранная скорость.
    *
-   * Эмитится на нативное событие `change`; решение о применении принимает
+   * Эмитится при нативном событии `change`; решение о применении принимает
    * родитель.
    */
   readonly rateChange = output<number>();

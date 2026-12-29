@@ -69,9 +69,11 @@ it emits `play`, and the parent starts playback.
 
 ## Styling
 
-The items expose CSS variables with defaults in `:host` and a
+The components expose CSS variables with defaults in `:host` and a
 `customClass` input that is applied to the host element. The look is overridden
-with regular scoped component styles — no `::ng-deep`.
+with regular scoped component styles — no `::ng-deep`. The `GestureDirective` and
+`KeyboardShortcutsDirective` directives render no markup and have no `customClass`
+or CSS variables.
 
 ```scss
 ngx-click-to-play-overlay {
@@ -85,7 +87,7 @@ ngx-click-to-play-overlay {
 <ngx-click-to-play-overlay customClass="my-overlay" [state]="video.state()" (play)="video.play()" />
 ```
 
-See each item's README for the full variables table.
+See the README of each component with CSS variables for its full table.
 
 ## Localization
 

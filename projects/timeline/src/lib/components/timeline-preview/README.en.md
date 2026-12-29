@@ -81,7 +81,7 @@ Key implementation details:
 
 - the hidden video is created lazily and removed when the component is destroyed;
 - seek requests do not run in parallel: a new hover replaces the pending one;
-- a repeated seek to a nearby point (less than 0.2 s) is skipped;
+- a repeated seek to a nearby point (less than 0.2 s) is skipped when a frame is already available;
 - when `enabled = false`, the video is stopped, `src` is cleared and the element
   is removed — the load disappears completely;
 - when `src`/`previewSrc` changes, the old video is released and a new one is
@@ -144,10 +144,10 @@ Through `customClass` — the class is applied to the **host element**
 
 ## SSR
 
-The hidden video and canvas are created only in the browser
-(`isPlatformBrowser`). On the server an empty/temporary block without DOM APIs is
-rendered. `customClass` is synchronized via `ElementRef`, as in the other
-components.
+The hidden `<video>` is created only in the browser (`isPlatformBrowser`). The
+`<canvas>` and placeholder are rendered by the template on the server as well,
+but the frame is drawn into the canvas only in the browser. `customClass` is
+synchronized via `ElementRef`, as in the other components.
 
 ---
 

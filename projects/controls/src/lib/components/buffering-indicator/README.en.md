@@ -14,7 +14,7 @@ Selector: `ngx-buffering-indicator`.
 ## Purpose and responsibilities
 
 - shows the indicator only when `state === 'buffering'`;
-- can delay its appearance via `delay` so short gaps do not flicker;
+- can delay its appearance via `delay` so brief buffering stalls do not cause flicker;
 - provides `role="status"` and hidden text from the dictionary for screen readers;
 - replaces the visual spinner via `indicatorTemplate`.
 
@@ -191,7 +191,8 @@ can fill it entirely (`width/height: 100%`).
 
 The delay timer is created only in the browser (`isPlatformBrowser`); on the
 server the indicator is rendered immediately based on state. The animation is
-pure CSS, and the component does not use the DOM API.
+pure CSS. The only DOM access is synchronizing host classes through `ElementRef`
+in `effect()`.
 
 ---
 

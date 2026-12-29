@@ -19,8 +19,8 @@ Selector: `[ngxDashSource]`.
 - after `STREAM_INITIALIZED`, maps video representations to `QualityInterface[]`
   and emits `levelsChange`;
 - applies the `level` input (level `id`, `null` — automatic ABR selection);
-- emits `levelChange` with the actually rendered level on
-  `QUALITY_CHANGE_RENDERED`;
+- emits `levelChange` on `QUALITY_CHANGE_RENDERED`: the rendered level in manual
+  mode or `null` in automatic mode;
 - with `autoplay`, calls `video.play()` and converts a browser refusal into
   `playback-blocked`;
 - converts terminal dash.js errors, an unsupported browser, and blocked autoplay
@@ -35,7 +35,7 @@ Selector: `[ngxDashSource]`.
 import { DashSourceDirective } from '@erridyum/ngx-video-sources';
 ```
 
-## Installation of `dashjs`
+## Installing `dashjs`
 
 `dashjs` is a peer dependency of the package and does not end up in the build:
 
@@ -121,8 +121,9 @@ When the source changes and when `enabled = false`, the levels are reset:
 `levelsChange` receives an empty array, and `levelChange` — `null` (if there were
 levels). Nothing is emitted when the directive is destroyed.
 
-`levelChange` arrives on `QUALITY_CHANGE_RENDERED`, that is, it reports the
-already rendered level. On a manual switch, dash.js first finishes playing the
+`levelChange` arrives on `QUALITY_CHANGE_RENDERED`: in manual mode it reports the
+already rendered level, in automatic mode it is `null`. On a manual switch,
+dash.js first finishes playing the
 buffered segments, so the actual level may lag behind the one selected in the
 interface. This is dash.js behavior, not directive latency.
 

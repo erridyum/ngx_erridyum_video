@@ -2,7 +2,8 @@
 
 Готовые контролы для плеера `ngx-erridyum-video`. Каждый компонент самостоятелен:
 состояние приходит через Inputs, действия уходят через Outputs, а внешний вид
-настраивается CSS-переменными, `customClass` и `ng-template`.
+настраивается CSS-переменными и `customClass`; часть компонентов поддерживает
+`ng-template`.
 
 Пакет **не управляет** медиа-элементом и **не знает** о `VideoService`: связывание
 делает родительский компонент. Поэтому один и тот же контрол работает и с `core`,
@@ -201,6 +202,10 @@ export class PlayerComponent {
   transition: opacity 0.2s ease;
 }
 
+.player__spacer {
+  flex: 1;
+}
+
 .player:hover .player__bar,
 .player:focus-within .player__bar,
 .player--show-controls .player__bar {
@@ -261,7 +266,7 @@ clamp(value: number, min: number, max: number): number;
   хост-элемента: раскладка, рамка, отступы, повышение специфичности.
 
 Если одна и та же переменная задана в обоих местах, сработает более специфичный
-селектор: `.my-button` переопределит `ngx-play-button`, а остальные переменные с
+правило: `.my-button` переопределит `ngx-play-button`, а остальные переменные с
 элемента продолжат действовать. Это обычный каскад CSS, конфликта нет.
 `border`/`padding` из `customClass` применяются к хосту, а не к внутренней
 разметке компонента.

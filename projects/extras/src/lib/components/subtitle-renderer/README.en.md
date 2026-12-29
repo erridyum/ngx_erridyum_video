@@ -183,7 +183,7 @@ both classes.
 - The component does not manage focus and does not add `tabindex`, `role` or
   `aria-live`: a cue change must not be announced automatically by a screen
   reader.
-- Subtitles are decorative for interaction: `pointer-events: none` on the host
+- Subtitles do not intercept interaction: `pointer-events: none` on the host
   ensures clicks and gestures reach the video and the controls.
 - All text styling is inherited from CSS variables, so contrast and size can
   be adjusted to the consumer's interface.

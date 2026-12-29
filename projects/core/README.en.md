@@ -16,7 +16,7 @@ and control over it.
 | `VideoService`                               | Keeps the video state and controls it: time, volume, playback, errors. Available as signals and Observables.  | [README](src/lib/services/video-service/README.md) |
 | `VideoDirective` (`[ngxVideo]`)              | Connects a `<video>` element to the service. Usually, attaching the directive to the element is all you need. | —                                                  |
 | `VideoState`, `VideoError`, `VideoErrorCode` | State and error types.                                                                                        | —                                                  |
-| `QualityInterface`                           | Describes a quality level for HLS/DASH streams; used by the `sources` package and the quality selector.       | —                                                  |
+| `QualityInterface`                           | Describes a quality level for HLS/DASH streams; used by the `sources` package and the quality switcher.       | —                                                  |
 | `formatTime`                                 | Turns seconds into `mm:ss` or `h:mm:ss`.                                                                      | —                                                  |
 | `NGX_VIDEO_I18N`, `NgxVideoI18n`             | Shared dictionary of user-facing strings, its type, and the `provideNgxVideoI18n` provider.                   | [Localization](#localization)                      |
 
@@ -100,7 +100,7 @@ interface QualityInterface {
 ```
 
 `QualityInterface` is a shared type for the `sources` package (HLS/DASH and
-quality selection). `VideoService` itself does not keep quality levels.
+the quality switcher). `VideoService` itself does not keep quality levels.
 
 ### `formatTime` utility
 

@@ -120,7 +120,7 @@ export const SCREENSHOT_BUTTON_DEMO_COPY: Readonly<
         },
         {
           what: 'Output <code>capture</code>',
-          how: 'Готовый <code>Blob</code>; скачивание при <code>download = true</code> уже запущено',
+          how: 'Готовый <code>Blob</code>; скачивание при <code>download = true</code> запускается после Output',
         },
         {
           what: 'Скачивание',
@@ -170,7 +170,7 @@ export class PlayerComponent {
   );
 
   protected onCapture(blob: Blob): void {
-    // Blob уже готов, скачивание по умолчанию уже запущено.
+    // Blob готов; скачивание по умолчанию запускается после этого Output.
     console.log(blob.type, blob.size);
   }
 }`,
@@ -304,7 +304,7 @@ protected onError(error: CaptureError): void {
         },
         {
           what: 'Output <code>capture</code>',
-          how: 'A ready <code>Blob</code>; the download with <code>download = true</code> has already started',
+          how: 'A ready <code>Blob</code>; the download with <code>download = true</code> starts after this output',
         },
         {
           what: 'Download',
@@ -354,7 +354,7 @@ export class PlayerComponent {
   );
 
   protected onCapture(blob: Blob): void {
-    // The Blob is ready; the default download has already started.
+    // The Blob is ready; the default download starts right after this output.
     console.log(blob.type, blob.size);
   }
 }`,

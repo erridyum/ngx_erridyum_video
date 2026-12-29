@@ -69,9 +69,11 @@ export class PlayerComponent {
 
 ## Стилизация
 
-У элементов есть CSS-переменные с дефолтами в `:host` и Input `customClass`,
+У компонентов есть CSS-переменные с дефолтами в `:host` и Input `customClass`,
 который вешается на хост-элемент. Оформление переопределяется обычными
-scoped-стилями компонента — без `::ng-deep`.
+scoped-стилями компонента — без `::ng-deep`. Директивы `GestureDirective` и
+`KeyboardShortcutsDirective` не рендерят разметку и не имеют `customClass` и
+CSS-переменных.
 
 ```scss
 ngx-click-to-play-overlay {
@@ -85,7 +87,7 @@ ngx-click-to-play-overlay {
 <ngx-click-to-play-overlay customClass="my-overlay" [state]="video.state()" (play)="video.play()" />
 ```
 
-Подробная таблица переменных — в README каждого элемента.
+Подробные таблицы переменных — в README компонентов, у которых они есть.
 
 ## Локализация
 

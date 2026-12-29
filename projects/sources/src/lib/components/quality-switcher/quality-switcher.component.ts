@@ -77,7 +77,7 @@ export class QualitySwitcherComponent {
   /**
    * Выбранный `id` уровня или `null` для Auto.
    *
-   * Эмитится на нативное событие `change`; решение о применении принимает
+   * Эмитится при нативном событии `change`; решение о применении принимает
    * родитель.
    */
   readonly levelChange = output<string | null>();

@@ -13,6 +13,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 
+import { DEMO_GROUPS } from '../../../constants/demo-groups.constants';
 import { SITE_BASE, SITE_NAME } from '../../../constants/site.constants';
 import { LocaleService } from '../../../i18n/services/locale.service';
 import { SeoService } from '../../../services/seo.service';
@@ -104,16 +105,21 @@ export class DocsPage {
       const base = `/${locale}/docs`;
       const brick = this.brick();
       const pkg = this.pkg();
+      const pkgTitle =
+        DEMO_GROUPS.find((group) => group.id === pkg)?.title ?? pkg;
       const breadcrumbs = [
         { name: this.i18n.t('navHome'), path: `/${locale}` },
         { name: this.i18n.t('docsTitle'), path: base },
       ];
 
       if (brick) {
-        breadcrumbs.push({ name: pkg, path: `${base}/${pkg}` });
-        breadcrumbs.push({ name: doc.title, path: `${base}/${pkg}/${brick}` });
+        breadcrumbs.push({ name: pkgTitle, path: `${base}/${pkg}` });
+        breadcrumbs.push({
+          name: `${doc.title} ${this.i18n.t('api')}`,
+          path: `${base}/${pkg}/${brick}/api`,
+        });
       } else {
-        breadcrumbs.push({ name: doc.title, path: `${base}/${pkg}` });
+        breadcrumbs.push({ name: pkgTitle, path: `${base}/${pkg}` });
       }
 
       this.seo.apply({

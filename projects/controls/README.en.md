@@ -2,7 +2,8 @@
 
 Ready-made controls for the `ngx-erridyum-video` player. Each component is self-contained:
 state comes in through inputs, actions go out through outputs, and appearance is
-customized with CSS variables, `customClass`, and `ng-template`.
+customized with CSS variables and `customClass`; some components also support
+`ng-template`.
 
 The package **does not control** the media element and **knows nothing** about
 `VideoService`: the parent component does the wiring. That is why the same control
@@ -200,6 +201,10 @@ export class PlayerComponent {
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
   opacity: 0;
   transition: opacity 0.2s ease;
+}
+
+.player__spacer {
+  flex: 1;
 }
 
 .player:hover .player__bar,

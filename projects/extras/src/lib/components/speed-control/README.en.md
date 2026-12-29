@@ -78,15 +78,18 @@ support, and syncing with the service are the parent's responsibility.
   removed: a repeated rate does not create a second option.
 - Only positive finite numbers from `rates`, such as `0.5`, `1.5`, or `2`, appear
   in the list. Such rates can be displayed and applied.
-- If `playbackRate` is missing from `rates`, it is appended to the end of the
-  list. So the select never shows an empty value because the current rate is
-  missing from the available ones.
+- If `playbackRate` is a positive finite number and is missing from `rates`, it is
+  appended to the end of the list. With an invalid `playbackRate` only valid
+  `rates` remain, the first available item is selected, and if there are no valid
+  items the list stays empty.
 - Option labels are `0.5x`, `1x`, `1.5x`, `2x`: a number and the `x` suffix.
 - The value is read from the native `change` event and converted via `Number`.
   A finite positive number is emitted.
-- The component does not store the selected value: the displayed rate is
-  determined by the `playbackRate` input. If the parent does not apply the
-  emitted value, the select stays under the control of the input signal.
+- The component does not store the selected value and does not force the
+  displayed selection back: the displayed options and marked item are computed
+  from `playbackRate` and `rates`. After `change`, the parent must apply the value
+  and update `playbackRate`; if it does not, the input stays unchanged and the
+  select may show the user's choice until the next input change.
 
 ## Rate list
 
@@ -174,8 +177,9 @@ classes.
   `--ngx-speed-focus-color`.
 - With `prefers-reduced-motion: reduce`, the border and background transition is
   disabled.
-- The select always has a selected option: the current rate is added to the list
-  even if it is not among `rates`.
+- With a valid `playbackRate` it is in the list and selected; with an invalid
+  value the first available item is selected, and an empty list has no selected
+  item.
 
 ## SSR
 

@@ -8,7 +8,6 @@ import type { Locale } from '../types/locale.type';
  */
 export const UI_STRINGS = {
   ru: {
-    siteName: 'ngx-erridyum-video',
     siteDescription:
       'Angular-библиотеки для видео-плеера: состояние, контролы, таймлайн, HLS/DASH, жесты, субтитры и захват видео.',
     skipToContent: 'Перейти к содержимому',
@@ -26,9 +25,6 @@ export const UI_STRINGS = {
     liveDemo: 'Демо',
     selector: 'Селектор',
     whenToUse: 'Когда использовать',
-    demosTitle: 'ngx-erridyum-video — примеры',
-    demosSubtitle:
-      'Компоненты, директивы и сервисы ngx-erridyum-video: у каждого — рабочий пример и API-справка, собранная из README.',
     docsTitle: 'Документация',
     docsSubtitle:
       'Обзоры пакетов и API-справка входящих в них компонентов, директив и сервисов. Страницы собираются из README на этапе сборки сайта.',
@@ -42,7 +38,6 @@ export const UI_STRINGS = {
     footerCopyright: '© 2026 ngx-erridyum-video · MIT',
   },
   en: {
-    siteName: 'ngx-erridyum-video',
     siteDescription:
       'Angular libraries for a video player: state, controls, timeline, HLS/DASH, gestures, subtitles and video capture.',
     skipToContent: 'Skip to content',
@@ -60,9 +55,6 @@ export const UI_STRINGS = {
     liveDemo: 'Live demo',
     selector: 'Selector',
     whenToUse: 'When to use',
-    demosTitle: 'ngx-erridyum-video live examples',
-    demosSubtitle:
-      'Components, directives, and services of the ngx-erridyum-video ecosystem: each one has a live example and an API reference generated from its README.',
     docsTitle: 'Documentation',
     docsSubtitle:
       'Package overviews and API reference for their components, directives, and services. Pages are generated from README files at build time.',

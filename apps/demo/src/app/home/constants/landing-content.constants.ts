@@ -41,13 +41,13 @@ export const LANDING_CONTENT = {
         tag: 'composable',
         title: 'Компоненты можно брать по одному',
         description:
-          'Кнопка Play/Pause, громкость, таймлайн, оверлеи и субтитры — отдельные компоненты. Они не зависят от core: вы передаёте им состояние и обрабатываете действия. Поэтому можно взять только нужное и расставить в любом порядке.',
+          'Кнопка Play/Pause, громкость, таймлайн, оверлеи и субтитры — отдельные компоненты. Они не управляют медиа и не знают о VideoService: вы передаёте им состояние и обрабатываете действия. Поэтому можно взять только нужное и расставить в любом порядке.',
       },
       {
         tag: 'styling',
         title: 'Ваш дизайн, а не наш',
         description:
-          'Цвета, размеры и другие стили вынесены в CSS-переменные, их можно переопределить под свой проект. На корневой элемент можно добавить свой класс, а внутреннюю разметку заменить своим шаблоном. Компоненты не навязывают свой вид.',
+          'Цвета, размеры и другие стили вынесены в CSS-переменные, их можно переопределить под свой проект. На корневой элемент можно добавить свой класс, а у части компонентов внутреннюю разметку можно заменить своим шаблоном. Компоненты не навязывают свой вид.',
       },
       {
         tag: 'a11y',
@@ -80,7 +80,8 @@ export const LANDING_CONTENT = {
       extras:
         'Оверлей первого запуска, ошибки, скорость, клавиатура, жесты и WebVTT-субтитры.',
       sources: 'HLS через hls.js, DASH через dash.js и переключатель качества.',
-      capture: 'Скриншот, запись клипа и GIF без UI и лишних зависимостей.',
+      capture:
+        'Скриншот, запись клипа и GIF: сервис CaptureService и готовые кнопки без лишних зависимостей.',
     },
     docsLink: 'Документация',
     quickStartTitle: 'Быстрый старт',
@@ -128,13 +129,13 @@ export const LANDING_CONTENT = {
         tag: 'composable',
         title: 'Take only the components you need',
         description:
-          'Play/pause, volume, timeline, overlays, and subtitles are separate components. They do not depend on core: you pass in the state and handle their events. Take only what you need and arrange it however you like.',
+          'Play/pause, volume, timeline, overlays, and subtitles are separate components. They do not control media and know nothing about VideoService: you pass in the state and handle their events. Take only what you need and arrange it however you like.',
       },
       {
         tag: 'styling',
         title: 'Your design, not ours',
         description:
-          'Colors, sizes, and other styles are exposed as CSS variables you can override for your project. Add your own class to the host element, or replace the inner markup with your own template. The components do not force their look on you.',
+          'Colors, sizes, and other styles are exposed as CSS variables you can override for your project. Add your own class to the host element; some components also let you replace the inner markup with your own template. The components do not force their look on you.',
       },
       {
         tag: 'a11y',
@@ -169,7 +170,7 @@ export const LANDING_CONTENT = {
       sources:
         'HLS through hls.js, DASH through dash.js, and a quality switcher.',
       capture:
-        'Screenshots, clip recording, and GIFs with no UI and no extra dependencies.',
+        'Screenshots, clip recording, and GIFs: CaptureService plus ready-made buttons, with no extra dependencies.',
     },
     docsLink: 'Documentation',
     quickStartTitle: 'Quick start',

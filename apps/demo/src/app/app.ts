@@ -60,4 +60,9 @@ export class App {
     const value = (event.target as HTMLSelectElement).value;
     if (isLocale(value)) this.i18n.switchLocale(value);
   }
+
+  protected skipToMain(event: Event): void {
+    event.preventDefault();
+    this.document.getElementById('main')?.focus();
+  }
 }

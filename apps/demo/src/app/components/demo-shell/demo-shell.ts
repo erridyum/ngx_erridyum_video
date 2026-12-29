@@ -7,6 +7,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { DEMO_GROUPS } from '../../constants/demo-groups.constants';
 import { SITE_NAME } from '../../constants/site.constants';
 import { DocsLayoutComponent } from '../../docs/components/docs-layout/docs-layout';
 import { DocsTabsComponent } from '../../docs/components/docs-tabs/docs-tabs';
@@ -46,6 +47,8 @@ export class DemoShellComponent {
       const locale = this.i18n.locale();
       const base = `/${locale}/docs`;
       const { pkg, brick } = this.route;
+      const pkgTitle =
+        DEMO_GROUPS.find((group) => group.id === pkg)?.title ?? pkg;
 
       this.seo.apply({
         title: `${title} — ${SITE_NAME}`,
@@ -54,7 +57,7 @@ export class DemoShellComponent {
         breadcrumbs: [
           { name: this.i18n.t('navHome'), path: `/${locale}` },
           { name: this.i18n.t('docsTitle'), path: base },
-          { name: pkg, path: `${base}/${pkg}` },
+          { name: pkgTitle, path: `${base}/${pkg}` },
           { name: title, path: `${base}/${pkg}/${brick}` },
         ],
       });

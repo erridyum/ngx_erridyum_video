@@ -23,7 +23,7 @@ Selector: `[ngxHlsSource]`.
 - if MSE exists but `Hls.isSupported()` returned `false`, falls back to native HLS
   (`video.src`), or emits `source-not-supported` when it is unavailable;
 - emits `levelsChange` with the list of levels after `MANIFEST_PARSED`;
-- emits `levelChange` with the level actually selected on `LEVEL_SWITCHED`;
+- emits `levelChange` on `LEVEL_SWITCHED`: the selected level or `null` for automatic selection;
 - applies `level` (`id` from `QualityInterface`) and starts playback on
   `autoplay`;
 - maps fatal hls.js errors, an unsupported browser and blocked autoplay to
@@ -38,7 +38,7 @@ Selector: `[ngxHlsSource]`.
 import { HlsSourceDirective } from '@erridyum/ngx-video-sources';
 ```
 
-## Installing hls.js
+## Installing `hls.js`
 
 `hls.js` is a peer dependency of the package and does not end up in the build:
 
@@ -103,12 +103,12 @@ the binding.
 
 ## Inputs
 
-| Input          | Type             | Default | Description                                                          |
-| -------------- | ---------------- | ------- | -------------------------------------------------------------------- |
-| `ngxHlsSource` | `string \| null` | `null`  | HLS manifest URL; `null` and an empty string unload the stream       |
-| `autoplay`     | `boolean`        | `false` | Starts playback after the manifest is successfully parsed            |
-| `enabled`      | `boolean`        | `true`  | `false` destroys hls.js, removes `src` and calls `video.load()`      |
-| `level`        | `string \| null` | `null`  | Level `id` from `QualityInterface`; `null` means automatic selection |
+| Input          | Type             | Default | Description                                                                                     |
+| -------------- | ---------------- | ------- | ----------------------------------------------------------------------------------------------- |
+| `ngxHlsSource` | `string \| null` | `null`  | HLS manifest URL; `null` and an empty string unload the stream                                  |
+| `autoplay`     | `boolean`        | `false` | Starts playback after source initialization (MSE: after `MANIFEST_PARSED`; native: immediately) |
+| `enabled`      | `boolean`        | `true`  | `false` destroys hls.js, removes `src` and calls `video.load()`                                 |
+| `level`        | `string \| null` | `null`  | Level `id` from `QualityInterface`; `null` means automatic selection                            |
 
 The URL is a string, not an object: the `hls.js` configuration is not part of
 this directive. Leading and trailing spaces are trimmed; a string of only

@@ -99,7 +99,7 @@ export const DASH_SOURCE_DEMO_COPY: Readonly<
       level: 'level',
     },
     errorCodeLabel: 'code:',
-    note: 'Директива не управляет интерфейсом: выпадающий список, статус и обработку ошибок рисует демо. <code>autoplay</code> применяется при следующей инициализации потока — переключите «Поток» выкл/вкл, чтобы применить его к уже загруженному потоку. <code>enabled = false</code> вызывает <code>player.reset()</code> и <code>player.destroy()</code>, убирает <code>src</code> и вызывает <code>video.load()</code>. <code>levelChange</code> сообщает уже отрисованный уровень (<code>QUALITY_CHANGE_RENDERED</code>): пока доигрывается буфер, фактический уровень отстаёт от выбранного в выпадающем списке. DASH играется только через MSE: без <code>MediaSource</code> или при <code>dashjs.supportsMediaSource() === false</code> директива эмитит <code>source-not-supported</code>, нативного фолбэка нет. На <code>&lt;video&gt;</code> имя Output <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает события без <code>code</code>.',
+    note: 'Директива не управляет интерфейсом: выпадающий список, статус и обработку ошибок рисует демо. <code>autoplay</code> применяется при следующей инициализации потока — переключите «Поток» выкл/вкл, чтобы применить его к уже загруженному потоку. <code>enabled = false</code> вызывает <code>player.reset()</code> и <code>player.destroy()</code>, убирает <code>src</code> и вызывает <code>video.load()</code>. <code>levelChange</code> сообщает уже отрисованный уровень в ручном режиме и <code>null</code> в автоматическом (<code>QUALITY_CHANGE_RENDERED</code>): пока доигрывается буфер, фактический уровень отстаёт от выбранного в выпадающем списке. DASH играется только через MSE: без <code>MediaSource</code> или при <code>dashjs.supportsMediaSource() === false</code> директива эмитит <code>source-not-supported</code>, нативного фолбэка нет. На <code>&lt;video&gt;</code> имя Output <code>error</code> совпадает с нативным событием, поэтому демо отбрасывает события без <code>code</code>.',
     capabilitiesTitle: 'Что умеет директива',
     table: {
       what: 'Что',
@@ -148,7 +148,7 @@ export const DASH_SOURCE_DEMO_COPY: Readonly<
       },
       levels: {
         title: 'Уровни и выбор качества',
-        text: '<code>levelsChange</code> приносит уровни без «auto», а <code>levelChange</code> сообщает фактический уровень. Значение выпадающего списка — <code>id</code> уровня; «Auto» — это <code>null</code>. Ручной выбор выключает ABR, «Auto» снова включает его.',
+        text: '<code>levelsChange</code> приносит уровни без «auto», а <code>levelChange</code> сообщает фактический уровень в ручном режиме и <code>null</code> в автоматическом. Значение выпадающего списка — <code>id</code> уровня; «Auto» — это <code>null</code>. Ручной выбор выключает ABR, «Auto» снова включает его.',
       },
       errors: {
         title: 'Ошибки, autoplay и SSR',
@@ -262,7 +262,7 @@ protected onError(error: VideoError | Event): void {
       level: 'level',
     },
     errorCodeLabel: 'code:',
-    note: 'The directive does not manage the interface: the demo renders the dropdown, status, and error handling. <code>autoplay</code> takes effect the next time the stream is initialized — toggle "Stream" off and on to apply it to an already loaded stream. <code>enabled = false</code> calls <code>player.reset()</code> and <code>player.destroy()</code>, removes <code>src</code>, and calls <code>video.load()</code>. <code>levelChange</code> reports the level that has already been rendered (<code>QUALITY_CHANGE_RENDERED</code>): while the buffer is still playing, the actual level lags behind the one selected in the dropdown. DASH plays only through MSE: without <code>MediaSource</code>, or when <code>dashjs.supportsMediaSource() === false</code>, the directive emits <code>source-not-supported</code>; there is no native fallback. On <code>&lt;video&gt;</code>, the Output named <code>error</code> matches the native event, so the demo ignores events without <code>code</code>.',
+    note: 'The directive does not manage the interface: the demo renders the dropdown, status, and error handling. <code>autoplay</code> takes effect the next time the stream is initialized — toggle "Stream" off and on to apply it to an already loaded stream. <code>enabled = false</code> calls <code>player.reset()</code> and <code>player.destroy()</code>, removes <code>src</code>, and calls <code>video.load()</code>. <code>levelChange</code> reports the rendered level in manual mode and <code>null</code> in automatic mode (<code>QUALITY_CHANGE_RENDERED</code>): while the buffer is still playing, the actual level lags behind the one selected in the dropdown. DASH plays only through MSE: without <code>MediaSource</code>, or when <code>dashjs.supportsMediaSource() === false</code>, the directive emits <code>source-not-supported</code>; there is no native fallback. On <code>&lt;video&gt;</code>, the Output named <code>error</code> matches the native event, so the demo ignores events without <code>code</code>.',
     capabilitiesTitle: 'What the directive can do',
     table: {
       what: 'What',
@@ -311,7 +311,7 @@ protected onError(error: VideoError | Event): void {
       },
       levels: {
         title: 'Levels and quality selection',
-        text: '<code>levelsChange</code> delivers the levels without "auto", and <code>levelChange</code> reports the actual level. The dropdown value is the level <code>id</code>; "Auto" means <code>null</code>. A manual choice turns ABR off, and "Auto" turns it back on.',
+        text: '<code>levelsChange</code> delivers the levels without "auto", and <code>levelChange</code> reports the actual level in manual mode and <code>null</code> in automatic mode. The dropdown value is the level <code>id</code>; "Auto" means <code>null</code>. A manual choice turns ABR off, and "Auto" turns it back on.',
       },
       errors: {
         title: 'Errors, autoplay, and SSR',

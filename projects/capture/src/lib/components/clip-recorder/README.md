@@ -2,7 +2,8 @@
 
 UI записи клипа для уже играющего `<video>`. По клику вызывает
 `CaptureService.recordClip()`, владеет полученным `ClipRecording`, показывает
-таймер и лимит `maxDuration`, а готовый `Blob` отдаёт через Output `recordStop`.
+таймер, автоматически останавливает запись по `maxDuration` и отдаёт готовый
+`Blob` через Output `recordStop`.
 Плеером не управляет и файлы не скачивает.
 
 Селектор: `ngx-clip-recorder`.
@@ -158,9 +159,11 @@ interface CaptureError {
   останавливает таймер и эмитит `recordError` без ожидания клика;
 - после ошибки кнопки снова доступны, исключение наружу не пробрасывается.
 
-Актуальные коды: `unsupported` (нет API или сервер), `recording-failed`
-(неподдержанный MIME, отказ `captureStream()`, пустая запись, ошибка
-`MediaRecorder`) и `aborted` (запись отменена при уничтожении компонента).
+Коды, которые приходят в `recordError`: `unsupported` (нет API или сервер) и
+`recording-failed` (неподдержанный MIME, отказ `captureStream()`, пустая запись,
+ошибка `MediaRecorder`). Код `aborted` относится к `ClipRecording.stop()` после
+`cancel()`, но компонент вызывает `cancel()` только при уничтожении и после этого
+Outputs не эмитит, поэтому в `recordError` он не приходит.
 Текст сообщения интерфейс берёт по коду из словаря `NGX_VIDEO_I18N`
 (`capture.errors`); подключение — в
 [README пакета](../../../../README.md#локализация). На уничтожении компонент
@@ -261,7 +264,7 @@ interface ClipRecorderIndicatorContext {
 На верхнем уровне модуля нет `window`, `document` и `MediaRecorder`.
 `setInterval` создаётся только в обработчике клика, поэтому создание компонента
 на сервере не падает. Сама запись на сервере недоступна: `recordClip()` в этом
-случае вернёт `CaptureError` с кодом `unsupported` — компонент отдаст его в
+случае бросит `CaptureError` с кодом `unsupported` — компонент отдаст его в
 `recordError` и не пробросит исключение.
 
 ---

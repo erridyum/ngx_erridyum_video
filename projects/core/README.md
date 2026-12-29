@@ -225,13 +225,13 @@ bootstrapApplication(AppComponent, {
 не перечисляя остальные ключи и даже остальные сообщения в той же группе.
 
 ```ts
-import { NGX_VIDEO_I18N_RU, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
+import { NGX_VIDEO_I18N_EN, provideNgxVideoI18n } from '@erridyum/ngx-video-core';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideNgxVideoI18n(NGX_VIDEO_I18N_RU, {
+    provideNgxVideoI18n(NGX_VIDEO_I18N_EN, {
       errors: {
-        network: 'Нет соединения с сервером видео.',
+        network: 'The video server is unavailable.',
       },
     }),
   ],
