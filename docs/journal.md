@@ -157,3 +157,5 @@
 - **2026-12-29** — Закрыты замечания аудита по README и демо (пункты 3–8): в примере SubtitleRenderer объявлены сигналы; из Gesture и roadmap убран «Live-режим»; в architecture исправлены граф зависимостей и дерево; уточнены тексты SpeedControl, KeyboardShortcuts, CaptureService, ClipRecorder, ScreenshotButton, SubtitleRenderer и Gesture.
 
 - **2026-12-29** — Аудит, пункты 1–2: в timeline README исправлена русская фраза; в sources/README, hls-source README (RU/EN) и architecture порядок выбора HLS-плеера приведён к фактическому: без MSE hls.js не загружается, с MSE — импортируется и проверяется Hls.isSupported(), при false используется native HLS или source-not-supported.
+
+- **2026-12-29** — После правок README повторно проверена npm-сборка: шесть пакетов пересобраны, `SITE_URL=https://erridyum.github.io/ngx_erridyum_video npm run docs:pack` переписал 37 ссылок, `npm pack --dry-run` для каждого пакета — по 6 файлов (`README.md`, `LICENSE`, `package.json`, `fesm2022/*.mjs` + map, `types/*.d.ts`), без `README.en.md`, `src/` и `.tgz`; `homepage` и версия 1.0.0 на месте.
